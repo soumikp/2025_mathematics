@@ -1,0 +1,6 @@
+\babel@toc {english}{}
+\beamer@sectionintoc {1}{Summary of previous work.}{3}{0}{1}
+\beamer@sectionintoc {2}{Estimation for independent and homogeneous data.}{7}{0}{2}
+\beamer@sectionintoc {3}{Estimation for independent and non-homogeneous data.}{16}{0}{3}
+\beamer@sectionintoc {4}{Estimation for independent censored data.}{25}{0}{4}
+\beamer@sectionintoc {5}{Conclusion.}{34}{0}{5}

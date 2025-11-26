@@ -1,0 +1,14 @@
+\babel@toc {english}{}
+\beamer@sectionintoc {1}{Introduction.}{3}{0}{1}
+\beamer@sectionintoc {2}{The Bregman divergence family.}{6}{0}{2}
+\beamer@sectionintoc {3}{The exponentially weighted divergence.}{14}{0}{3}
+\beamer@sectionintoc {4}{Properties of $MEWDE(\beta )$.}{17}{0}{4}
+\beamer@subsectionintoc {4}{1}{$MEWDE(\beta )$ as an M-estimator.}{18}{0}{4}
+\beamer@subsectionintoc {4}{2}{Asymptotic properties of $MEWDE(\beta )$.}{20}{0}{4}
+\beamer@subsectionintoc {4}{3}{Influence function of $MEWDE(\beta )$.}{24}{0}{4}
+\beamer@sectionintoc {5}{Special parametric families: efficiency, robustness and examples.}{27}{0}{5}
+\beamer@subsectionintoc {5}{1}{Estimating mean of univariate normal by $MEWDE(\beta ).$}{29}{0}{5}
+\beamer@subsectionintoc {5}{2}{Estimating std. devn. of univariate normal by $MEWDE(\beta ).$}{35}{0}{5}
+\beamer@subsectionintoc {5}{3}{Application to \textit {Drosophila} data.}{38}{0}{5}
+\beamer@sectionintoc {6}{Conclusion.}{40}{0}{6}
+\beamer@sectionintoc {7}{References.}{42}{0}{7}

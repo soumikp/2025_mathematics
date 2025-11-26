@@ -1,0 +1,238 @@
+---
+title: " "
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Equating asymptotic variances.
+
+```{r p1, echo=FALSE, fig.align='center', fig.width=10, fig.height=6}
+tune.avar.ewd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+tune.avar.dpd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+x<-seq(0.0001, 2, 0.0001)
+y.ewd<-sapply(x, tune.avar.ewd)
+y.dpd<-sapply(x, tune.avar.dpd)
+
+
+suppressMessages(library(plotly))
+
+plot_ly(x=~x)%>%
+  add_trace(y=~y.dpd, 
+            type="scatter",
+            mode="lines", 
+            name="DPD")%>%
+  add_trace(y=~y.ewd, 
+            type="scatter",
+            mode="lines", 
+            name="ewD")%>%
+  layout(yaxis = list(linecolor = "black", 
+                      linewidth = 0.5,
+                      mirror = T, 
+                      title="Scaled asymptotic variances"),
+         xaxis = list(linecolor = "black", 
+                      linewidth = 0.5, 
+                      mirror = T, 
+                      title="Tuning parameter"))%>%
+  config(displayModeBar = FALSE)
+  
+```
+
+
+
+We numerically evaluate asymptotic variances of the $\small{EWD(k)}$ estimator for varying $\small{k}$. For a given value of $\small{k}$, we find that value of $\small{\alpha}$ for which the asymptotic variance of $\small{DPD(\alpha)}$ matches with $\small{EWD(k)}$.
+
+
+```{r t1, echo=FALSE}
+dpd.ewd.link<-function(ewd.tune){
+  tune.avar.ewd<-function(tune){
+    k.func<-function(x, k){
+      (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+      #(x^2)*dnorm(x)
+    }
+    
+    j.func<-function(x, k){
+      (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+      #(x^2)*dnorm(x)
+    }
+    
+    j<-integrate(j.func, k=tune, -Inf, Inf)$value
+    k<-integrate(k.func, k=tune, -Inf, Inf)$value
+    return(k/(j*j))
+  }
+  
+  ewd.var<-tune.avar.ewd(ewd.tune)
+  
+  tune.avar.dpd<-function(tune){return((1+(tune^2)/(1+2*tune))^1.5)}
+  
+  best.fit.tune<-function(tune){return(abs(tune.avar.dpd(tune) - ewd.var))}
+  
+  alpha<-seq(0, 1, 0.00001)
+  alpha.fits<-sapply(alpha, best.fit.tune)
+  
+  return(alpha[which.min(alpha.fits)])
+}
+
+x<-seq(-1, 9, 1)
+x<-2^(-x)
+
+ewd.var<-sapply(x, tune.avar.ewd)
+
+a<-sapply(x, dpd.ewd.link)
+
+dpd.var<-sapply(a, tune.avar.dpd)
+
+
+op<-data.frame(x, ewd.var, a, dpd.var)
+names(op)<-c("k", 
+             "A.Var(EWD(k))", 
+             "a", 
+             "A.Var(DPD(a))")
+
+suppressMessages(library(knitr))
+suppressMessages(library(kableExtra))
+
+kable(op) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
+```
+
+
+## Redescending Influence Functions
+
+```{r infFun, echo=FALSE,fig.align='center', fig.width=10, fig.height=6}
+inf.func.ewd<-function(x, theta, tune){
+  j.func<-function(x, k){(x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)}
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  return((x-theta)*(1-exp(-dnorm(x-theta)/tune))*(1/j))
+}
+
+inf.func.dpd<-function(x, theta, tune){
+  j.func<-function(x, k){(x^2)*((dnorm(x))^tune)*dnorm(x)}
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  return((x-theta)*((dnorm(x-theta))^tune)*(1/j))
+}
+
+
+x<-seq(-4, 4, 0.01)
+
+y0<-x
+y1<-sapply(x, inf.func.ewd, theta=0, tune=0.125)
+y2<-sapply(x, inf.func.ewd, theta=0, tune=0.25)
+y3<-sapply(x, inf.func.ewd, theta=0, tune=0.5)
+y4<-sapply(x, inf.func.ewd, theta=0, tune=1)
+y5<-sapply(x, inf.func.ewd, theta=0, tune=2)
+y6<-sapply(x, inf.func.ewd, theta=0, tune=4)
+y7<-sapply(x, inf.func.ewd, theta=0, tune=8)
+
+z1<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(0.125))
+z2<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(0.25))
+z3<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(0.5))
+z4<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(1))
+z5<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(2))
+z6<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(4))
+z7<-sapply(x, inf.func.dpd, theta=0, tune=dpd.ewd.link(8))
+
+plotly::plot_ly(x=~x)%>%
+  add_trace(y=~y0, 
+            type="scatter", 
+            mode="lines",
+            name="MLE")%>%
+  add_trace(y=~y1, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(0.125)")%>%
+  add_trace(y=~y2, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(0.25)")%>%
+  add_trace(y=~y3, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(0.5)")%>%
+  add_trace(y=~y4, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(1)")%>%
+  add_trace(y=~y5, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(2)")%>%
+  add_trace(y=~y6, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(4)")%>%
+  add_trace(y=~y7, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(8)")%>%
+  add_trace(y=~z1,
+            type="scatter", 
+            mode="lines",
+            name="DPD(0.125*)")%>%
+  add_trace(y=~z2, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(0.25*)")%>%
+  add_trace(y=~z3, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(0.5*)")%>%
+  add_trace(y=~z4, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(1*)")%>%
+  add_trace(y=~z5, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(2*)")%>%
+  add_trace(y=~z6, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(4*)")%>%
+  add_trace(y=~z7, 
+            type="scatter", 
+            mode="lines",
+            name="DPD(8*)")%>%
+  layout(yaxis = list(linecolor = "black", 
+                      linewidth = 0.5,
+                      mirror = T, 
+                      title="Influence Function"),
+         xaxis = list(linecolor = "black", 
+                      linewidth = 0.5, 
+                      mirror = T, 
+                      title="x"), 
+         title="Influence Function of various EWD estimators.")%>%
+  config(displayModeBar = FALSE)
+```

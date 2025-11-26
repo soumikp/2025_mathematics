@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uuid_id" version="2.0">
+    <metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf">
+        <dc:identifier opf:scheme="calibre" id="calibre_id">2</dc:identifier>
+        <dc:identifier opf:scheme="uuid" id="uuid_id">9158ca17-3544-494e-bcf5-bd2fa0622f49</dc:identifier>
+        <dc:title>Statistical Inference: The Minimum Distance Approach</dc:title>
+        <dc:creator opf:file-as="Basu, Ayanendranath &amp; Shioya, Hiroyuki &amp; Park, Chanseok" opf:role="aut">Ayanendranath Basu</dc:creator>
+        <dc:creator opf:file-as="Basu, Ayanendranath &amp; Shioya, Hiroyuki &amp; Park, Chanseok" opf:role="aut">Hiroyuki Shioya</dc:creator>
+        <dc:creator opf:file-as="Basu, Ayanendranath &amp; Shioya, Hiroyuki &amp; Park, Chanseok" opf:role="aut">Chanseok Park</dc:creator>
+        <dc:contributor opf:file-as="calibre" opf:role="bkp">calibre (3.28.0) [https://calibre-ebook.com]</dc:contributor>
+        <dc:date>2011-05-11T18:07:05+00:00</dc:date>
+        <dc:language>en</dc:language>
+        <meta content="{&quot;Hiroyuki Shioya&quot;: &quot;&quot;, &quot;Chanseok Park&quot;: &quot;&quot;, &quot;Ayanendranath Basu&quot;: &quot;&quot;}" name="calibre:author_link_map"/>
+        <meta content="2018-07-30T12:10:08.737000+00:00" name="calibre:timestamp"/>
+        <meta content="Statistical Inference: The Minimum Distance Approach" name="calibre:title_sort"/>
+    </metadata>
+    <guide>
+        <reference href="Statistical Inference_ The Minimum Distance Approach - Ayanendranath Basu &amp; Hiroyuki Shioya &amp; Chanseok Park.jpg" title="Cover" type="cover"/>
+    </guide>
+</package>

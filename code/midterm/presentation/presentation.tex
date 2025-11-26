@@ -1,0 +1,608 @@
+\documentclass[10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usetheme[subsectionpage=progressbar]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{mathrsfs}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage[justification=centering]{caption}
+\usepackage{color, colortbl}
+\usepackage{booktabs}
+\usepackage[authoryear]{natbib}
+\usepackage[scale=2]{ccicons}
+\usepackage{xcolor}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+
+\apptocmd{\frame}{}{\justifying}{}
+\metroset{block=fill}
+\setbeamercolor{progress bar}{fg=teal,bg=white}
+\setbeamercolor{palette primary}{fg=teal,bg=black}
+\setbeamercolor{structure}{fg=teal,bg=black}
+
+
+\title{On minimum Bregman divergence estimation.}
+\subtitle{Mid-term presentation.}
+% \date{\today}
+
+\date{}
+\author{Soumik Purkayastha (MS 1706). \\ Guide: Professor A. Basu.}
+\institute{Indian Statistical Institute.}
+% \titlegraphic{\hfill\includegraphics[height=1.5cm]{logo.pdf}}
+
+\begin{document}
+\bibliographystyle{plainnat}
+\maketitle
+
+\begin{frame}{Table of contents}
+  \setbeamertemplate{section in toc}[subsections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Introduction.}
+
+\begin{frame}[fragile]{Density-based minimum divergence estimation.}
+\justifying The density-based minimum divergence approach is a useful technique in parametric inference.
+
+The main idea is to estimate some parameter of interest by minimising a data-based estimate of a suitably chosen divergence between the assumed model density and the ‘true’ density underlying the data.
+
+Many of these methods have been particularly useful because of the strong robustness properties that they possess.
+
+\textcolor{teal}{Often however, there
+is a trade-off between efficiency (when the appropriate model is chosen to describe the data) and robustness (when it
+is not).}
+
+\end{frame}
+
+\begin{frame}[fragile]{MLE -- Maximum likelihood estimator. \\ MHDE -- Minimum Hellinger distance estimator. \\ MDPDE - Minimum density power divergence estimator.}
+
+\begin{enumerate}
+\justifying
+  \item MLE: Under standard regularity conditions, the MLE has the highest asymptotic efficiency among all classes of estimators. \textcolor{teal}{However, almost always, it is an extremely poor performer in terms of robustness.}
+  \item MHDE: Compared to the MLE, this estimator has significantly better robustness properties (see \cite{beran1977}). Additionally, it shares the property of full asymptotic efficiency at the model. \textcolor{teal}{It requires the use of a nonparametric kernel density estimator.}
+  \item MDPDE: due to \cite{basu1998}. No non-parametric smoothing required. Tuning parameter $\alpha$ controls the trade-off between robustness and asymptotic efficiency of the parameter estimate which minimises this family of divergences. $\alpha = 0$ gives the MLE; $\alpha = 1$ gives the minimum $L_2$ divergence estimator. 
+\end{enumerate}
+\end{frame}
+
+
+%\begin{frame}[fragile]{MEWDE -- Minimum exponentially weighted divergence estimator.}
+%\justifying
+%The $DPD(\alpha)$ family represents a sub-class of the divergence family proposed by \cite{bregman1967}. This is our starting point -- we propose and study another class of density based divergences which can be recognised as another sub-class of Bregman divergence family.
+%
+%This new family, controlled by a tuning parameter $\beta$,  is called the \textcolor{teal}{exponentially weighted divergence $EWD(\beta)$}. The associated estimator is the \textcolor{teal}{minimum $EWD(\beta)$ estimator -- $MEWDE(\beta)$.}
+%
+%As was the case with $MDPDE(\alpha)$, we recognise our new minimum $EWD(\beta)$ estimator as an \textcolor{teal}{M-estimator}. This formulation has far reaching consequences -- in terms of evaluation and analysis of both efficiency and robustness properties of $MEWDE(\beta)$.
+%\end{frame}
+
+\section{The Bregman divergence family.}
+
+\begin{frame}[allowframebreaks, fragile]{On the Bregman divergence.}
+Let ${B: \mathrm{R}^d \rightarrow \mathbb{R}}$ be a continuously differentiable, strictly convex function. Then, the associated Bregman distance between two points $p, q \in \mathrm{R}^d$ is given by --
+\begin{equation}
+{D_{B}(p,q)=B(p)-B(q)-\langle \nabla B(q),p-q\rangle}.
+\end{equation}
+For finding the Bregman divergence between two densities ${f}$ and ${g}$, such a formulation can be extended as follows --
+\begin{equation}
+{D_{B}(g,f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B\ '(f(x))]dx}.
+\end{equation}
+The function $B$ clearly is not uniquely defined, as both $B(y)$ and $B(y) + ay + b$ would give rise to the exact same divergence.
+
+We now focus on finding minimum Bregman divergence based estimator for a general convex $B$ function. The setup is given below.
+
+\footnotesize{\begin{enumerate}
+\justifying
+    \item We consider a random sample $X_1, \ldots, X_n$ from the distribution ${G}$, having density $g$. Our aim is to model this data by a parametric family $\mathscr{F}_\theta$, $\theta \in \Theta$.
+    \item \textcolor{teal}{Our target is the value of the model parameter $\theta$, such that the associated model density $f_\theta$ gives the closest fit to the density underlying the data in the Bregman divergence sense.} Let $g$ and $f_{\theta}$ be the density functions associated with ${G}$ and ${F}_\theta$ respectively. $D_{B}(g,f_{\theta})$ is our \textcolor{teal}{objective function.}
+    \begin{equation}
+    \begin{aligned}
+     \theta_g &=  \underset{\theta \in \Theta}{\mathrm{argmin}}\  D_{B}(g,f_{\theta}) \\
+     &= \underset{\theta \in \Theta}{\mathrm{argmin}} \int_x [B(g(x))-B(f_{\theta}(x)) - (g(x)-f_{\theta}(x)) B'(f_{\theta}(x))].
+    \end{aligned}
+    \end{equation}
+
+    \item Let $u_{\theta}(x) = \nabla_{\theta} \log(f_{\theta}(x))$ be the likelihood score function of the model being considered. Under differentiability of the model with respect to $\theta$, the minimisation of the term defined in (3) gives rise to the following \textcolor{teal}{estimating equation}:
+    \begin{equation}
+    \begin{aligned}
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx.
+     \end{aligned}
+    \end{equation}
+\end{enumerate}}
+\end{frame}
+
+\begin{frame}[fragile, allowframebreaks]{Comparing Bregman B functions and weight functions.}
+Our understanding is that a contaminating point, under a given model $f_{\theta}$ will have a small probability -- our treatment of outliers is probabilistic, rather than geometric.
+
+\begin{exampleblock}{Bregman divergence-based estimating equation.}
+\begin{equation*}n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx. \eqno{(4)}
+\end{equation*}
+\end{exampleblock}
+
+\begin{exampleblock}{Weighted likelihood estimating equation.}
+\begin{equation}
+n^{-1} \sum_{i=1}^{n}  u_{\theta}(X_i) w_{\theta}(X_i) = \int u_{\theta}(x) w_{\theta}(x)  f_{\theta}(x)dx.
+\end{equation}
+\end{exampleblock}
+Based on this, we keep the following idea in mind:  \textcolor{teal}{For a fixed $\theta$ (i.e., for a given model), if for any value of $x$, the value of $f_{\theta}(x)$ is 'small', we will choose to down-weight that particular observation in our estimation procedure.}
+
+
+We'll take $w_{\theta}(x) = w(f_{\theta}(x))$ -- \textcolor{teal}{the weight of an observation $x$ under a given model (specified by $\theta$) will be determined by how likely it is to be observed under that particular model (i.e., by the value $f_{\theta}(x)$)}. $w$ is monotone non-decreasing with $w(0)=0$.
+
+Comparing (4) and (5), we obtain the following relation --
+\begin{equation}
+    B''(t) \times t = w(t).
+\end{equation}
+
+\textcolor{teal}{So, we can either start from $B(\cdot)$ and arrive at $w(\cdot)$, or start with $w$ -- motivated by robustness considerations -- and arrive at $B$. We do the latter.}
+\end{frame}
+
+\begin{frame}[fragile, allowframebreaks]{More on Bregman divergence.}
+\begin{alertblock}{KL divergence and MLE: $w(x) \equiv 1$ and $B(x) = xlog(x) - x.$ }
+\begin{equation}
+\begin{aligned}
+D_{KL}(g, f_{\theta}) &= \int g(x)\ \log \Big(\frac{g(x)}{f_{\theta}(x)}\Big) dx. \\
+n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) &= \int u_{\theta}(x) f_{\theta}(x) dx.
+\end{aligned}
+\end{equation}
+
+\end{alertblock}
+\begin{alertblock}{$L_2$ divergence: $w(x) = x$ and $B(x) =  x^2 - x$.}
+\begin{equation}
+\begin{aligned}
+    D_{L_{2}}(g, f_{\theta}) &= \int [g(x) - f_{\theta}(x)]^2dx.\\
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f_{\theta}(x_i) &= \int u_{\theta}(x) f^{2}_{\theta}(x) dx.
+\end{aligned}
+\end{equation}
+
+\end{alertblock}
+
+(7) and (8) can be generalised -- as a result, we get the divergence $DPD(\alpha)$ and the associated estimating equation.
+
+\begin{alertblock}{$DPD(\alpha)$ and $MDPDE(\alpha)$.}
+\begin{equation*}
+\centering
+    DPD{(\alpha)} = \int \Big[ f_{\theta}^{\ 1+\alpha}(x) - \Big(1+\frac{1}{\alpha}\Big) g(x) f^{\ \alpha}_{\theta}(x) + \frac{1}{\alpha} g^{1+\alpha}(x)\Big] dx
+    \end{equation*}
+    Plugging in $\alpha=1$, we get the $L_2$ divergence. Taking $\alpha \rightarrow 0$ gives us the Kullback-Leibler divergence. The estimating equation is as follows --
+    \begin{equation*}
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f^{\ \alpha}_{\theta}(x_i) = \int u_{\theta}(x) f^{\ 1+\alpha}_{\theta}(x) dx.
+  \end{equation*}
+$w(x) = x^{\alpha}$. Consequently, $B(x) =  (x^{1+\alpha} - x)/\alpha$.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{$DPD(\alpha)$ weight functions. }
+\begin{figure}
+  \centering{
+  \includegraphics[width=\textwidth]{img1.png}
+    \caption{Plot of weight functions of various DPD($\alpha$).}}
+\end{figure}
+\end{frame}
+
+
+\section{The exponentially weighted divergence.}
+
+
+\begin{frame}[fragile, allowframebreaks]{Introduction.}
+\small{We propose a new class of divergences based on a different choice of weight function $w(\cdot)$ as follows --
+\begin{equation}
+    w(x) =
+\left\{
+	\begin{array}{ll}
+		1 - \exp\Big({-\frac{x}{\beta}}\Big),  & \mbox{if }  \beta > 0 \\
+		1 & \mbox{if } \beta =0.
+	\end{array}
+\right.
+\end{equation}
+There is no neat closed form expression for the associated B function --
+\begin{equation}
+    B(x) = \frac{x^2}{\beta}\Big[ \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1) }\Big].
+\end{equation}}
+\small{\begin{equation}
+    EWD(\beta) = \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)).
+\end{equation}
+The associated estimating equation would be --
+\begin{equation}
+     n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) [1-\exp(-f_{\theta}(x_i)/\beta)] = \int u_{\theta}(x) [1-\exp(-f_{\theta}(x)/\beta)] f_{\theta}(x) dx.
+\end{equation}}
+\end{frame}
+
+\begin{frame}[fragile]{$EWD(\beta)$ weight functions.}
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{img2.png}
+  \caption{Plot of weight functions of various $EWD(\beta)$}
+\end{figure}
+\end{frame}
+
+
+\section{Properties of $MEWDE(\beta)$.}
+\subsection{$MEWDE(\beta)$ as an M-estimator.}
+\begin{frame}[fragile]{$MEWDE(\beta)$ as an M-estimator.}
+An M-estimator can be obtained from the estimating equation given by:
+\begin{equation}
+    \sum_{i=1}^{n} \psi (x_i, \theta) = 0.
+\end{equation}
+
+The $\psi$ function and associated estimating equation for $MEWDE(\beta)$ based estimator can be expressed as:
+\begin{equation}
+\begin{aligned}
+    \psi(x, \theta) = u_{\theta}(x) [1-\exp(-{f_{\theta}(x)}/{\beta})] - \int_t u_{\theta}(t) [1-\exp(-{f_{\theta}(t)}/{\beta})]f_{\theta}(t) dt.\\
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) [1-\exp(-{f_{\theta}(x_i)}/{\beta})] = \int_t u_{\theta}(t) [1-\exp(-{f_{\theta}(t)}/{\beta})]f_{\theta}(t) dt.
+\end{aligned}
+\end{equation}
+We note that (14) can be recognised as  the estimating equation resulting in a method-of-moments based estimator as well.
+\end{frame}
+
+\subsection{Asymptotic properties of $MEWDE(\beta)$.}
+\begin{frame}[fragile]{Introduction.}
+\textcolor{teal}{Data:} let $X_1, \ldots, X_n$ be a random sample from the distribution $\mathscr{G}$ having density $g$.
+
+\textcolor{teal}{Parameter of interest:} we define $T_\beta(G) = \theta_g = (\theta_1,\ldots, \theta_s)$ to be the root of the theoretical version of the estimating equation (14), which may be expressed as
+\begin{equation}
+         \int_t u_{\theta_g}(t) [1-\exp(-{f_{\theta_g}(t)}/{\beta})]g(t) dt =
+    \int_t u_{\theta_g}(t) [1-\exp(-{f_{\theta_g}(t)}/{\beta})]f_{\theta_g}(t) dt.
+\end{equation}
+
+\textcolor{teal}{Estimator:} we take $\hat{\theta} = \hat{\theta}_n$  to be the minimiser of (11), using the $B$ function defined in (10).
+\begin{equation*}
+    \hat{\theta}_n = \underset{\theta \in \Theta}{\mathrm{argmin}} \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)).
+\end{equation*}
+\end{frame}
+
+\begin{frame}[fragile]{Some important terms.}
+    \begin{exampleblock}{The J matrix.}
+    \begin{equation}
+        J_{k,l}(\theta) = \mathrm{E}_{g} \Big[\nabla_{kl} \Big(\int \big[ f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x)) dx\big] dx -  B'(f_{\theta}(X))\Big)\Big].
+    \end{equation}
+    \end{exampleblock}
+
+    \begin{exampleblock}{The $\xi$ vector.}
+    \begin{equation}
+        \xi({\theta}) = \int u_{\theta}(x)[1-\exp(-f_{\theta}(x)/\beta)] dG(x).
+    \end{equation}
+    \end{exampleblock}
+
+     \begin{exampleblock}{The K matrix.}
+    \begin{equation}
+       K(\theta) = \int u_{\theta}(x) u^T_{\theta}(x) [1-\exp(-f_{\theta}(x)/\beta)]^2 dG(x) - \xi_{\theta}\xi^{T}_{\theta}.
+    \end{equation}
+    \end{exampleblock}
+    \end{frame}
+    
+    \begin{frame}[fragile]{Asymptotic behaviour of $MEWDE(\beta)$.}
+
+    \textcolor{teal}{Regularity conditions:} this is a modified form of the conditions discussed in \cite[Chap. 9]{basu2011}. Further details may be found in the report.
+
+    \begin{exampleblock}{Consistency of $\hat{\theta}_n$.}
+    The MEWDE estimating equation given by (12) has a consistent sequence of roots of $\hat{\theta} = \hat{\theta}_n$.
+    \end{exampleblock}
+
+    \begin{exampleblock}{Asymptotic normality of $\sqrt n (\hat{\theta}_n - \theta_g)$.}
+    $\sqrt n (\hat{\theta}_n - \theta_g)$ has an asymptotic multivariate normal distribution with (vector) mean zero and covariance matrix $J^{-1}KJ^{-1}.$
+    \end{exampleblock}
+\end{frame}
+
+\subsection{Influence function of $MEWDE(\beta)$.}
+\begin{frame}[fragile]{Introduction.}
+\begin{enumerate}
+\justifying
+  \item Using our formulation of minimum EWD estimators as M-estimators, we can easily find the influence function of $MEWDE(\beta)$. 
+  \item \textcolor{teal}{Based on the nature of its influence function, we can comment on robustness properties of the associated minimum EWD estimator.}
+\end{enumerate}
+
+\begin{exampleblock}{Influence function of $MEWDE(\beta)$. }
+\begin{equation}
+    IF(y, T_{\beta}, G) = J^{-1} [u_{\theta}(y)(1-\exp(-f_{\theta}(y)/\beta)) - \xi ],
+\end{equation}
+where $\theta = T_{\beta}(G)$. $J$ and $\xi$ are given by (16) and (17) repectively.
+\end{exampleblock}
+
+Assuming $J$ and $\xi$ to be finite, the influence function turns out to be bounded whenever the quantity $u_{\theta}(y)(1-\exp(-f_{\theta}(y)/\beta))$ is bounded in $y$.
+\end{frame}
+
+\begin{frame}[fragile]{Plotting Influence function of $MEWDE(\beta)$.}
+\begin{figure}
+\centering{
+    \includegraphics[width = \textwidth]{img3.png}\\
+    \caption{$IF(y, \hat{\mu}_\beta, N(0,1))$.}}
+\end{figure}
+\end{frame}
+
+
+\section{Special parametric families: efficiency, robustness and examples.}
+
+\begin{frame}[fragile]{Introduction.}
+When the true distribution $G$ belongs to the model, i.e. $G = F_{\theta}$ for some $\theta \in \Omega$, the formulae for $J$, $K$ and $\xi$ may be simplified further as follows.
+
+\begin{equation}
+\begin{aligned}
+  J &= \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta)) dx. \\
+  K &= \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta))^{2} dx - \xi\xi^T. \\
+  \xi &= \int u_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta)) dx.\\
+\end{aligned}
+\end{equation}
+
+As $\beta \downarrow 0$, $J$ and $K$ both become equal to the Fisher information. \textcolor{teal}{We can judge how much efficiency the $MEWDE(\beta)$ loses relative to the maximum likelihood estimator under model conditions.}
+
+\end{frame}
+
+
+\subsection{Estimating mean of univariate normal by $MEWDE(\beta).$}
+
+\begin{frame}[fragile, allowframebreaks]{Asymptotic relative efficiency: $MDPDE(\alpha)$ vs $MEWDE(\beta)$.}
+\begin{multicols}{2}
+    \begin{table}[h]
+    \centering
+    \caption{A.R.E.($MDPDE(\alpha)$).}
+    \begin{tabular}{lc}
+      \toprule
+      $\alpha$ & Eff.\\
+      \midrule
+      $1/1024$ & 1.000\\
+      $1/64$ & 1.000\\
+      $1/16$ & 0.995\\
+      $1/4$ & 0.941\\
+      \textcolor{teal}{$0.915$} & \textcolor{teal}{0.678} \\
+      $1$ & 0.650\\
+      $4$ & 0.216\\
+      \bottomrule
+    \end{tabular}
+    \end{table} 
+        
+    \begin{table}[h]
+    \centering
+    \caption{A.R.E.($MEWDE(\beta)$).}
+    \begin{tabular}{lc}
+      \toprule
+      $\beta$ & Eff.\\
+      \midrule
+      $1/1024$ & 0.996\\
+      $1/64$ & 0.955\\
+      $1/16$ & 0.867\\
+      $1/4$ & 0.741\\
+      \textcolor{teal}{$0.915$} & \textcolor{teal}{0.678}\\
+      $1$ & 0.676\\      
+      $4$ & 0.656\\
+      \bottomrule
+    \end{tabular}
+    \end{table} \end{multicols}
+ 
+ \begin{figure}
+  \centering
+  \includegraphics[width=\textwidth, height=0.7\textheight]{img4.pdf}
+  \caption{Comparison of ARE of $MDPDE(\alpha)$ and $MEWDE(\beta)$.}
+\end{figure}
+\end{frame}
+
+
+\begin{frame}[fragile]{Simulation results.}
+\begin{center}
+\begin{small}
+\begin{table}
+\centering
+\begin{center}
+  \caption{$n \times$ MSE's of MLE, MDPDE and MEWDE for $(1-\epsilon)N(0,1) + \epsilon N(\theta_c, 1)$ model. \\$n=150$ and $nrep=1000$.}
+\end{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|r|}{$\theta_c \ \rightarrow$} & \multicolumn{4}{c|}{3} & \multicolumn{3}{c|}{6} \\   \hline
+\multicolumn{2}{|r|}{$\epsilon \ \rightarrow$} & 0.0 & 0.05 & 0.10 & 0.20 & 0.05 & 0.10 & 0.20 \\    \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{MLE} &  \textcolor{red}{1.010} & 4.012 & 14.961 & 55.913 & 12.936 & 55.913 & 218 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.43018)} & 1.136 & 1.509 & 2.803 & 9.191 & 1.219 & 1.280 & 1.456 \\   \hline
+\rowcolor{lime} 
+\multicolumn{2}{|l|}{EWD(0.0625)} & 1.140 & \textcolor{red}{1.430} & 2.268 & 6.191 & \textcolor{red}{1.218} & \textcolor{red}{1.272} & \textcolor{red}{1.423} \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.74187)} & 1.329 & 1.546 & 2.150 & 4.642 & 1.401 & 1.459 & 1.625 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(0.25)} & 1.331 & 1.528 & \textcolor{red}{2.056} & 4.125 & 1.397 & 1.460 & 1.623 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.97937)} & 1.502 & 1.680 & 2.127 & 3.723 & 1.570 & 1.636 & 1.815 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(4)} & 1.502 & 1.678 & 2.122 & 3.700 & 1.570 & 1.636 & 1.815 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.99477)} & 1.514 & 1.690 & 2.130 & \textcolor{red}{3.685} & 1.582 & 1.648 & 1.828 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(16)} & 1.514 & 1.690 & 2.129 & 3.691 & 1.582 & 1.648 & 1.828 \\   \hline 
+\end{tabular}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+
+%\begin{frame}[fragile]{Interpreting simulation results.}
+%\begin{enumerate}
+%\justifying
+%    \item As the contamination amount increases, the MLE starts performing poorly, as is expected.
+%    \item As $\beta'$ increases, the value of $\alpha'$ also increases; the down-weighting effect increases as well. Usually, small amount of down-weighting is enough to serve our purpose.
+%    \item From the simulation carried out with $\theta_c = 3$, it may be noted that as contamination increases, despite at-model inefficiency, we are moving towards $L_2$ divergence to get good estimator. Since the contaminating distribution and the true distribution are not well separated, we settle for a somewhat inefficient, yet robust minimum $L_2$ divergence estimator when contamination is significant.
+%\end{enumerate}
+%\end{frame}
+
+\begin{frame}{Behaviour of MSE of $MEWDE(\beta).$ for pure data.}
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{img5.png}
+  \caption{Behaviour of MSE of $MEWDE(\beta)$ for pure data.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Behaviour of MSE of $MEWDE(\beta).$ for contaminated data.}
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{img6.png}
+  \caption{Behaviour of MSE of $MEWDE(\beta)$ for contaminated data from $0.95 N(0, 1) + 0.05 N(5,1)$.}
+\end{figure}
+\end{frame}
+
+
+\subsection{Estimating std. devn. of univariate normal by $MEWDE(\beta).$}
+\begin{frame}[fragile]{Asymptotic relative efficiency: $MDPDE(\alpha)$ vs $MEWDE(\beta)$.}
+ \begin{multicols}{2}
+{\small \begin{table}[h]
+    \centering
+    {\textcolor{teal}{Table 4:}  A.R.E. of MDPDE($\alpha$) under normal scale model.}
+
+    \begin{tabular}{lc}
+      \toprule
+      $\alpha$ & Eff.\\
+      \midrule
+      $1/1024$ & 1.000\\
+      $1/64$ & 0.999\\
+      $1/16$ & 0.990\\
+      $1/4$ & 0.888\\
+      \textcolor{teal}{$0.934$} & \textcolor{teal}{0.558}\\
+      $1$ & 0.541\\
+      $4$ & 0.361\\
+      \bottomrule
+    \end{tabular}
+
+
+
+    \end{table}}
+    \columnbreak
+    {\small \begin{table}[h]
+    \centering
+    {\textcolor{teal}{Table 5:} A.R.E. of MEWDE($\beta$) under normal scale model.}
+
+    \begin{tabular}{lc}
+      \toprule
+      $\beta$ & Eff.\\
+      \midrule
+      $1/1024$ & 0.976\\
+      $1/64$ & 0.842\\
+      $1/16$ & 0.703\\
+      $1/4$ & 0.598\\
+      \textcolor{teal}{$0.934$} & \textcolor{teal}{0.558}\\
+      $1$ & 0.557\\
+      $4$ & 0.545\\
+      \bottomrule
+    \end{tabular}
+
+    \end{table}}
+\end{multicols}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation results.}
+\begin{center}
+\begin{small}
+\begin{table}
+\centering
+\begin{center}
+  \caption{$n \times$ MSE's of MLE, MDPDE and MEWDE for $(1-\epsilon)N(0,1) + \epsilon N(0, {\sigma_c}^2)$ model. \\$n=150$ and $nrep=1000$.}
+\end{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|r|}{$\sigma_c$:} & \multicolumn{4}{c|}{2} & \multicolumn{3}{c|}{3} \\ \hline
+\multicolumn{2}{|r|}{$\epsilon$:} & 0.0 & 0.05 & 0.10 & 0.20 & 0.05 & 0.10 & 0.20 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{MLE} & \textcolor{red}{0.476} & 1.494 & 3.755 & 11.439 & 5.848 & 19.249 & 58.034 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.5512)} & 0.675 & 0.915 & 1.300 & 3.435 & 0.982 & 1.676 & 5.540 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(0.0625)} & 0.680 & \textcolor{red}{0.895} & \textcolor{red}{1.205} & 3.037 & \textcolor{red}{0.929} & \textcolor{red}{1.437} & \textcolor{red}{4.232} \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.7989)} & 0.793 & 1.014 & 1.341 & 3.134 & 1.083 & 1.665 & 4.766 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(0.25)} & 0.794 & 1.009 & 1.315 & \textcolor{red}{3.016} & 1.069 & 1.604 & 4.438 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.9376)} & 0.852 & 1.070 & 1.389 & 3.104 & 1.144 & 1.717 & 4.717 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(1)} & 0.852 & 1.069 & 1.383 & 3.077 & 1.141 & 1.705 & 4.648 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.9835)} & 0.87 & 1.088 & 1.405 & 3.105 & 1.164 & 1.738 & 4.727 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(4)} & 0.87 & 1.088 & 1.404 & 3.099 & 1.163 & 1.735 & 4.711 \\ \hline
+\end{tabular}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+
+
+
+
+\subsection{Application to \textit{Drosophila} data.}
+\begin{frame}{Summary of results.}
+\begin{multicols}{2}
+    \begin{table}[h]
+    \centering
+    \caption{$\hat{\lambda}$ for Drosophila dataset under Poisson model for MDPDE.}
+    \begin{tabular}{lc}
+      \toprule
+      $\alpha$ & $\hat{\lambda}$\\
+      \midrule
+      $0$ & 3.059\\
+      $0.001$ & 2.506 \\
+      $0.01$ & 0.447 \\
+      \textcolor{teal}{$0.02$} & \textcolor{teal}{0.394} \\
+      \textcolor{teal}{$0.05$} & \textcolor{teal}{0.393}\\
+      $0.10$ &  0.392\\
+      $0.25$ &  0.386 \\
+      $0.50$ & 0.375\\
+      $1.00$ &  0.365\\
+      \bottomrule
+    \end{tabular}
+    \end{table}
+
+    \begin{table}[h]
+    \centering
+    \caption{$\hat{\lambda}$ for Drosophila dataset under Poisson model for MEWDE.}
+    \begin{tabular}{lc}
+      \toprule
+      $\beta$ &$\hat{\lambda}$\\
+      \midrule
+      $0$ & 3.059 \\
+      $0.01$ & 1.065 \\
+      $0.20$ & 0.588\\
+      $0.40$ & 0.425\\
+      $0.45$ & 0.405\\
+      $0.47$ & 0.398\\
+      \textcolor{teal}{$0.48$} & \textcolor{teal}{0.395}\\
+      \textcolor{teal}{$0.485$} & \textcolor{teal}{0.393}\\
+      $0.50$ & 0.388\\      
+      \bottomrule
+    \end{tabular}
+    \end{table} \end{multicols}
+\end{frame}
+
+
+
+\section{Conclusion.}
+
+\begin{frame}{Summary of work done.}
+\begin{enumerate}
+    \item Bregman divergence  family studied.
+    \item New class of minimum Bregman divergence-based estimators proposed.
+    \item New estimator recognised as M-estimator; influence function and asymptotic properties studied. \textcolor{teal}{Detailed proof and further discussion to be included later.}
+    \item Robustness properties of $MEWDE(\beta)$ studied; compared with performance of $MDPDE(\alpha)$.
+    \item Simulation studies done for normal location and scale families. \textcolor{teal}{More simulation studies to be included later.}
+\end{enumerate}
+\end{frame}
+
+
+
+\section{References.}
+
+
+
+
+\begin{frame}[allowframebreaks]
+  \bibliography{demo}
+  \bibliographystyle{abbrv}
+\end{frame}
+
+
+
+\end{document}

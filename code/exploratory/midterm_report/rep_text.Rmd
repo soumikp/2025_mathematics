@@ -1,0 +1,677 @@
+---
+title: "Midterm Report"
+author:
+- affiliation: ISRU, Indian Statistical Institute
+  name: Professor A. Basu (ayanbasu@isical.ac.in)
+- affiliation: MS 1706
+  name: Soumik Purkayastha (purkayasthasoumik@gmail.com)
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+output: html_document
+references:
+- DOI: 10.1214/aos/1176343842
+  URL: https://projecteuclid.org/euclid.aos/1176343842
+  author:
+  - family: Beran
+    given: Rudolf
+  container-title: Annals of Statistics
+  id: beran
+  issue: 3
+  issued: 1977
+  page: 445--463
+  title: Minimum Hellinger Distance Estimates for Parametric Models
+  type: article-journal
+  volume: 5
+- URL: https://www.jstor.org/stable/2337385
+  author:
+  - family: Basu
+    given: Ayanendranath
+  - family: Harris
+    given: Ian R.
+  - family: Hjort
+    given: Nils L.
+  - family: Jones
+    given: M. C.
+  container-title: Biometrika
+  id: basu
+  issue: 3
+  issued: 1998
+  page: 549--559
+  title: Robust and Efficient Estimation by Minimising a Density Power Divergence
+  type: article-journal
+  volume: 85
+- DOI: 10.1016/0041-5553(67)90040-7
+  URL: https://www.sciencedirect.com/science/article/abs/pii/0041555367900407
+  author:
+  - family: Bregman
+    given: Lev
+  container-title: USSR Computational Mathematics and Mathematical Physics
+  id: bregman
+  issue: 3
+  issued: 1967
+  page: 200-217
+  title: The relaxation method of finding the common point of convex sets and its
+    application to the solution of problems in convex programming.
+  type: article-journal
+  volume: 7
+- author:
+  - family: Huber
+    given: Peter J.
+  container-title: John Wiley & Sons, New York.
+  id: huber
+  issued: 1981
+  title: Robust statistics
+  type: book
+- author:
+  - family: Hampel 
+    given: F.R.
+  - family: Ronchetti
+    given: E.M.
+  - family: Rousseeuw
+    given: P.J.
+  - family: Stahel
+    given: W.A.
+  container-title: John Wiley & Sons, New York.
+  id: hampel
+  issued: 1986
+  title: Robust Statistics - The Approach Based on Influence Functions.
+  type: book
+- author:
+  - family: Basu
+    given: A.
+  - family: Shioya
+    given: H.
+  - family: Park
+    given: C.
+  container-title: CRC Press
+  id: basu2
+  issued: 2011
+  title: Statistical Inference -- The Minimum Distance Approach
+  type: book
+---
+<style>
+body {
+text-align: justify}
+</style>
+
+
+```{r setup, include=FALSE, message=FALSE}
+suppressMessages(library(knitr))
+knitr::opts_chunk$set(echo = TRUE)
+library(knitr)
+library(kableExtra)
+library(plotly) 
+```
+## 0. Project Proposal 
+
+<details><summary><font color="blue">Click here.</font></summary>
+<p>
+
+Let $X_1, \ldots, X_n$ be a random sample from the distribution $\mathscr{G}$ which is
+modelled by a parametric family $\mathscr{F}_\theta$, $\theta \in \Theta$. We wish to estimate the value of the model parameter $\theta$ by choosing the model density which gives the closest fit to the
+data. **_One of our main aims in this project is to estimate the parameter $\theta$ efficiently and robustly, and study behaviour of said estimator._**
+
+In the case with discrete models, our aim here is to estimate the unknown parameter $\theta$ by making use of relative frequencies of values observed in a given sample. Standard approaches involve finding the following minimum distance estimator $\hat{\theta}$ of  $\theta$, based on the disparity $\rho_C$ (assuming such a minimum exists): 
+$$\hat{\theta} = \underset{\theta \ \in \ {\Theta}}{\mathrm{argmin}} \ \rho_C (d_n, f_\theta) \tag{1.1}$$
+where $d_n (x)$ is the relative frequency of the value $x$ in the random sample described above and $f_\theta$ be the associated class of model densities.
+
+As is evident, this approach will give rise to some challenges in case of continuous models. The data are discrete, but, unlike the previous setup, the model is continuous. The previous approach of using relative frequencies to represent a non-parametric density estimate of the true model will no longer work here. As an alternative, we have to use some form of **non-parametric smoothing such as kernel density estimation** to produce a continuous estimate of the true density. Some problems of this approach include (1) the associated complications of non parametric smoothing such as those related to bandwidth selection in continuous models; these problems are inherited by the minimum distance estimator constructed in this manner and (2) slow rate of convergence of the non-parametric density estimate to the density of the true model in higher dimensions -- as a result, the estimator under consideration requires additional fits to have appropriate rates of convergence.
+
+
+
+Basu and Lindsay (1994) considered another modification of this approach, where the model is smoothed with the same kernel as the data to reduce the dependence of the procedure on the smoothing method. Although this procedure largely reduces the effect of the bandwidth, the process still involves a non-parametric smoothing component. 
+
+We look at another approach: **density based minimum divergence methods under the class of Bregman divergences**. Consider a parametric family of distributions $\mathscr{F}_\theta$. Let $f_\theta$ be the associated class of model densities. Let us look at three separate estimators. 
+
+1. The **maximum likelihood estimator** can be expressed as the minimiser of the Kullback-Leibler divergence as follows: 
+$$\hat{\theta} = \underset{\theta \ \in \ {\Theta}}{\mathrm{argmin}} \ \int g(x) log\Big(\frac{g(x)}{f_{\theta}(x)}\Big)  dx. \tag{1.2.a}$$
+Given a sample $X_1, \tag, X_n$, the resultant estimating equation is as follows:
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) = \int u_{\theta}(x) f_{\theta}(x) dx. \tag{1.2.b}$$
+Under standard regularity conditions imposed on $\mathscr{F}_\theta$, the right side of $\tag{(2.b)}$ equals zero.
+
+
+ 2. The **minimum $L_2$ distance** estimator is given by:
+ 
+$$\hat{\theta} = \underset{\theta \ \in \ {\Theta}}{\mathrm{argmin}} \ \int \{g(x) -f_\theta(x)\}^2 dx. \tag{1.3.a}$$
+
+Given a sample $X_1, \tag, X_n$, the resultant estimating equation is as follows:
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i)f_{\theta}(X_i) = \int u_{\theta}(x) f_{\theta}^2(x) dx. \tag{1.3.b}$$
+3.The **minimum Density Power Divergence** estimator with tuning parameter $\alpha$ has the following estimating equation.
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i)f_{\theta}^{\alpha}(X_i) = \int u_{\theta}(x) f_{\theta}^{1+\alpha}(x) dx. \tag{1.4}$$
+
+
+
+In general, let us consider an estimating equation under the **weighted likelihood estimation** setup.
+$$n^{-1} \sum_{i=1}^{n}  u_{\theta}(X_i) w_{\theta}(X_i) = \int u_{\theta}(x) w_{\theta}(x)  f_{\theta}(x)    dx \tag{1.5}$$
+In $(2.b)$ we had $w_{\theta}(x) \equiv 1$, in $(3.b)$ we had $w_{\theta}(x) = f_{\theta}(x)$ and in  $(4)$ we had $w_{\theta}(x) = f_{\theta}^{\alpha}(x)$.
+
+We now look at the class of **_Bregman distances_** given by $$\int \big[ B(g(x)) - B(f_\theta(x)) - \{g(x) - f_\theta(x)\}B'(f_\theta(x))\big]dx \tag{1.6}$$
+where B is a convex function. One can see that the estimators which minimise the Kullback-Leibler Divergence, the $L_2$ distance and the Density Power Divergence all belong to the class of Bregman divergences.  The estimating equation arising from this distance is given by:
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx.\tag{1.7}$$
+Comparing ${(1.6)}$ and ${(1.7)}$, we can obtain a relation between the B function of Bregman distance and the weight function of weighted likelihood estimating equation. 
+$$B''({f_\theta}(x)) f_{\theta}(x) = w_{\theta}(x).\tag{1.8}$$
+Using convexity of $B$ and non negativity of $f_\theta$, we can see that the weight function will be non-negative. Our goals are as follows. 
+
+1. To explore various forms of the weight function $w_{\theta}(x)$ and arrive at appropriate classes of convex functions $B$. 
+2. Due to considerations of robustness, we will look at weight functions which obey the constraint that if for any $x$, $f_\theta(x) \le \epsilon$, we have $w_\theta(x) \le \delta$ where $\epsilon$ and $\delta$ are sufficiently small.
+3. Look for those classes in particular which contain, as a special case, the maximum likelihood estimator. 
+
+
+As $(1.7)$ can be recognised as the estimating equation of an M estimator, we can easily adapt the asymptotic properties of M estimators here. The influence function of the resulting estimator may be easily found as well. 
+</p>
+</details>
+
+
+## 1. Introduction.
+
+In parametric inference, the **density-based minimum divergence approach** has been a historically popular technique. The main idea is to estimate the parameter of interest through minimising a data-based estimate of a suitably chosen divergence between the assumed model density and the 'true' density underlying the data. Many of these methods have been particularly useful because of the strong robustness properties that they inherently possess. However, there is an inevitable trade-off between efficiency (when the appropriate model is chosen to describe the data) and robustness (when it is not). Under the usual set of regularity conditions, the maximum likelihood estimator (MLE) is found to have the lowest asymptotic variance among all other estimators. However, in many situations, it is found to have extremely poor performance as a robust estimator of the parameter(s) of interest. 
+
+A good estimation procedure was proposed by @beran by making use of the *Hellinger distance* which gave rise to the minimum Hellinger Distance Estimator (MHDE). Not only does this estimator have good robustness properties -- something which the MLE lacks, it also shares full asymptotic efficiency with the MLE at the true model. A major criticism of this estimation procedure is that it involves the use of some form of non-parametric smoothing such as kernel density estimation to produce a continuous estimate of the true density. Some problems of this approach include the following. 
+
+1. The associated complications of non parametric smoothing such as those related to bandwidth selection in continuous models; these problems are inherited by the minimum distance estimator constructed in this manner. 
+2. Slow rate of convergence of the non-parametric density estimate to the density of the true model in higher dimensions - as a result, the estimator under consideration requires additional fits to have appropriate rates of convergence.
+
+An improvement was made when @basu introduced an estimation procedure which did not require any such non-parametric smoothing. The process made use of **Density Power Divergence** -- a family of density based divergence measures, controlled by a tuning parameter ${\alpha}$. The resultant estimator was the minimum Density Power Divergence (${DPD(\alpha)}$) estimator. It is interesting to note that this family of divergences represents a subclass of the divergences proposed by @bregman. Here, we have started from the generic form of the Bregman divergence, and proposed a new family of divergences, indexed by a tuning parameter. One estremely important consequence of this kind of a formulation is that we can recognise the resultant minimum Bregman divergence estimator as an M-estimator.
+
+In Section 2, we will begin by discussing how the estimator arising from minimum Bregman divergence can be recognised as a weighted likehood estimation procedure. Next, we will introduce the new family of divergences -- called **Exponential Weight-based Divergences**. The tuning parameter associated with this divergence will be ${\beta}$. Like ${DPD(\alpha)}$, the corresponding minimum divergence estimator will be called ${EWD(\beta)}$.
+In Section 3, we will make use of the M-estimator formulation to describe various properties of the ${EWD(\beta)}$ estimator. Next, in Section 4,  we investigate the performance of the ${EWD(\beta)}$ estimator in several common parametric families and illustrate the performance of the method in two examples. 
+
+
+## 2. The exponential weight-based divergence.
+
+The original goal of the Bregman divergence (defined in the context of convex programming) was to define a distance between two points in ${\mathbb{R}^d}$. It is similar to a metric, but satisfies neither the triangle inequality, nor symmetricity requirements. Let ${B: \Omega \rightarrow \mathbb{R}}$ be a continuously differentiable, strictly convex function defined on a closed convex set ${\Omega}$. The *Bregman distance associated with B* for $p,q \in \Omega$ is as follows:
+
+$${D_{B}(p,q)=B(p)-B(q)-\langle \nabla B(q),p-q\rangle} \tag{2.1}$$
+
+For finding the Bregman divergence between two densities ${f}$ and ${g}$, such a formulation can be extended as follows.
+
+$$ {D_{B}(g,f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B\ '(f(x))]dx} \tag{2.2}$$
+
+The function $B$ clearly is not uniquely defined, as both $B(y)$ and $B(y) + ay + b$ would give rise to the exact same divergence. 
+
+Let us now focus on the estimation procedure by which one can find the minimum Bregman divergence based estimator for a general convex $B$ function. Given a random sample $X_1, \ldots, X_n$ from the distribution $\mathscr{G}$, we choose to model this data by a parametric family $\mathscr{F}_\theta$, $\theta \in \Theta$. Specifically, we wish to estimate the value of the model parameter $\theta$ by choosing the model density which gives the closest fit to the data in the Bregman divergence sense. Let $g$ and $f_{\theta}$ be the density functions associated with $\mathscr{G}$ and $\mathscr{F}_\theta$ respectively.  
+
+$${D_{B}(g,f_{\theta})=\int_x [B(g(x))-B(f_{\theta}(x))- (g(x)-f_{\theta}(x))B\ '(f_{\theta}(x))]dx} \tag{2.3}$$
+
+Let $u_{\theta}(x) = \nabla_{\theta} log(f_{\theta}(x))$ be the likelihood score function of the model being considered. Under differentiability of the model with respect to $\theta$, the minimisation of the term defined in (2.3) gives rise to the following estimating equation.
+
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx.\tag{2.4}$$
+
+Comparing with the general form of weighted likelihood estimation given below:
+
+$$n^{-1} \sum_{i=1}^{n}  u_{\theta}(X_i) w_{\theta}(X_i) = \int u_{\theta}(x) w_{\theta}(x)  f_{\theta}(x)    dx \tag{2.5}$$
+we can obtain a relation between the $B$ function of Bregman distance and the weight function of weighted likelihood estimating equation. 
+
+$$B''({f_\theta}(x)) f_{\theta}(x) = w_{\theta}(x).\tag{2.6}$$
+
+Using convexity of $B$ and non negativity of $f_\theta$, we can see that the weight function will be non-negative. Let us explore some common choices of the weight function and the associated $B$ function. 
+
+1. The Kullback-Leibler divergence and estimating equation which give rise to the MLE are as follows. 
+
+$$D_{KL}(g, f_{\theta}) = \int g(x)\ log \Big(\frac{g(x)}{f_{\theta}(x)}\Big) dx. \tag{2.7.a}$$
+
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) = \int u_{\theta}(x) f_{\theta}(x) dx. \tag{2.7.b}$$
+Here, $w_{\theta}(x) \equiv 1$. Consequently, $B(x) = xlog(x) - x.$ 
+
+2. The divergence and associated estimating equation which gives rise to the minimum ($L_2$) estimator are as follows. 
+
+$$D_{L_{2}}(g, f_{\theta}) = \int [g(x) - f_{\theta}(x)]^2dx. \tag{2.8.a}$$
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f_{\theta}(x_i) = \int u_{\theta}(x) f^{2}_{\theta}(x) dx. \tag{2.8.b}$$
+Here, $w_{\theta}(x) = f_{\theta}(x)$. Consequently, the $B(x) =  {x^{2} - x}$.
+
+
+3. As a generalisation of $(2.7)$ and $(2.8)$ above, we look at $DPD(\alpha)$. 
+
+$$D_{DP(\alpha)}(g, f_{\theta}) = \int \Big[ f_{\theta}^{1+\alpha}(x) - \Big(1+\frac{1}{\alpha}\Big) g(x) f^{\alpha}_{\theta}(x) + \frac{1}{\alpha} g^{1+\alpha}(x)\Big] dx,\ \ \  \beta > 0.  \tag{2.9.a}$$
+
+The estimating equation which gives rise to the MDPDE($\alpha$) is as follows. 
+
+$$n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f^{\alpha}_{\theta}(x_i) = \int u_{\theta}(x) f^{1+\alpha}_{\theta}(x) dx. \tag{2.9.b}$$
+Here, $w_{\theta}(x) = f^{\alpha}_{\theta}(x)$. Consequently, the $B(x) =  (x^{1+\alpha} - x)/\alpha$. Plugging in $\alpha=1$, we get the minimum $L_2$ estimator. Taking $\alpha \rightarrow 0$ gives us the MLE. 
+
+_Now, we can do one of two things: we can either start with a specific form of the convex function $B$ and arrive at the weighted likelihood estimation setup, or we can begin with a specific kind of weight function -- **motivated by considerations of robustness** -- and reach our convex function $B$._
+
+Our understanding is that a contaminating point, under a given model $f_{\theta}$ will have a small probability -- our treatment of outliers is based on probability, rather than a geometric approach. Based on this, we keep the following idea in mind:  For a fixed $\theta$ (i.e., for a given model), if for any value of $x$, the value of $f_{\theta}(x)$ is 'small', we will choose to downweight that particular observation in our estimation procedure. 
+
+We now compare various weight functions graphically to get an understanding of how this 'down-weighting' happens. 
+
+```{r weight.dpd.graphs, echo=FALSE, fig.align='center',  out.width = '100%'}
+
+x<-seq(0, 3, 0.001)
+
+w.mle<-x^0
+w.l2<-x
+w.dpd.4<-x^0.4
+w.dpd.2<-x^0.2
+w.dpd.6<-x^0.6
+w.dpd.8<-x^0.8
+
+oldw <- getOption("warn")
+options(warn = -1)
+
+suppressMessages(library(plotly))
+suppressWarnings(library(plotly))
+
+options(warn = oldw)
+
+
+
+plotly::plot_ly(x=~x)%>%
+  add_trace(y=~w.mle, type="scatter", mode="lines", name="MLE(a -> 0)")%>%
+  add_trace(y=~w.dpd.2, type="scatter", mode="lines", name="DPD(0.2)")%>%
+  add_trace(y=~w.dpd.4, type="scatter", mode="lines", name="DPD(0.4)")%>%
+  add_trace(y=~w.dpd.6, type="scatter", mode="lines", name="DPD(0.6)")%>%
+  add_trace(y=~w.dpd.8, type="scatter", mode="lines", name="DPD(0.8)")%>%
+  add_trace(y=~w.l2, type="scatter", mode="lines", name="L2(a = 1)")%>%
+  layout(title="Weight functions associated with DPD",
+         xaxis=list(title="f(x)", mirror=TRUE, linecolor="BLACK", linewidth=1),
+           yaxis=list(title="w(f(x))", mirror=TRUE, linecolor="BLACK", linewidth=1))
+```
+
+So we see that for any $x$ such that $f_{\theta}(x) \leq 1$, the $MDPDE(\alpha)$ tends to downweight that particular $x$ for $\alpha > 0.$ Obviously, for $\alpha = 0,$ we have the MLE, which gives equal importance to all obervations -- this is the reason why it has very poor robustness when dealing with contaminated data. 
+
+We now propose a separate class of divergences based on a different choice of weight function. The **Exponential Weight-based Divergence** has the following weight function. 
+
+$$w_{\theta}(x) = 1 - exp\Big({-\frac{f_{\theta}(x)}{\beta}}\Big), \ \ \beta\geq 0. \tag{2.10}$$
+
+Making use of $(2.6)$: 
+
+$$B''(x) = \frac{1}{x}(1-exp(-\frac{x}{\beta}))$$
+  $$\Rightarrow B''(x) = \frac{1}{x} \Big[ 1 - \{1 - \frac{x}{\beta} +\frac{x^2}{2! \beta^2} - \frac{x^3}{3! \beta^3} + \ldots \}\Big]$$
+  
+   $$\Rightarrow B''(x) = \frac{1}{\beta} \Big[1 -  \frac{x}{2! \beta} +  \frac{x^2}{3! \beta^2} \ldots \}\Big]$$
+    
+There is no neat closed form expression for $B$ in this case, but we numerically evaluate $B$ using the following formula. 
+    
+$$B(x) = \frac{x^2}{\beta}\Big[ \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1) }\Big] \tag{2.11}$$
+Again, we compare the weight functions graphically. 
+
+```{r weight.ewd.graphs, echo=FALSE, fig.align='center',  out.width = '100%'}
+
+x<-seq(0, 4, 0.001)
+
+w.mle<-x^0
+w.ewd.4<-1-exp(-x/0.4)
+w.ewd.2<-1-exp(-x/0.2)
+w.ewd.6<-1-exp(-x/0.6)
+w.ewd.8<-1-exp(-x/0.8)
+
+oldw <- getOption("warn")
+options(warn = -1)
+
+suppressMessages(library(plotly))
+suppressWarnings(library(plotly))
+
+options(warn = oldw)
+
+
+
+plot_ly(x=~x)%>%
+  add_trace(y=~w.mle, type="scatter", mode="lines", name="MLE(b -> 0)")%>%
+  add_trace(y=~w.ewd.2, type="scatter", mode="lines", name="EWD(0.2)")%>%
+  add_trace(y=~w.ewd.4, type="scatter", mode="lines", name="EWD(0.4)")%>%
+  add_trace(y=~w.ewd.6, type="scatter", mode="lines", name="EWD(0.6)")%>%
+  add_trace(y=~w.ewd.8, type="scatter", mode="lines", name="EWD(0.8)")%>%
+  layout(title="Weight functions associated with EWD",
+         xaxis=list(title="f(x)", mirror=TRUE, linecolor="BLACK", linewidth=1),
+           yaxis=list(title="w(f(x))", mirror=TRUE, linecolor="BLACK", linewidth=1))
+```
+
+
+We see that the set of observations $\{x: f_{\theta}(x) \geq c_{\beta} \}$ gets almost equal weight. The value of $c_{\beta}$ is a function of the tuning parameter $\beta$. The observations belonging to $\{x: f_{\theta}(x) < c_{\beta} \}$ are down-weighted by a factor as given by the weight function described in (2.10) above. 
+
+
+Making use of $(2.4)$ and $(2.11)$ we can obtain the associated divergence -- the **Exponential Weight-based Divergence**. The associated **minimum exponential weight-based divergence estimator - MEWDE** would be the solution to $(2.5)$, again using the same $B$ as defined in $(2.11)$.
+
+
+## 3. Properties.
+
+### 3.1 Link with M-estimation.
+
+The $EWD(\beta)$ based estimator is an M-estimator (see @huber and @hampel for more). An M-estimator can be obtained from the estimating equation given by: 
+
+$$\sum_{i=1}^{n} \psi (x_i, \theta) = 0. \tag{3.1}$$
+The $\psi$ function for $EWD(\beta)$ based estimator can be expressed as: 
+
+$$\psi(x, \theta) = u_{\theta}(x) [1-exp(-{f_{\theta}(x)}/{\beta})] - \int_t u_{\theta}(t) [1-exp(-{f_{\theta}(t)}/{\beta})]f_{\theta}(t) dt. \tag{3.2}$$
+$(3.2)$ gives us an unbiased estimating equation as follows. 
+
+
+$$\sum_{i=1}^{n} u_{\theta}(x_i) [1-exp(-{f_{\theta}(x_i)}/{\beta})] = \int_t u_{\theta}(t) [1-exp(-{f_{\theta}(t)}/{\beta})]f_{\theta}(t) dt. \tag{3.3}$$
+Note that $(3.3)$ can be recognised as  the estimating equation resuilting in a method-of-moments based estimator as well. 
+
+We are now free to derive theoretical properties of the $MEWDE(\beta)$ by making use of the properties of M-estimator. 
+
+
+### 3.2 Asymptotic distribution.
+
+We now present the asymptotic distribution of the $MEWDE$, when the true distribution $G$ from which the data is generated is not necessarily in the model being studied. We take $\theta_g$ as the best fitting parameter, and $t$ is a generic element in $\Omega$. 
+
+Let $X_1, \ldots, X_n$ be a random sample from the distribution $\mathscr{G}$ having density $g$.
+Further, define $T_\beta(G) = \theta_g = (\theta_1,\ldots, \theta_s)$. Let $\hat{\theta} = \hat{\theta}_n$ be the minimiser of $(2.4)$, using the $B$ function defined in $(2.11)$. Let $K = K(\theta)$ be the covariance function of $T = u_{\theta}(x)[1-exp(-f_{\theta}(x)/\beta)]$ under G, i.e., 
+$$\begin{aligned}
+K &= \int u_{\theta}(x) u^T_{\theta}(x) [1-exp(-f_{\theta}(x)/\beta)]^2 dG(x) - \xi_{\theta}\xi^{T}_{\theta}, \\
+\xi_{\theta} &= \int u_{\theta}(x)[1-exp(-f_{\theta}(x)/\beta)] dG(x).
+\end{aligned}$$
+
+
+For any given $\beta$, we make the following assumptions. These are nothing but extensions of the conditions of @basu2. 
+
+1. The distributions $F_{\theta}$ of $X$ have common support, so that the set $\chi = \{x: f_{\theta}(x) > 0\}$ is independent of $\theta$. The distribution of $G$ is also supported on $\chi$, on which the corresponding density $g$ is greater than zero. 
+2. There is an open subset $\omega$ of the parameter space $\Omega$ containing the best fitting parameter $\theta_{g}$ such that for almost all $x \in \chi$ and all $\theta \in \omega$, the density $f_{\theta}(x)$ is three times differentiable with respect to $\theta$ and the third partial derivatives are continuous with respect to $\theta$. 
+3. The integrals $\int \big[f_{\theta}(x) B'(f_{\theta}(x)) - B(f_{\theta}(x)) \big] dx$ and $\int B(f_{\theta}(x)) g(x) dx$ can be differentiated three times with respect to $\theta$ and the derivatives can be taken under the integral sign. 
+4. The $s \times s$ matrix defined by $$J_{k,l}(\theta) = 
+
+$$
+
+
+
+
+
+
+
+
+
+Using $(3.2)$, we see that $\int \psi(x, \theta) dG(x) = 0$ when $\mathscr{G} \in \mathscr{F_{\theta}}$. The functional $T_{\beta}(G)$ associated with the $MEWDE(\beta)$ is _Fisher consistent_ -- i.e., $T_{\beta}(F_{\theta_{0}}) = \theta_{0}, \forall \ \theta_{0} \in \Theta$. When $g$ is not in the model, $\theta(\beta) = T_{\beta}(G)$ will solve the theoretical version of the estimating equation $(3.3)$ which may be expressed as
+
+$$\int_t u_{\theta}(t) [1-exp(-{f_{\theta}(t)}/{\beta})]g(t) dt = \int_t u_{\theta}(t) [1-exp(-{f_{\theta}(t)}/{\beta})]f_{\theta}(t) dt. \tag{3.4}$$
+Further, we define the following quatitites.
+
+$$u_{\theta}(x) = \nabla_{\theta}\ log (f_{\theta}(x)).$$
+$$I_{\theta} = - \ \nabla_{\theta}\ u_{\theta}(x).$$
+$$w_{\theta}^{\beta} = 1- exp(-\frac{f_{\theta}(x)}{\beta}).$$
+$$J(\beta) = \int_{x} u_{\theta}(x) u^{t}_{\theta}(x) w_{\theta}^{\beta}(x) f_{\theta}(x) dx.  $$
+
+
+
+
+When the true distribution $G$ belongs to the model, i.e., $G \equiv F_{\theta}$ for some $\theta \in \Omega$, the formula for $J=J_{\beta}(\theta)$, $K=K_{\beta}(\theta)$ and $\xi=\xi_{\beta}(\theta)$ simplify to: 
+
+\begin{equation}
+\begin{aligned}
+  J = \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1- exp(-f_{\theta}(x)/\beta)) dx. \\
+  K = \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1- exp(-f_{\theta}(x)/\beta))^{2} dx. \\
+  \xi = \int u_{\theta}(x) f_{\theta}(x) (1- exp(-f_{\theta}(x)/\beta)) dx.\\
+\end{aligned}
+\end{equation}
+
+Using $(3.6)$, it is interesting to compute and compare asymptotic relative efficiencies of both the $MEWDW(\beta)$ and $MDPDE(\alpha)$ for the normal location family. We do so and present our findings below. 
+
+```{r avar, echo=FALSE, results = 'asis'}
+tune.avar.ewd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+tune.avar.dpd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+tab1<-rbind(round(2^seq(-10, 2), 3), 
+           round(1/sapply(2^seq(-10, 2), tune.avar.ewd), 3))
+rownames(tab1)<-c("Tuning", "ARE(EWD)")
+
+tab2<-rbind(round(2^seq(-10, 2), 3), 
+            round(1/sapply(2^seq(-10, 2), tune.avar.dpd), 3))
+rownames(tab2)<-c("Tuning", "ARE(DPD)")
+
+kable(tab1, 
+      align="c", 
+      caption = "Table 1: Asymptotic relative efficiency of MEWDE under the normal location mode.")%>%
+  kable_styling(bootstrap_options = c("striped", 
+                                      "hover", 
+                                      "condensed", 
+                                      "responsive")) %>%
+  row_spec(1, 
+           bold = T, 
+           color = "white", 
+           background = "#D7261E")
+
+kable(tab2, 
+      align="c", 
+      caption = "Table 2: Asymptotic relative efficiency of MDPDE under the normal location mode.")%>%
+  kable_styling(bootstrap_options = c("striped", 
+                                      "hover", 
+                                      "condensed", 
+                                      "responsive")) %>%
+  row_spec(1, 
+           bold = T, 
+           color = "white", 
+           background = "#228B22")
+```
+
+
+We see that as we move the value of the tuning parameter away from zero, the efficiency of $MDPDE$ drops much more rapidly as compared to $MEWDE$. This leads to the hunch that for values of the concerned tuning parameter larger a certain threshold, the asymptotic variance $MEWDE$ is much less than that of $MDPDE$. It is interesting to know what this threshold might be. We investigate further as we plot asymptotic variances of MEWDE and MDPDE under the normal location mode as functions of their respective tuning parameters (see *Fig. 1*). It turns out (through numerical calculations) that for $\alpha_0=\beta_0=0.91486$, the asymptotic relative efficiencies for the estimators are the same under the normal location model, i.e., for sufficiently large $n$, 
+
+$$\mathbb{V}(\sqrt{n}MDPDE(\alpha_0)) \approx \mathbb{V}(\sqrt{n}MEWDE(\beta_0)).$$
+
+It may be interesting to compare robustness properties of $MDPDE(\alpha_0)$ and $MEWDE(\beta_0)$. Extending this futher, if, for any given value of $\beta'$, we can find some $\alpha'$ such that for sufficiently large $n$, we have
+
+$$\mathbb{V}(\sqrt{n}MDPDE(\alpha')) \approx \mathbb{V}(\sqrt{n}MEWDE(\beta')) \tag{3.7}$$
+then we can study and compare robustness properties of the $MDPDE(\alpha')$ and $MEWDE(\beta')$ in the framework of cases with contaminated data. 
+
+```{r plot1, echo=FALSE, fig.align="center", fig.width=9.5}
+tune.avar.ewd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+tune.avar.dpd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+
+x<-seq(0.0001, 2, 0.0001)
+y.ewd<-sapply(x, tune.avar.ewd)
+y.dpd<-sapply(x, tune.avar.dpd)
+
+
+
+suppressMessages(library(plotly))
+
+p1<-plot_ly(x=~x)%>%
+  add_trace(y=~y.dpd, 
+            type="scatter",
+            mode="lines", 
+            name="MDPDE")%>%
+  layout(yaxis = list(linecolor = "black", 
+                      linewidth = 0.5,
+                      mirror = T, 
+                      title="Asymptotic variances"),
+         xaxis = list(linecolor = "black", 
+                      linewidth = 0.5, 
+                      mirror = T, 
+                      title="Tuning parameter"))
+  
+p2<-plot_ly(x=~x)%>%
+  add_trace(y=~y.ewd, 
+            type="scatter",
+            mode="lines", 
+            name="MEWDE")%>%
+  layout(yaxis = list(linecolor = "black", 
+                      linewidth = 0.5,
+                      mirror = T, 
+                      title="Asymptotic variances"),
+         xaxis = list(linecolor = "black", 
+                      linewidth = 0.5, 
+                      mirror = T, 
+                      title="Tuning parameter"),
+         title="Plotting Asymptotic Variance of minimum EWD estimators.")
+
+subplot(p1, p2)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- which is modelled by a parametric family $\mathscr{F}_\theta$, $\theta \in \Theta$ ($\mathscr{G}$ is not necessarily in the family of models being considered). In the following, $\theta(\beta)$ represents the best fitting value of the parameter, in the sense of minimising the discrepancy $D_{EW(\beta)}(g, f_t)$, where t denotes a generic element of $\Omega$, value of $\beta$ being fixed.  -->
+
+<!-- $$\theta(\beta) == \underset{t \in \Omega}{\mathrm{argmin}}\ D_{EW(\beta)}(g, f_t) \tag{3.3}$$ -->
+
+
+
+### 3.3 Influence function.
+Again, we recall our formulation of minimum EWD estimators as M-estimators. 
+Based on this, we can easily find the influence function of $MEWDE(\alpha)$. Based on the nature of its influence function, we can commment on robustness properties of the associated minimum $EWD$ estimator. 
+
+As per the general setup described in Section $3.2$, we find that the influence function associated with the $MEWDE(\beta)$ estimator is given by: 
+
+$$IF(y) = J^{-1}_{\beta}(\theta) \{u_{\theta}(y)(1- exp(-f_{\theta}(y)/\beta)) - \xi_{\beta}(\theta) \}, \tag{3.8}$$
+
+where the quantities $J_{\beta}(\theta)$ and $\xi_{\beta}(\theta)$ are given by $(3.5)$. These quantities get simplified furtherto $J$ and $\xi$ respectively in the case that the true distribution $G$ belongs to the model under consideration. Assuming $J$ and $\xi$ to be finite, the influence function turns out to be bounded whenever the quantity $u_{\theta}(y)(1- exp(-f_{\theta}(y)/\beta))$ is bounded in $y$. This is true for most standard parametric families, for all values of $\beta > 0$. In the case that $\beta = 0$, we get the special Kullback Leibler divergence, which is minimised by the maximum likelihood estimate, which does not have a bounded influence function. In **Fig. 2**, we plot the influence functions of $MEWDE(\beta)$ for the $N(\theta, 1)$ family, when the true distribution belongs to the model being considered. It is interesting to note that the **redescending nature** of  $MEWDE(\beta)$ is very clearly observed for $\beta > 0$. For the MLE, it is unbounded. 
+
+```{r fig2, echo=FALSE, fig.align="center", fig.width=9.5}
+inf.func<-function(x, theta, tune){
+  j.func<-function(x, k){(x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)}
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  return((x-theta)*(1-exp(-dnorm(x-theta)/tune))*(1/j))
+}
+
+x<-seq(-4, 4, 0.01)
+
+y0<-x
+y1<-sapply(x, inf.func, theta=0, tune=0.125)
+
+y3<-sapply(x, inf.func, theta=0, tune=0.5)
+
+y6<-sapply(x, inf.func, theta=0, tune=4)
+
+plotly::plot_ly(x=~x)%>%
+  add_trace(y=~y0, 
+            type="scatter", 
+            mode="lines",
+            name="MLE")%>%
+  add_trace(y=~y1, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(0.125)")%>%
+  add_trace(y=~y3, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(0.5)")%>%
+  add_trace(y=~y6, 
+            type="scatter", 
+            mode="lines",
+            name="EWD(4)")%>%
+  layout(yaxis = list(linecolor = "black", 
+                      linewidth = 0.5,
+                      mirror = T, 
+                      title="IF(y)"),
+         xaxis = list(linecolor = "black", 
+                      linewidth = 0.5, 
+                      mirror = T, 
+                      title="y"), 
+         title="Influence Function of minimum EWD estimators.")%>%
+  config(displayModeBar = FALSE)
+
+
+```
+
+The asymptotic variance of $\sqrt n$ times the $MEWDE(\beta)$ can be consistently estimated in a **sandwich** fashion by using the above influence function, as discussed in @huber. Let $K_i = u_{\theta}(X_i)(1- exp(-f_{\theta}(X_i)/\beta)) - \xi_{\beta}(\theta)$ and let $\hat{K_i}$ be the corresponding quantity evaluated at $\hat{\theta}$, with $G_{n}$ plugged in place of $G$. Let $\hat{K} = (n-1)^{-1} \sum_i (K_{i}K^{T}_{i})$. In a similar fashion, we obtain $\hat{J}$ from J by replacing $\theta$ by $\hat{\theta}$, with $G_n$ plugged in place of $G$. Then, the asymptotic variance of $\sqrt n MEWDE(\beta)$ can be consistently estimated by $\hat{J^{-1}}\hat{K}\hat{J^{-1}}.$
+
+
+### 3.4 Equivariance.
+<details><summary><font color="blue">Click here.</font></summary>
+<p>
+We are aware of two major advantages that the MLE enjoys. They are: 
+
+1. Estimates are equivariant with respect to one-one reparametarisations. 
+2. Estimates are equivariant with respect to transformations of data. 
+
+It was established in @basu that while the $MDPDE(\alpha)$ estimator shares the first general property, but not the second. More specifically, if the data is transformed from $X_i$ to $Y_i = h(X_i)$, then we move from $MDPDE(\alpha)$ to $MDPDE^{*}(\alpha)$. 
+
+$$\begin{aligned}
+MDPDE(\alpha) &= \underset{\theta \in \Omega}{\mathrm{argmin}} \int f^{1+\alpha}_{\theta}(x)dx - (1 + 1/\alpha) n^{-1}\sum_{i} f^{\alpha}_{\theta}(X_i)\\
+MDPDE^{*}(\alpha) &= \underset{\theta \in \Omega}{\mathrm{argmin}} \int [f_{\theta}(\eta(y)) |\eta'(y)|]^{1+\alpha} dy - (1 + 1/\alpha) \sum_{i=1}^{n} [f_{\theta}(\eta(y_i)) |\eta'(y_i)|]^{\alpha}
+\end{aligned} $$
+
+where $X_i = \eta(Y_i)$ is the inverse transformation. It can be established that the estimation method is equivariant under a transformation of the type $Y = aX + b$, but not in general, unless the associated tuning parameter $\alpha=0$. Let us discuss these properties under the $MEWDE(\beta)$ framework, using the same notation scheme as before. 
+
+It is clear that if the model is reparametarised with a one-one transformation, say $\theta$ is mapped to $\psi = \psi(\theta)$, where $\psi(\cdot)$ is one-one, then, using the same $\alpha$, we have $$MEWDE_{\psi}(\alpha) = \psi(MEWDE_{\theta}(\alpha))$$. So, both $MEWDE$ and $MDPDE$ share the first property along with the $MLE$. 
+
+Let us now see if the second property holds. 
+
+$$\begin{aligned}
+MEWDE(\beta) &= \underset{\theta \in \Omega}{\mathrm{argmin}} \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i))\\
+MDPDE^{*}(\beta) &= \underset{\theta \in \Omega}{\mathrm{argmin}} \int \big[f_{\theta}(\eta(y)) |\eta'(y)| \ B'(f_{\theta}(\eta(y)) |\eta'(y)|)\ -\  B(f_{\theta}(\eta(y)) |\eta'(y)|)\big] dy - \sum_{i=1}^{n} \big[B'(f_{\theta}(\eta(y_i)) |\eta'(y_i)|)\big] 
+\end{aligned}$$
+
+where we have B as specified in  $(2.11)$
+$$B(x) = \frac{x^2}{\beta} \Bigg[ \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)!(n+1)} \Bigg]$$
+</p>
+</details>
+
+
+
+## 4. Simulation results. 
+
+
+
+
+
+## Something.
+
+
+
+
+
+
+### $\infty$ References
+
+

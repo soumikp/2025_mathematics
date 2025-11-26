@@ -1,0 +1,1352 @@
+\documentclass[a4paper, nocompress]{spie}  %>>> use for US letter paper
+%\documentclass[a4paper]{spie}  %>>> use this instead for A4 paper
+%\documentclass[nocompress]{spie}  %>>> to avoid compression of citations
+
+\renewcommand{\baselinestretch}{1.65} % Change to 1.65 for double spacing
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}      % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{amsmath}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{lipsum}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage[round]{natbib}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+
+%user defined arguments
+\bibliographystyle{plainnat}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{On minimum Bregman divergence estimation.}
+
+\author[a]{%Soumik Purkayastha (MS 1706) \\ Guide: Ayanendranath Basu \\Professor, ISRU, \\Indian Statistical Institute}
+}
+
+
+\authorinfo{E-mail: purkayasthasoumik@gmail.com.}
+
+% Option to view page numbers
+\pagestyle{plain} % change to \pagestyle{plain} for page numbers
+\setcounter{page}{1} % Set start page numbering at e.g. 301
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In this paper a \textbf{new family of minimum divergence estimators based on the Bregman divergence} is proposed.
+The popular \textbf{density power divergence (DPD)} class of estimators is a sub-class of the Bregman divergence.
+In this paper, we propose and study a new sub-class of the Bregman divergence called the \textbf{Exponentially weighted divergence (EWD).}
+Like minimum DPD estimators, the minimum EWD estimator is recognised as an M-estimator. This characterisation is useful while discussing both asymptotic behaviour as well as robustness properties of this class of estimators. Performances of both classes are compared -- both through simulations as well as real life examples. We develop an estimation process not only for independent and homogeneous data, but also for non-homogeneous data. We also develop a robust estimation method for survival data (by making use of the Kaplan Meier estimator) in a parametric framework.
+\end{abstract}
+\keywords{Bregman divergence, Density power divergence, M-estimator, Robust regression, Kaplan-Meier}
+
+\section{INTRODUCTION}
+\label{sec:intro}  % \label{} allows reference to this section
+
+Density based minimum divergence methods are popular tools in statistical inference. In case of the estimation problem, this amounts to estimating the parameters of interest
+%A popular technique in robust parametric estimation is the {\em density-based minimum divergence approach}. This technique describes methods
+%which estimate the parameter(s) of interest
+ through minimising a data-based estimate of some suitably chosen divergence between the assumed model density and the `true' density underlying the data. Many of these methods combine strong robustness properties with high asymptotic efficiency, which is one of the reasons for their popularity.
+%  have been particularly useful because of the strong robustness properties that they inherently possess. Often however, there is a trade-off between efficiency (when the appropriate model is chosen to describe the data) and robustness (when it is not).
+An important class of density based divergences useful in this context is the class of $\phi$ divergences (cite Csiszar 1963). Under standard regularity conditions, all minimum $\phi$ divergence estimators have full asymptotic efficiency at the model (\cite{lindsay1994} + + ); many of them also have attractive robustness properties. The work by \cite{beran1977} who proposed the minimum Hellinger distance estimator (MHDE) appears to be the first which demonstrated that strong robustness properties may be achieved simultaneously with full asymptotic efficiency. Later, the same has been demonstrated with respect to the $\phi$ divergence class (see, eg. \cite{basu2011}). The usefulness of the corresponding procedures in providing robust alternatives to the likelihood ratio test have also been explored in the literature (\cite{simpson1989}; \cite{lindsay1994}; \cite{basu2011}). The extension of this approach beyond the simple i.i.d. data parametric estimation problem has also been attempted by several later authors. On the whole, the utility of the minimum divergence procedures based on $\phi$ divergences is well established.
+
+One of the criticisms
+%For example, the maximum likelihood estimator (MLE), which minimises the Kullback-Leibler divergence enjoys the lowest asymptotic variance among all other estimators under the usual set of regularity conditions when the correct model is specified; however it performs very poorly when the model is not correctly specified. A more robust estimator was proposed by \cite{beran1977} -- making use of the {\em Hellinger distance}, giving rise to the minimum Hellinger Distance Estimator (MHDE). Not only does this estimator have `good' robustness properties, it also shares full asymptotic efficiency at the true model. A major criticism
+ of this estimation procedure is that it involves the use of some form of non-parametric smoothing (such as kernel-based density estimation) to produce a continuous estimate of the true density (which is necessary to construct the divergence when the model has a continuous probability density function). While the kernel density estimation (or other suitable smoothing techniques) represent a very important class of statistical procedures, they are not easy and the bandwidth selection issue can throw up many potential problems. In addition, the convergence of the kernel to the `truth' is always suspect in data sets with high dimensions. The complicated nature of the estimating equation also makes the theoretical derivations harder. Development of methods which eliminate these difficulties may be worthwhile even if it comes with a small loss in asymptotic efficiency.
+%  Naturally, the associated complications of non parametric smoothing (such as those related to bandwidth selection in continuous models) are inherited by the minimum distance estimator constructed in this manner.
+% Moreover, the resultant estimators exhibit slow rates of convergence in higher dimensions and as a result, require additional fits to have appropriate rates of convergence.
+
+Another alternative class of minimum divergence estimators which does not require non-parametric smoothing in the construction of the empirical divergence is the class of minimum {\em Bregman Divergence} estimators.
+%None of these divergences require any non-parametric smoothing in the construction of the empirical divergence measure.
+An important example of divergences in this class is the family of {\em Density Power Divergences}, where the corresponding minimum divergence estimators have been shown to combine strong robustness properties with high asymptotic efficiency (see \cite{basu1998}). Divergences within this class have been called decomposable divergences by (cite broniatowski et. al. 2008) and non-kernel divergences by (jana and basu 2018). These divergences have simple estimating equations and much of their asymptotic properties can be obtained from the M-estimation theory. The Kullback-Leibler divergence, which is a decomposable divergence, is the only common member between the $\phi$ divergence class and the Bregman divergence class.
+%was proposed by \cite{basu1998} -- an estimation procedure which did not require any such non-parametric smoothing was introduced by making use of {\em Bregman Divergences}. A family of density based Bregman divergences (the {\em Density Power Divergence} family) was introduced. The family is indexed by a single parameter $\alpha$ which controls the trade-off between robustness and asymptotic efficiency of the resultant estimator -- the minimum Density Power Divergence estimator, denoted by MDPDE($\alpha$). We will introduce a new family of density based Bregman divergences in this paper, called the {\em Exponentially Weighted Divergence}, controlled by a tuning parameter $\beta$. The corresponding minimum Exponentially Weighted Divergence estimator will be denoted by MEWDE($\beta$).
+
+In the context of robust parametric estimation, specifically, density-based minimum divergence estimation, we have several `good' choices available. In order to justify the development of another family of estimators, we must be able to show that the new estimators are competitive, if not better than the existing standard. Within the class of  minimum divergence estimators which do not require any nonparametric smoothing, we will hold the MDPDE($\alpha$) as the current standard. In this paper, our main aim will be to develop a family of divergences yielding minimum distance estimators which appear to satisfy this requirement. Our proposed class of divergences will be called the {\em Exponentially Weighted Divergence (EWD)}, indexed by a tuning parameter $\beta$. The corresponding minimum Exponentially Weighted Divergence estimator will be denoted by MEWDE($\beta$)
+%
+%In this paper we will show that MEWDE($\beta$) often provide us with many better options than MDPDE($\alpha$).
+
+%\textcolor{red}{The rest of this report is organised as follows. In Section 2, we will begin by discussing how the estimator arising from minimum Bregman divergence can be recognised as a weighted likehood estimation procedure. Next, we will introduce the new family of divergences -- called {\em Exponentially Weighted Divergences}. The tuning parameter associated with this divergence will be ${\beta}$. Like MDPDE($\alpha$), the corresponding minimum divergence estimator will be called MEWDE($\beta$). In Section 3, we will make use of the M-estimator formulation to describe various properties of the MEWDE($\beta$). Next, in Section 4,  we investigate the performance of MEWDEs in the context of homogeneous data.  In Section 5,  we repeat a similar exercise in the context of non-homogeneous data (with special emphasis on robust regression). In Section 6, we discuss an application of MEWDEs to censored data by making use of the popular Kaplan Meier estimator.}
+
+
+
+\section{THE EXPONENTIALLY WEIGHTED DIVERGENCE}
+\label{sec: ewd}
+Originally defined in the context of convex programming by \cite{bregman1967}, the {\em Bregman distance} for $p,q \in \mathbb{R}^d$ is defined as
+\begin{equation*}
+{D_{B}(p,q)=B(p)-B(q)-\langle \nabla B(q),p-q\rangle},
+\end{equation*}
+where $B: \mathbb{R}^d \rightarrow \mathbb{R}$ is a strictly convex function. Because of the convexity of $B$, the measure $D_B(\cdot , \cdot)$ is obviously non-negative and equals zero only when the points are identical. One can extend such a formulation to the case of two probability density functions ${f}$ and ${g}$ and define the divergence
+\begin{equation}
+{D_{B}(g,f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B\ '(f(x))]dx}.
+\label{eq1}
+\end{equation}
+For more information on this see \cite{csiszar1991}.  The minimum Bregman divergence estimation procedure based on a general convex $B$ function may be described as follows. Given a random sample $X_1, \ldots, X_n$ from the distribution $G$, we model these data by a parametric family $\mathscr{F}_\theta := \{F_\theta:\theta \in \Omega\}$. Specifically, we wish to estimate the value of the model parameter $\theta$ by choosing the model density which gives the closest fit to the data in the minimum Bregman divergence sense. Let $g$ and $f_{\theta}$ be the density functions associated with $G$ and $F_\theta$ respectively. The Bregman divergence between $g$ and $f_{\theta}$, given by the right side of (\ref{eq1}) with $f$ replaced by $f_\theta$  may now be obtained as
+%\begin{equation}
+%\label{eq1}
+%    {D_{B}(g,f_{\theta})=\int_x [B(g(x))-B(f_{\theta}(x))- (g(x)-f_{\theta}(x))B\ '(f_{\theta}(x))]dx}.
+%\end{equation}
+%We can easily see that (\ref{eq2}) is the sample analogue of (\ref{eq1}) above.
+\begin{equation}
+\label{eq2}
+  \int   B(g(x)) dx - \int B(f_{\theta}(x)) dx  f_{\theta}(x)B'(f_{\theta}(x)) dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)).
+\end{equation}
+
+Essentially, here we have replaced the theoretical mean $\int B'(f_\theta(x)) g(x)  dx$ with the sample mean based on $X_1, \ldots, X_n$. Grouping the terms of the above equation including terms based only on $f_\theta$, terms based both on $g$ and $f_\theta$ and terms based only on $g$, the above objective function may be expressed as
+
+\begin{equation}
+  \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)) + \int   B(g(x)) dx.
+\end{equation}
+
+The last term in the above expression may be neglected as it has no role in optimisation over $\theta \in \Omega$.
+
+Further, we can neglect the third summand present in (\ref{eq2}) above, as our final aim is to find that value of $\theta \in \Omega$ for which (\ref{eq2}) is minimised. Let $u_{\theta}(x) = \nabla_{\theta} \log(f_{\theta}(x))$ be the likelihood score function of the model being considered. Under differentiability of the model with respect to $\theta$, we get the following estimating equation.
+\begin{equation}
+\label{eq3}
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx.
+\end{equation}
+Comparing with the general form of weighted likelihood estimation given below:
+\begin{equation*}
+    n^{-1} \sum_{i=1}^{n}  u_{\theta}(X_i) w(f_{\theta}(X_i)) = \int u_{\theta}(x) w(f_{\theta}(x))  f_{\theta}(x)    dx,
+\end{equation*}
+we can obtain a relation between the $B$ function of Bregman distance and the weight function of weighted likelihood estimating equation.
+\begin{equation}
+\label{eq4}
+    B''({f_\theta}(x)) f_{\theta}(x) = w(f_{\theta}(x)).
+\end{equation}
+Using convexity of $B$ and non negativity of $f_\theta$, we can see that $w$ will be non-negative. We can easily see that the {\em Kullback-Leibler divergence}, the {\em $L_2$ divergence} and more generally, the  {\em density power divergence} are all special cases of the Bregman divergence. In order to construct a new family of Bregman divergences, we can do one of two things: (1) start with a specific form of the convex function $B$ and arrive at the weighted likelihood estimation setup, or (2) begin with a specific kind of weight function -- \textbf{motivated by considerations of robustness} -- and reach our convex function $B$. We choose the latter approach.
+
+Our understanding is that under a given model $f_{\theta}$, a contaminating point will have a small probability -- our treatment of outliers is probabilistic, rather than a geometric approach. Based on this, we keep the following idea in mind:  For a fixed $\theta$ (i.e., for a given model), if for any observed value $x$, the value of $f_{\theta}(x)$ is `small', we will choose to down-weight that particular observation in our estimation procedure.
+
+\begin{figure}
+
+  \centering
+  \includegraphics[height=10cm]{img1.png}
+  \caption{Plot of weight functions of various DPD($\alpha$).}
+  \label{fig:f1}
+\end{figure}
+
+\noindent We will first study how this `down-weighting' happens in the context of minimum DPD estimation (see Figure \ref{fig:f1}). So we see that for any $x$ such that $f_{\theta}(x) \leq 1$, the MDPDE($\alpha$) tends to downweight that particular $x$ for $\alpha > 0.$ Obviously, for $\alpha = 0,$ we have the MLE, which gives equal importance to all obervations -- this is the reason why it has very poor robustness when dealing with contaminated data.
+
+%
+%
+%
+%Let us explore some common choices of the weight function and the associated $B$ function.
+%\begin{enumerate}
+%  \item The {\em Kullback-Leibler divergence} and estimating equation which give rise to the MLE are as follows.
+%\begin{equation*}
+%\begin{array}{c}
+%D_{KL}(g, f_{\theta}) = \int g(x)\ \log \Big(\frac{g(x)}{f_{\theta}(x)}\Big) dx. \\[\bigskipamount]
+%n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) = \int u_{\theta}(x) f_{\theta}(x) dx.
+%\end{array}
+%\end{equation*}
+%Here, $w_{\theta}(x) \equiv 1$. Consequently, $B(x) = xlog(x) - x.$
+%
+% \item The divergence and associated estimating equation which gives rise to the {\em minimum $L_2$ estimator} are as follows.
+%\begin{equation*}
+%\begin{array}{c}
+%  D_{L_{2}}(g, f_{\theta}) = \int [g(x) - f_{\theta}(x)]^2dx.\\[\bigskipamount]
+%  n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) f_{\theta}(X_i) = \int u_{\theta}(x) f^{2}_{\theta}(x) dx.
+%\end{array}
+%\end{equation*}
+%Here, $w_{\theta}(x) = f_{\theta}(x)$. Consequently, the $B(x) =  {x^{2} - x}$.
+%
+%\item As a generalisation of the divergences above, we look at the {\em $\alpha$-density power divergence} and the associated estimating equation.
+%\begin{equation}
+%\begin{array}{c}
+%\label{eq4}
+%    DPD_{(\alpha)}(g, f_{\theta}) = \int \Big[ f_{\theta}^{1+\alpha}(x) - \Big(1+\frac{1}{\alpha}\Big) g(x) f^{\alpha}_{\theta}(x) + \frac{1}{\alpha} g^{1+\alpha}(x)\Big] dx,\ \ \  \alpha > 0. \\[\bigskipamount]
+%    n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) f^{\alpha}_{\theta}(X_i) = \int u_{\theta}(x) f^{1+\alpha}_{\theta}(x) dx.
+%\end{array}
+%\end{equation}
+%
+%Here, $w_{\theta}(x) = f^{\alpha}_{\theta}(x)$. Consequently, the $B(x) =  (x^{1+\alpha} - x)/\alpha$. The corresponding {\em minimum  density power divergence estimator} MDPDE($\alpha$) minimises/solves (9). Plugging in $\alpha=1$, we get the minimum $L_2$ estimator. Taking $\alpha \rightarrow 0$ gives us the MLE.
+%\end{enumerate}
+
+
+
+
+We now propose a separate class of divergences based on a different choice of weight function. Let us consider the following \textbf{bounded} weight function.
+\begin{equation}
+\label{eq5}
+    w(x) = \left\{
+	\begin{array}{ll}
+		1 - \exp(-x/\beta)  & \mbox{if } \beta > 0 \\
+		1 & \mbox{if } \beta = 0.
+	\end{array}
+\right.
+\end{equation}
+Again, we compare the weight functions graphically in Figure \ref{fig:f2}. Making use of (\ref{eq4}), we can get an expression of the associated $B$ function.
+\begin{equation*}
+    B(x) = \frac{x^2}{\beta}\Big[ \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1) }\Big]
+\end{equation*}
+We can further simplify the $B$ function as follows. For further details, see Appendix 1.
+\begin{equation}
+\label{eq6}
+  B(x) = -x + \gamma x + \beta  - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta).
+\end{equation}
+The associated Bregman divergence, called the {\em  exponentially weighted divergence}  EWD($\beta)$ has the following form
+\begin{equation*}
+    \text{EWD}(\beta) = \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)),
+\end{equation*}
+where $B$ is given by (\ref{eq6}). The resultant estimating equation is given by
+\begin{equation*}
+     n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) [1-\exp(-f_{\theta}(X_i)/\beta)] = \int u_{\theta}(x) [1-\exp(-f_{\theta}(x)/\beta)] f_{\theta}(x) dx.
+\end{equation*}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm]{img2.png}
+  \caption{Plot of weight functions of various EWD($\beta$).}
+  \label{fig:f2}
+\end{figure}
+
+%\noindent  We see that the set of observations $\{x: f_{\theta}(x) \geq c_{\beta} \}$ gets almost equal weight under EWD($\beta$). The value of $c_{\beta}$ is increasing in $\beta$, the tuning parameter. The observations belonging to $\{x: f_{\theta}(x) < c_{\beta} \}$ are down-weighted by a factor as given by the weight function described in (\ref{eq5}). The corresponding {\em minimum  exponentially weighted divergence estimator} MEWDE($\beta$) minimises EWD($\beta$).
+
+
+
+\section{PROPERTIES}
+\label{sec:properties}
+
+\subsection{Link with M-estimation.}
+\label{subsec:m-est}
+From (\ref{eq3}), we observe that any minimum Bregman divergence based estimator can be treated as an M estimator (see \cite{huber2009} and \cite{hampel2011} for more details). An M-estimator can be obtained from the estimating equation given by: $\sum_{i=1}^{n} \psi (X_i, \theta) = 0.$
+The $\psi$ function associated with any minimum Bregman divergence based estimator is as follows:
+\begin{equation}
+\label{eq7}
+    \psi(x, \theta) = u_{\theta}(x) B''(f_{\theta}(x))f_{\theta}(x) - \int_t u_{\theta}(t) B''(f_{\theta}(t))f^2_{\theta}(t) dt.
+\end{equation}
+
+For MEWDE($\beta$) in particular, the associated $\psi$ function is
+
+\begin{equation*}
+    \psi(x, \theta) = u_{\theta}(x) [1 - \exp(-f_{\theta}(x)/\beta)] - \int_t u_{\theta}(t) [1 - \exp(-f_{\theta}(t)/\beta)]f_{\theta}(t) dt.
+\end{equation*}
+
+Using this formulation, in Section \ref{subsec:asymp}, we will discuss the asymptotic properties of minimum Bregman divergence based estimators developed using any general (strictly) convex function $B$.
+
+
+\subsection{Asymptotic properties.}
+\label{subsec:asymp}
+We now present results related to the asymptotic distribution of any minimum Bregman divergence based estimator in general (and of course, MEWDE($\beta$) in particular), when the true distribution $G$ from which the data is generated is not necessarily in the model being studied. The theoretical estimating equation is $\int \psi(x, \theta)dG(x) = 0$, where $\psi(x, \theta)$ is given by (\ref{eq7}). We observe that the functional $T_{\beta}(G)$ associated with MEWDE($\beta$) is {\em Fisher consistent}; it recovers the true value of $\theta$ when the true distribution $g$ is actually a member of the parametric family being used to model the given data (this is true for any minimum Bregman divergence based estimator in general). When this is not true, i.e. $g$ is not in the model, our target parameter $\theta_g = T_{\beta}(G)$ will be the root of the theoretical estimating equation given by (\ref{eq8})
+\begin{equation}
+\label{eq8}
+  \int_{x} u_{\theta}(x)B''(f_{\theta}(x))f_{\theta}(x) g(x)dx = \int_{x} u_{\theta}(x)B''(f_{\theta}(x))f^2_{\theta}(x)dx.
+\end{equation}
+%Our target parameter is the root $\theta_g$ of the theoretical estimating equation (\ref{eq9}).
+Let $X_1, \ldots, X_n$ be a random sample from the distribution $G$ having density $g$. The minimum Bregman divergence based estimator for this sample is obtained as a solution of equation (\ref{eq3}) via the minimisation of the quantity given by (\ref{eq2}) with $B$ given by (\ref{eq6}). Let us define
+\begin{equation}
+\label{eq9}
+\begin{aligned}
+    H_{n}(\theta) &= \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i))\\
+    &= n^{-1} \sum_{i=1}^{n} V_{\theta}(X_i),
+\end{aligned}
+\end{equation}
+where $V_{\theta}(t) = \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - B'(f_{\theta}(t))$. As the population analogue to (\ref{eq9}), we define
+\begin{equation}
+\label{eq10}
+  H(\theta) = \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - \int B'(f_{\theta}(x))g(x).
+\end{equation}
+
+We define the following quantities:
+
+\begin{enumerate}
+  \item The information function of the model: $I_{\theta}(x) = -\nabla u_{\theta}(x)$.
+  \item The covariance function of $T(X) = u_{\theta}(X)B''(f_{\theta}(X))f_{\theta}(X)$ under G is denoted by $K(\theta)$, where
+  \begin{equation}
+  \label{eq11}
+    \begin{aligned}
+K(\theta) &= \int u_{\theta}(x) u^T_{\theta}(x) [B''(f_{\theta}(x))f_{\theta}(x)]^2 dG(x) - \xi(\theta)\xi^T(\theta), \\
+\xi(\theta) &= \int u_{\theta}(x)B''(f_{\theta}(x))f_{\theta}(x) dG(x).
+    \end{aligned}
+\end{equation}
+ \item The function $J(\theta)$, where
+  \begin{equation}
+    \label{eq12}
+    \begin{aligned}
+J(\theta) &= \int u_{\theta}(x) u^T_{\theta}(x) B''(f_{\theta}(x))f^2_{\theta}(x) dx \\
+          &\quad + \int [ I_{\theta}(x) - u_{\theta}(x) u^T_{\theta}(x)  h(x)] [g(x) - f_{\theta}(x)][B''(f_{\theta}(x))f_{\theta}(x)] dx
+    \end{aligned}
+\end{equation}
+where $w(x) = B''(x) \cdot x$ and $$h(x) = \frac{w'(f_{\theta}(x))f_{\theta}(x)}{w(f_{\theta}(x))}.$$
+\end{enumerate}
+
+We are now in a position to study the asymptotic behaviour of minimum Bregman divergence based estimators. We make the following assumptions. These are nothing but extensions of the conditions of \cite{basu2011}.
+
+\begin{enumerate}
+    \item[(A1)] The distributions $F_{\theta}$ of $X$ have common support, so that the set $\chi = \{x: f_{\theta}(x) > 0\}$ is independent of $\theta$. The distribution of $G$ is also supported on $\chi$, on which the corresponding density $g$ is greater than zero.
+    \item[(A2)]  There is an open subset $\omega$ of the $s$-dimensional parameter space $\Omega$ containing the best fitting parameter $\theta_{g}$ such that for almost all $x \in \chi$ and all $\theta \in \omega$, the density $f_{\theta}(x)$ is three times differentiable with respect to $\theta$ and the third partial derivatives are continuous with respect to $\theta$.
+    \item[(A3)] The integrals $\int [f_{\theta}(x) B'(f_{\theta}(x)) - B(f_{\theta}(x))] dx$ and $\int B'(f_{\theta}(x)) g(x) dx$ can be differentiated three times with respect to $\theta$ and the derivatives can be taken under the integral sign.
+    \item[(A4)]  The $s \times s$ matrix defined by
+    \begin{equation}
+        \label{eq13}
+        J_{k,l}(\theta) = \mathrm{E}_{g} \Big[\nabla_{kl} \Big\{ \int \Big( f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x)) \Big) dx -  B'(f_{\theta}(x))\Big\}\Big]
+    \end{equation}
+    is positive definite, where $\mathrm{E}_g$ represents the expectation under the density. When $g$ is in the model, then $J_{k,l}(\theta_g) = J(\theta_g)$. The function $B$ is as defined in (\ref{eq6}).
+    \item[(A5)] There exists a function $M_{jkl}(x)$ such that
+    \begin{equation*}
+        \mid \nabla_{jkl} V_{\theta}(x) \mid \  \leq M_{jkl}(x)\quad \forall \  \theta \in \omega,
+    \end{equation*}
+    where $V_{\theta}(x) = \int \big[ f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x)) \big] dx -  B'(f_{\theta}(x))$ and $\mathrm{E}_{g}[M_{jkl}(X)] = m_{jkl} < \infty$ for all $j,k$ and $l.$
+\end{enumerate}
+
+\begin{theorem}
+\label{thm:thm1}
+Assuming that conditions A1-A5 hold, we have the following results.
+\begin{enumerate}
+  \item The estimating equation given by (\ref{eq3}) has a consistent sequence of roots of $\hat{\theta} = \hat{\theta}_n$ and
+  \item $\sqrt n (\hat{\theta} - \theta_g)$ has an asymptotic multivariate normal distribution with (vector) mean zero and covariance matrix $J^{-1}KJ^{-1}.$
+\end{enumerate}
+\end{theorem}
+
+The proof of this theorem follows closely the proof of Theorem 5.1 of \cite{lehmann2006} (which is for the maximum likelihood estimator). Appropriate modifications will be made to cope with our form of exponentially weighted divergence, even when the true  distribution lies  outside the model being considered. For further details, one may refer to Appendix 2.
+
+\subsection{Influence function and standard error.}
+\label{subsec:if}
+Again, we recall our formulation of any minimum Bregman divergence based estimator (say, $T_B$) as an M-estimator; consequently, we can easily find the influence function of the same. Based on the nature of its influence function, we can comment on robustness properties of the estimator $T_B$:
+\begin{equation}
+\label{eq14}
+    IF(y, T_{B}, G) = J^{-1} [u_{\theta}(y)B''(f_{\theta}(y))f_{\theta}(y) - \xi ].
+\end{equation}
+$\xi$ and $J$ are given by (\ref{eq11}) and (\ref{eq12}) repectively. These quantities get simplified further in case the true distribution $G$ belongs to the model under consideration. Assuming $J$ and $\xi$ to be finite, the influence function turns out to be bounded whenever the quantity $u_{\theta}(y)B''(f_{\theta}(y))f_{\theta}(y)$ is bounded in $y$. Specifically, for any MEWDE($\beta$) ($\beta> 0$) in the normal location-scale problem, this is true. In fact, this is true for most standard parametric families, for all values of $\beta > 0$. In Figure \ref{fig:f3}, the influence functions for the estimation of the normal mean when $\sigma=1$ are plotted -- we note their redescending nature for all $\beta > 0.$
+
+\noindent {\em Note:} The asymptotic variance of $\sqrt n$ times the MEWDE($\beta$) can be consistently estimated in a {\em sandwich fashion} by using the above influence function, as discussed in \cite{huber2009}. Let $K_i = u_{\theta}(X_i)(1-\exp(-f_{\theta}(X_i)/\beta)) - \xi(\theta)$ and let $\hat{K_i}$ be the corresponding quantity evaluated at $\hat{\theta}$, with $G_{n}$ plugged in place of $G$. Let $\hat{K} = (n-1)^{-1} \sum_i (K_{i}K^{T}_{i})$. In a similar fashion, we obtain $\hat{J}$ from J by replacing $\theta$ by $\hat{\theta}$, with $G_n$ plugged in place of $G$. Then, the asymptotic variance of $\sqrt n$ MEWDE($\beta$) can be consistently estimated by $\hat{J^{-1}}\hat{K}\hat{J^{-1}}.$ Consistent estimators of the asymptotic variance of this estimator can also be obtained by the jackknife and bootstrap techniques. Again, this technique can be extended to consistently estimate the asymptotic variance of any minimum Bregman divergence based estimator.
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm]{img3.png}
+  \caption{Influence function for the estimates of the normal mean under the $N(\mu, 1)$ model at the $N(0, 1)$ distribution.}
+  \label{fig:f3}
+\end{figure}
+
+
+
+
+
+
+\section{ESTIMATION FOR INDEPENDENT AND HOMOGENEOUS DATA.}
+\label{sec:ihd}
+\subsection{Introduction.}
+\label{iid:intro}
+When the true distribution $G$ belongs to the model, i.e. $G = F_{\theta}$ for some $\theta \in \Omega$, the formulae for $J$, $K$ and $\xi$ may be simplified further as follows for MEWDE($\beta$).
+\begin{equation}
+\label{eq15}
+\begin{aligned}
+  J &= \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta)) dx. \\
+  K &= \int  u_{\theta}(x) u^{T}_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta))^{2} dx. \\
+  \xi &= \int u_{\theta}(x) f_{\theta}(x) (1-\exp(-f_{\theta}(x)/\beta)) dx.\\
+\end{aligned}
+\end{equation}
+As $\beta \downarrow 0$, $J$ and $K$ both become equal to the Fisher information. We can use (\ref{eq17}) to compute asymptotic relative efficiencies of MEWDE($\beta$). Further, we can judge how much efficiency is lost relative to the maximum likelihood estimator assuming no contamination. Along the lines of \cite{basu1998}, we will consider examples of particular parametric families. We will use the formulae described by (\ref{eq17}) repeatedly in the following subsections.
+
+\subsection{Simulation study: mean of univariate normal.}
+Taking $f_{\theta}$ to be the density function for $N(\mu, \sigma^2)$ with $\sigma^2$ known, one can arrive at the asymptotic variance of $\sqrt n\ \text{MEWDE}(\beta$). Unfortunately there does not exist any nice closed form of the same. In contrast, there is a nice closed form expression of the asymptotic variance of $\sqrt n $ MDPDE($\alpha$). For more details, see \cite{basu1998}.  Using this information, we compute and compare asymptotic relative efficiencies (AREs) of both the MEWDE($\beta$) and MDPDE($\alpha$). We do so and present our findings in Table \ref{tab:tab1}. The left column has the common value of $\alpha$ and $\beta$. The middle and right columns have corresponding AREs of MDPDE($\alpha$) and MEWDE($\beta$) of $\mu$ for N($\mu$, 1).
+
+
+    \begin{table}[h]
+    \centering
+    \begin{tabular}{|c|cc|}
+      \hline
+      % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+      $\alpha$ = $\beta$ & Eff(MDPDE($\alpha$)) & Eff(MEWDE($\beta$)) \\ \hline
+      0.001 & 1.000 & 0.996 \\
+      0.004 & 1.000 & 0.987 \\
+      0.016 & 1.000 & 0.955 \\
+      0.062 & 0.995 & 0.867 \\
+      0.250 & 0.941 & 0.741 \\
+      1.000 & 0.650 & 0.676 \\
+      4.000 & 0.216 & 0.656 \\
+      \hline
+    \end{tabular}
+    \vspace{0.1cm}
+    \caption{AREs of MDPDE and MEWDE of $\mu$ for N($\mu$, 1).}
+    \label{tab:tab1}
+    \end{table}
+As $\alpha$ and $\beta$ move away from zero, the efficiency of MDPDE($\alpha$) drops much more rapidly as compared to MEWDE($\beta$). Further, for $\alpha_0 = \beta_0 = k$, where $k < 0.915$ (approx.), we find $\mathbb{V}(\sqrt{n}\text{MDPDE}(\alpha_0)) < \mathbb{V}(\sqrt{n}\text{MEWDE}(\beta_0)).$  For $k > 0.915$ we have $\mathbb{V}(\sqrt{n}\text{MDPDE}(\alpha_0)) > \mathbb{V}(\sqrt{n}\text{MEWDE}(\beta_0)).$ It may be interesting to study and compare robustness properties (in framework of contaminated data) of MDPDE($\alpha'$) and MEWDE($\beta'$) for which we have $$\text{Eff}(\text{MDPDE}(\alpha')) \approx \text{Eff}(\text{MEWDE}(\beta')). \eqno{(a)}$$ We carry out extensive simulation to compare these two classes of estimators. Our basis of comparison is as follows. We fix some value of $\beta_0$, and find $\alpha_0$ so that (a) holds. Now, we draw $r$ many samples (each of size $n$) from $$(1-\epsilon) N(\theta, 1) + \epsilon N(\theta_c, 1).$$
+  For each of these $r$ many samples, we get MDPDE($\alpha_0$) and MEWDE($\beta_0$) estimates of $\theta$. We compare the values of $n \times \text{MSE}$ of these $r$ many MDPDE($\alpha_0$) and MEWDE($\beta_0$) values, where MSE is the mean squared error of the estimate $\hat{\theta}$ when estimating $\theta.$ For the simulation results presented below in Table \ref{tab:tab2}, we take $\theta = 0, \theta_c = 3\text{ and }6, \epsilon = 0, 0.05, 0.10 \text{ and } 0.20.$ Further, $n=100, r=1000.$ MDPDEs and MEWDEs having same efficiency are presented one after the other below. For example, MDPDE(0.05) and MEWDE(0.001) have approximately same efficiency. So, the estimator having smaller value of $n \times $ MSE will naturally have less bias, and will therefore be a more robust estimator when working with contaminated data. Figures in bold indicate the smallest observed value of MSE for that particular configuration of contamination.
+
+
+
+%\begin{figure}[h]
+%  \centering
+%  \includegraphics[height=10cm]{img4.png}
+%  \caption{Plotting A. Var. of MEWDE and MDPDE estimators of the $\mu$ under the N($\mu$, 1) model at the N(0, 1).}
+%  \label{fig:f4}
+%\end{figure}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l|cccc|ccc|}
+    \hline
+    % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+    \multirow{2}{*}{Estimator $\hat{\theta}$} & \multicolumn{4}{c|}{$\theta_c = 3$} & \multicolumn{3}{c|}{$\theta_c = 6$} \\
+    & $\epsilon=0$ & $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ & $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ \\ \hline
+    MLE & $\mathbf{1.050}$ & $3.337$ & $9.938$ & $36.898$ & $9.951$ & $36.993$ & $144.116$ \\ \hline
+    DPD(0.05) & $1.051$ & $2.638$ & $7.375$ & $29.371$ & $2.764$ & $9.160$ & $45.005$ \\
+    EWD(0.001) & $1.055$ & $2.247$ & $5.691$ & $24.537$ & $\mathbf{1.007}$ & $1.116$ & $1.310$ \\ \hline
+    DPD(0.1) & $1.056$ & $2.220$ & $5.647$ & $23.264$ & $1.416$ & $2.918$ & $11.268$ \\
+    EWD(0.004) & $1.066$ & $1.864$ & $3.963$ & $16.717$ & $1.010$ & $\mathbf{1.099}$ & $1.237$ \\ \hline
+    DPD(0.43) & $1.161$ & $1.570$ & $2.180$ & $6.353$ & $1.136$ & $1.230$ & $1.440$ \\
+    EWD(0.063) & $1.168$ & $\mathbf{1.536}$ & $1.840$ & $4.418$ & $1.128$ & $1.215$ & $\mathbf{1.409}$ \\ \hline
+    DPD(0.74) & $1.325$ & $1.651$ & $1.863$ & $3.517$ & $1.329$ & $1.409$ & $1.671$ \\
+    EWD(0.25) & $1.331$ & $1.650$ & $\mathbf{1.806}$ & $3.183$ & $1.326$ & $1.405$ & $1.677$ \\ \hline
+    DPD(0.98) & $1.473$ & $1.791$ & $1.929$ & $3.071$ & $1.502$ & $1.583$ & $1.894$ \\
+    EWD(4) &$1.473$ & $1.791$ & $1.927$ & $\mathbf{3.056}$ & $1.502$ & $1.583$ & $1.895$ \\ \hline
+    $L_2$ & $1.484$ & $1.803$ & $1.938$ & $3.110$ & $1.516$ & $1.597$ & $1.912$ \\ \hline
+  \end{tabular}
+  \vspace{0.1cm}
+  \caption{$n \times$ MSE of MLE, MDPDEs and MEWDEs.}
+  \label{tab:tab2}
+\end{table}
+
+We see that as the contamination amount increases, the MLE starts performing poorly, as is expected.  Usually, small amount of down-weighting (i.e., small values of $\alpha$ or $\beta$) is enough to serve our purpose. As amount of contamination becomes stronger, we need to use more down-weighting (i.e., use larger values of tuning parameter). Further, for same amount of contamination, if the contaminating distribution is well separated from the `actual' target distribution, we can work with small values of the tuning parameter. If separation decreases, we need to increase down-weighting.
+
+
+
+
+   %Simulation results are presented below -- the first row for both the tables gives performance of the MLE, the second row of Table \ref{tab:tab2} gives the performance of MDPDE(0.05) and second row of Table \ref{tab:tab3} gives the performance MEWDE(0.001), which are `comparable' (as they have same asymptotic variance under the specified model), and so on and so forth.
+
+
+
+It is also instructive to study how the MSE of different MDPDEs and MEWDEs vary as we change the sample size $n$ in the context of both pure and contaminated data. We refer to Figures \ref{fig:f4} and \ref{fig:f5}. Obviously, in the context of pure data, the MSE of the MLE will be the least for all sample sizes. We also knew that as we move $\beta$ away from zero, the MEDWE($\beta$) starts losing efficiency and gaining in robustness. The loss in efficiency part is obvious here from Figure \ref{fig:f4}. From Figure \ref{fig:f5} (we have not included the MSE line corresponding to the MLE, as it lies much above the lines displayed here) we can conclude that for slightly contaminated data, we need to use a small value of $\beta$ ($ = 1/64$) to get good performance in terms of MSE. If we reduce the value of $\beta$ further, the estimator starts to behave more and more like the MLE. We recall from Table \ref{tab:tab1} that the asymptotic efficiency of MEDWE($1/64$) is roughly $0.96$. This loss in efficiency seems to be an acceptable sacrifice in light of the improved performance of our estimator in the minimum MSE sense.
+
+
+%\begin{table}
+%\centering
+%\caption{$n \times$ MSE of MLEs and MDPDEs. }
+%\begin{tabular}{|ccccccccc}
+%\hline
+%\multirow{2}{*}{$\alpha$} &
+%      \multicolumn{4}{c}{$\theta_c = 3$} &
+%      \multicolumn{3}{c}{$\theta_c = 6$} \\ \cmidrule{2-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $1.052$ & $3.337$ & $9.938$ & $36.898$ & $9.951$ & $36.993$ & $144.116$ \\
+%0.05 & $1.051$ & $2.638$ & $7.375$ & $29.371$ & $2.764$ & $9.160$ & $45.005$ \\
+%0.07 & $1.052$ & $2.441$ & $6.582$ & $26.697$ & $1.944$ & $5.402$ & $25.357$ \\
+%0.10 & $1.056$ & $2.220$ & $5.647$ & $23.264$ & $1.416$ & $2.918$ & $11.268$ \\
+%0.15 & $1.063$ & $1.993$ & $4.620$ & $19.076$ & $1.159$ & $1.698$ & $4.250$ \\
+%0.21 & $1.079$ & $1.788$ & $3.607$ & $14.391$ & $1.076$ & $1.280$ & $1.943$ \\
+%0.30 & $1.108$ & $1.638$ & $2.751$ & $9.858$ & $1.080$ & $1.198$ & $1.457$ \\
+%0.43 & $1.161$ & $1.570$ & $2.180$ & $6.353$ & $1.136$ & $1.230$ & $1.440$ \\
+%0.59 & $1.240$ & $1.588$ & $1.920$ & $4.360$ & $1.228$ & $1.313$ & $1.543$ \\
+%0.74 & $1.325$ & $1.651$ & $1.863$ & $3.517$ & $1.329$ & $1.409$ & $1.671$ \\
+%0.85 & $1.393$ & $1.712$ & $1.879$ & $3.230$ & $1.408$ & $1.488$ & $1.773$ \\
+%0.92 & $1.435$ & $1.753$ & $1.903$ & $3.153$ & $1.458$ & $1.539$ & $1.838$ \\
+%0.96 & $1.460$ & $1.778$ & $1.919$ & $3.119$ & $1.487$ & $1.568$ & $1.875$ \\
+%0.98 & $1.473$ & $1.791$ & $1.929$ & $3.071$ & $1.502$ & $1.583$ & $1.894$ \\
+%0.99 & $1.479$ & $1.798$ & $1.934$ & $3.117$ & $1.510$ & $1.591$ & $1.904$ \\
+%$L_2$ & $1.484$ & $1.803$ & $1.938$ & $3.110$ & $1.516$ & $1.597$ & $1.912$ \\
+%\bottomrule
+%\end{tabular}
+%%\label{tab:tab2}
+%\end{table}
+
+%\vfill
+%
+%\begin{table}
+%\centering
+%\caption{$n \times$ MSE of MLE and MEWDEs.}
+%\begin{tabular}{ccccccccc}
+%\toprule
+%\multirow{2}{*}{$\beta$} &
+%      \multicolumn{4}{c}{$\theta_c = 3$} &
+%      \multicolumn{3}{c}{$\theta_c = 6$} \\
+%        \cmidrule {2-5} \cmidrule{6-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $1.052$ & $3.337$ & $9.938$ & $36.898$ & $9.951$ & $36.993$ & $144.116$ \\
+%0.001 & $1.055$ & $2.247$ & $5.691$ & $24.537$ & $1.007$ & $1.116$ & $1.310$ \\
+%0.002 & $1.060$ & $2.052$ & $4.828$ & $20.843$ & $1.006$ & $1.104$ & $1.259$ \\
+%0.004 & $1.066$ & $1.864$ & $3.963$ & $16.717$ & $1.010$ & $1.099$ & $1.237$ \\
+%0.008 & $1.076$ & $1.702$ & $3.170$ & $12.569$ & $1.020$ & $1.102$ & $1.237$ \\
+%0.016 & $1.091$ & $1.589$ & $2.523$ & $8.915$ & $1.038$ & $1.115$ & $1.257$ \\
+%0.031 & $1.118$ & $1.536$ & $2.076$ & $6.157$ & $1.070$ & $1.151$ & $1.310$ \\
+%0.063 & $1.168$ & $1.536$ & $1.840$ & $4.418$ & $1.128$ & $1.215$ & $1.409$ \\
+%0.125 & $1.247$ & $1.581$ & $1.777$ & $3.535$ & $1.222$ & $1.306$ & $1.543$ \\
+%0.250 & $1.331$ & $1.650$ & $1.806$ & $3.183$ & $1.326$ & $1.405$ & $1.677$ \\
+%0.500 & $1.397$ & $1.712$ & $1.855$ & $3.085$ & $1.406$ & $1.485$ & $1.778$ \\
+%1.000 & $1.438$ & $1.753$ & $1.892$ & $3.068$ & $1.457$ & $1.537$ & $1.841$ \\
+%2.000 & $1.461$ & $1.778$ & $1.914$ & $3.041$ & $1.486$ & $1.567$ & $1.876$ \\
+%4.000 & $1.473$ & $1.791$ & $1.927$ & $3.056$ & $1.502$ & $1.583$ & $1.895$ \\
+%8.000 & $1.480$ & $1.798$ & $1.933$ & $3.109$ & $1.510$ & $1.591$ & $1.905$ \\
+%$\sim L_2$ & $1.484$ & $1.803$ & $1.938$ & $3.110$ & $1.516$ & $1.597$ & $1.912$ \\
+%\bottomrule
+%\end{tabular}
+%\label{tab:tab3}
+%\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10.5cm, width=12cm]{img5.png}
+  \caption{Plotting MSE of various MEWDEs for pure data from the N(0, 1) distribution.}
+  \label{fig:f4}
+  \includegraphics[height=10.5cm, width=12cm]{img6.png}
+  \caption{Plotting MSE of various MEWDEs for data from the 0.95 N(0, 1) + 0.05 N(5,1) distribution.}
+  \label{fig:f5}
+\end{figure}
+
+
+\subsection{Simulation study: standard deviation of univariate normal.}
+Here we concentrate on the estimation of $\sigma$ when data come from a contaminated distribution given by $(1-\epsilon) N(0, \sigma^2) + \epsilon N(0, \sigma^2_{c}),$  where $\epsilon$ is the contamination proportion and $\sigma^2_{c}$ is the variance of the contaminating distribution. From \cite{basu2011} we can find a closed form expression of $\mathbb{V}(\sqrt n \text{MDPDE} (\alpha))$, but no such expression exists for $\mathbb{V}(\sqrt n \text{MEWDE} (\beta))$. However, we can numerically evaluate the same and compare the robustness of these two competing classes.
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|cc|}
+      \hline
+      % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+      $\alpha$ = $\beta$ & Eff(MDPDE($\alpha$)) & Eff(MEWDE($\beta$)) \\ \hline
+      0.001 & 1.000 & 0.976 \\
+      0.004 & 1.000 & 0.935 \\
+      0.016 & 0.999 & 0.842 \\
+      0.062 & 0.990 & 0.703 \\
+      0.250 & 0.888 & 0.598 \\
+      1.000 & 0.541 & 0.557 \\
+      \hline
+    \end{tabular}
+    \vspace{0.1cm}
+    \caption{AREs of MDPDE and MEWDE of $\sigma$ for N(0, $\sigma^2$).}
+    \label{tab:tab3}
+    \end{table}
+As expected, from Table \ref{tab:tab4}, we see the performance of the MLE (in terms of MSE) drop significantly in presence of contamination. In comparison, MEWDEs and MDPDPEs perform significantly better -- it is observed that MEWDEs perform better than MDPDEs in general. It is also interesting to note that as amount of contamination increases, it is advisable to select larger values as `attractive' tuning parameters, in order to get good efficiency as well as robust behaviour.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l|cccc|ccc|}
+    \hline
+    % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+    \multirow{2}{*}{Estimator $\hat{\theta}$} & \multicolumn{4}{c|}{$\sigma_c = 2$} & \multicolumn{3}{c|}{$\sigma_c = 3$} \\
+    & $\epsilon=0$ & $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ & $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ \\ \hline
+    MLE & $\mathbf{0.477}$ & $1.558$ & $2.471$ & $7.361$ & $5.370$ & $15.287$ & $37.509$ \\ \hline
+    DPD(0.098) & $0.484$ & $1.077$ & $1.397$ & $5.379$ & $1.718$ & $6.138$ & $20.575$ \\
+    EWD(0.001) & $0.486$ & $\mathbf{0.965}$ & $1.126$ & $5.086$ & $1.133$ & $3.284$ & $12.691$ \\ \hline
+    DPD(0.177) & $0.483$ & $0.974$ & $1.086$ & $4.260$ & $1.149$ & $3.488$ & $12.759$ \\
+    EWD(0.004) & $0.494$ & $0.944$ & $0.933$ & $3.696$ & $0.949$ & $2.162$ & $7.897$ \\ \hline
+    DPD(0.551) & $0.615$ & $1.018$ & $0.828$ & $2.414$ & $\mathbf{0.843}$ & $1.862$ & $4.165$ \\
+    EWD(0.063) & $0.598$ & $0.993$ & $\mathbf{0.816}$ & $\mathbf{2.075}$ & $0.847$ & $\mathbf{1.637}$ & $\mathbf{3.308}$ \\ \hline
+    %DPD(0.799) & $0.733$ & $1.124$ & $0.872$ & $2.259$ & $0.873$ & $1.950$ & $3.562$ \\
+    %EWD(0.25) & $0.729$ & $1.103$ & $0.866$ & $2.153$ & $0.876$ & $1.876$ & $3.338$ \\ \hline
+    %DPD(0.983) & $0.816$ & $1.205$ & $0.920$ & $2.283$ & $0.906$ & $2.074$ & $3.497$ \\
+   % EWD(4) &$0.816$ & $1.204$ & $0.919$ & $2.278$ & $0.906$ & $2.070$ & $3.485$ \\ \hline
+    $L_2$ & $0.821$ & $1.210$ & $0.923$ & $2.287$ & $0.908$ & $2.083$ & $3.497$ \\ \hline
+  \end{tabular}
+  \vspace{0.1cm}
+  \caption{$n \times$ MSE of MLE, MDPDEs and MEWDEs.}
+  \label{tab:tab4}
+\end{table}
+
+%\begin{table}[h]
+%\centering
+%\caption{$n\times$ MSE of MLEs and MDPDEs}
+%\begin{tabular}{ccccccccc}
+%\toprule
+%\multirow{2}{*}{$\alpha$} &
+%      \multicolumn{4}{c}{$\sigma_c = 2$} &
+%      \multicolumn{3}{c}{$\sigma_c = 3$} \\
+%         \cmidrule {2-5} \cmidrule{6-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $0.487$ & $1.558$ & $2.471$ & $7.361$ & $5.370$ & $15.287$ & $37.509$ \\
+%0.098 & $0.474$ & $1.077$ & $1.397$ & $5.379$ & $1.718$ & $6.138$ & $20.575$ \\
+%0.177 & $0.483$ & $0.974$ & $1.086$ & $4.260$ & $1.149$ & $3.488$ & $12.759$ \\
+%0.320 & $0.520$ & $0.950$ & $0.879$ & $3.110$ & $0.898$ & $2.180$ & $6.748$ \\
+%0.551 & $0.615$ & $1.018$ & $0.828$ & $2.414$ & $0.843$ & $1.862$ & $4.165$ \\
+%0.799 & $0.733$ & $1.124$ & $0.872$ & $2.259$ & $0.873$ & $1.950$ & $3.562$ \\
+%0.938 & $0.797$ & $1.185$ & $0.908$ & $2.272$ & $0.898$ & $2.042$ & $3.498$ \\
+%0.983 & $0.816$ & $1.205$ & $0.920$ & $2.283$ & $0.906$ & $2.074$ & $3.497$ \\
+%$L_2$ & $0.821$ & $1.210$ & $0.923$ & $2.287$ & $0.908$ & $2.083$ & $3.497$ \\
+%\bottomrule
+%\end{tabular}
+%\label{tab:tab5}
+%\end{table}
+%
+%\begin{table}[h]
+%\centering
+%\caption{$n\times$ MSE of MLEs and MEWDEs}
+%\begin{tabular}{ccccccccc}
+%\toprule
+%\multirow{2}{*}{$\beta$} &
+%      \multicolumn{4}{c}{$\sigma_c = 2$} &
+%      \multicolumn{3}{c}{$\sigma_c = 3$} \\
+%        \cmidrule {2-5} \cmidrule{6-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $0.487$ & $1.558$ & $2.471$ & $7.361$ & $5.370$ & $15.287$ & $37.509$ \\
+%0.001 & $0.486$ & $0.965$ & $1.126$ & $5.086$ & $1.133$ & $3.284$ & $12.691$ \\
+%0.004 & $0.494$ & $0.944$ & $0.933$ & $3.696$ & $0.949$ & $2.162$ & $7.897$ \\
+%0.016 & $0.516$ & $0.960$ & $0.828$ & $2.536$ & $0.839$ & $1.678$ & $4.550$ \\
+%0.062 & $0.598$ & $0.993$ & $0.816$ & $2.075$ & $0.847$ & $1.637$ & $3.308$ \\
+%0.25 & $0.729$ & $1.103$ & $0.866$ & $2.153$ & $0.876$ & $1.876$ & $3.338$ \\
+%1 & $0.797$ & $1.180$ & $0.906$ & $2.248$ & $0.898$ & $2.025$ & $3.450$ \\
+%4 & $0.816$ & $1.204$ & $0.919$ & $2.278$ & $0.906$ & $2.070$ & $3.485$ \\
+%$\sim L_2$ & $0.821$ & $1.210$ & $0.923$ & $2.286$ & $0.908$ & $2.082$ & $3.494$ \\
+%\bottomrule
+%\end{tabular}
+%\label{tab:tab6}
+%\end{table}
+
+
+\subsection{Real life data: modeling Drosophila data using Poisson distribution.}
+In order to look at modeling of data originally coming from the Poisson distribution, we choose to compare the performance of the MEWDE and MDPDE in the context of the data on fruit flies. {\em From \cite{simpson1987}: Male fruit flies were exposed to a certain level of chemical to be screened or to control conditions. Responses are number of recessive lethal mutations among the daughters of such flies. We assume the responses to follow a Poisson model with mean $\lambda$.}
+The actual observations and fits are presented below. We assume that the value $91$ is an outlier, and that a `good' estimate of the parameter would be the maximum likelihood estimate obtained after deleting the outlier from the dataset (denoted by MLE+D) in the tables above. So, `good fits' are those which agree with the fits provided by using MLE+D. From Table \ref{tab:tab5}, we see that for small values of $\alpha$ we do not get good estimates of $\lambda$ using MDPDEs. For $\alpha \geq 0.1$, we get acceptable fits to our data. In contrast, from Table \ref{tab:tab6}, we observe that for even for very small values of $\beta$ we get good fits to our data using MEWDEs.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|cccccc|c|}
+\hline
+Count & 0 &1 & 2&3& 5 & $\geq 5$ & $\hat{\lambda}$ \\
+\hline
+Observations  & 23 & 7 & 3 & 0 &0 & 1 (91) & -- \\
+\hline
+Fits with $\hat{\lambda}_{\text{MLE}}$ & $1.596$ & $4.882$ & $7.467$ & $7.613$ & $5.822$ & $6.620$ & $3.059$ \\
+$\hat{\lambda}_{0.001}$ & $2.775$ & $6.954$ & $8.712$ & $7.276$ & $4.558$ & $3.725$ & $2.506$ \\
+%$\hat{\lambda}_{0.01}$ & $21.743$ & $9.721$ & $2.173$ & $0.324$ & $0.036$ & $0.003$ & $0.447$ \\
+$\hat{\lambda}_{0.10}$ & $22.981$ & $9.002$ & $1.763$ & $0.230$ & $0.023$ & $0.002$ & $0.392$ \\
+%$\hat{\lambda}_{0.25}$ & $23.116$ & $8.919$ & $1.721$ & $0.221$ & $0.021$ & $0.002$ & $0.386$ \\
+$\hat{\lambda}_{0.50}$ & $23.375$ & $8.759$ & $1.641$ & $0.205$ & $0.019$ & $0.002$ & $0.375$ \\
+%$\hat{\lambda}_{0.75}$ & $23.549$ & $8.649$ & $1.588$ & $0.194$ & $0.018$ & $0.001$ & $0.367$ \\
+$\hat{\lambda}_{1}$ & $23.609$ & $8.611$ & $1.570$ & $0.191$ & $0.017$ & $0.001$ & $0.365$ \\
+\hline
+MLE + D  & $22.93$ & $9.03$ & $1.78$ & $0.23$ &$0.02$ & $0$ & $0.39$ \\
+\hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{Frequencies for Drosophila data using MLE and MDPDE.}
+\label{tab:tab5}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|cccccc|c|}
+\hline
+Count & 0 &1 & 2&3& 5 & $\geq 5$ & $\hat{\lambda}$ \\
+\hline
+Observations  & 23 & 7 & 3 & 0 &0 & 1 (91) & -- \\
+\hline
+Fits with $\hat{\lambda}_{0.001}$ & $22.894$ & $9.055$ & $1.791$ & $0.236$ & $0.023$ & $0.002$ & $0.396$ \\
+%$\hat{\lambda}_{0.01}$ & $22.803$ & $9.109$ & $1.820$ & $0.242$ & $0.024$ & $0.002$ & $0.399$ \\
+$\hat{\lambda}_{0.02}$ & $22.614$ & $9.222$ & $1.880$ & $0.256$ & $0.026$ & $0.002$ & $0.408$ \\
+%$\hat{\lambda}_{0.06}$ & $23.148$ & $8.899$ & $1.711$ & $0.219$ & $0.021$ & $0.002$ & $0.384$ \\
+$\hat{\lambda}_{0.25}$ & $23.712$ & $8.545$ & $1.540$ & $0.185$ & $0.017$ & $0.001$ & $0.360$ \\
+%$\hat{\lambda}_{1}$ & $23.665$ & $8.575$ & $1.554$ & $0.188$ & $0.017$ & $0.001$ & $0.362$ \\
+$\hat{\lambda}_{L_2}$ & $23.624$ & $8.601$ & $1.566$ & $0.190$ & $0.017$ & $0.001$ & $0.364$ \\ \hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{Frequencies for Drosophila data using MEWDE.}
+\label{tab:tab6}
+\end{table}
+
+
+
+
+
+%
+%\subsection{Simulation study: mean of exponential distribution.}
+%We focus on the exponential distribution with pdf
+%\begin{equation*}
+%  f_{\theta}(x) = \frac{1}{\theta} \exp(-x/\theta); \quad x > 0.
+%\end{equation*}
+%Our parameter of interest is the mean parameter: $\theta$. We concentrate on robust estimation of $\theta$ when data comes from a contaminated distribution given by
+%\begin{equation*}
+%  (1 - \epsilon) \text{E}(1) + \epsilon \text{E}(\theta_c),
+%\end{equation*}
+%where $\epsilon$ is the proportion of contaminants present in the dataset. E($\theta$) denotes an exponential distribution with mean $\theta$. As before, for any given value of $\beta$, we find some $\alpha$ such that for sufficiently large $n$, we have
+%$\text{Eff(MDPDE}(\alpha)) \approx \text{Eff(MEWDE}(\beta)).$
+%Then we can study and compare robustness properties of the MDPDE($\alpha'$) and MEWDE($\beta'$) in the framework of cases with contaminated data. We carry out extensive simulation to do so.
+%
+%\begin{table}[h]
+%\centering
+%\caption{$n \times$ MSE's of MLE and MDPDE.}
+%\begin{tabular}{ccccccccc}
+%\toprule
+%\multirow{2}{*}{$\alpha$} &
+%      \multicolumn{4}{c}{$\theta_c = 3$} &
+%      \multicolumn{3}{c}{$\theta_c = 6$} \\
+%         \cmidrule {2-5} \cmidrule{6-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $0.962$ & $2.423$ & $5.622$ & $18.909$ & $9.415$ & $30.086$ & $109.647$ \\
+%0.087 & $0.999$ & $1.827$ & $3.827$ & $13.570$ & $3.652$ & $11.400$ & $54.781$ \\
+%0.147 & $1.044$ & $1.683$ & $3.219$ & $11.196$ & $2.634$ & $6.921$ & $34.501$ \\
+%0.229 & $1.123$ & $1.624$ & $2.790$ & $9.118$ & $2.154$ & $4.489$ & $20.571$ \\
+%0.317 & $1.221$ & $1.643$ & $2.591$ & $7.813$ & $2.012$ & $3.518$ & $14.030$ \\
+%0.521 & $1.465$ & $1.808$ & $2.558$ & $6.595$ & $2.090$ & $3.028$ & $9.486$ \\
+%0.826 & $1.792$ & $2.102$ & $2.820$ & $6.391$ & $2.403$ & $3.237$ & $8.834$ \\
+%0.952 & $1.904$ & $2.211$ & $2.939$ & $6.466$ & $2.525$ & $3.368$ & $8.996$ \\
+%$\sim L_2$ & $1.934$ & $2.240$ & $2.972$ & $6.493$ & $2.558$ & $3.405$ & $9.054$ \\
+%\bottomrule
+%\end{tabular}
+%\label{tab:tab9}
+%\end{table}
+%
+%\begin{table}[h]
+%\centering\caption{$n \times$ MSE's of MLE and MDPDE. [Model: $(1-\epsilon)$E(1) + $\epsilon$ E($\theta_c$)]}
+%\begin{tabular}{ccccccccc}
+%\toprule
+%\multirow{2}{*}{$\beta$} &
+%      \multicolumn{4}{c}{$\theta_c = 3$} &
+%      \multicolumn{3}{c}{$\theta_c = 6$} \\
+%        \cmidrule {2-5} \cmidrule{6-8}
+%      &{$\epsilon=0.00$} &{$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} & {$\epsilon=0.05$} & {$\epsilon=0.10$} & {$\epsilon=0.20$} \\
+%\midrule
+%MLE & $0.962$ & $2.423$ & $5.622$ & $18.909$ & $9.415$ & $30.086$ & $109.647$ \\
+%0.001 & $0.996$ & $1.696$ & $3.368$ & $12.251$ & $2.247$ & $5.562$ & $30.391$ \\
+%0.004 & $1.056$ & $1.581$ & $2.787$ & $9.535$ & $1.862$ & $3.655$ & $16.440$ \\
+%0.016 & $1.175$ & $1.571$ & $2.386$ & $7.145$ & $1.718$ & $2.704$ & $9.274$ \\
+%0.062 & $1.373$ & $1.723$ & $2.335$ & $6.028$ & $1.869$ & $2.537$ & $7.208$ \\
+%0.25 & $1.607$ & $1.924$ & $2.580$ & $6.099$ & $2.182$ & $2.928$ & $8.049$ \\
+%1 & $1.811$ & $2.121$ & $2.835$ & $6.361$ & $2.430$ & $3.255$ & $8.786$ \\
+%4 & $1.906$ & $2.213$ & $2.942$ & $6.464$ & $2.531$ & $3.374$ & $9.001$ \\
+%$\sim L_2$ & $1.934$ & $2.241$ & $2.973$ & $6.492$ & $2.559$ & $3.407$ & $9.056$ \\
+%\bottomrule
+%\end{tabular}
+%\label{tab:tab10}
+%\end{table}
+%We make the following observations based on Tables \ref{tab:tab9} and \ref{tab:tab10} above.
+%\begin{enumerate}
+%  \item For lower levels of contamination, we need to work with smaller values of $\alpha$ and $\beta$ to get best result in the minimum MSE sense. As contamination becomes more severe, we will need to work with larger values of $\alpha$ and $\beta$.
+%  \item For any contamination level, at any contaminating mean value, the `best' MDPDE($\alpha_0$) (in terms of minimum MSE) has higher MSE than the `best' MEWDE($\beta_0$). This is a major reason for advocating use of MEWDE  in this case.
+%\end{enumerate}
+
+\newpage
+\subsection{Real life data: modeling Telephone-fault data using normal distribution.}
+We consider the data on telephone line faults presented and analyzed by \cite{welch1987}. {\em The data consist of the ordered
+differences between the inverse test rates and the inverse control rates in 14
+matched pairs of areas.} These data may be modeled as a random sample
+from a normal distribution with mean $\mu$ and standard deviation $\sigma$. It is immediately noticeable that the first observation of this data set
+is a huge outlier with respect to the normal model, while the remaining 13 observations appear to be reasonable with respect to the same. We find estimates of $\mu$ and $\sigma$ by both MDPDE and MEWDE methods. Then, we plug these estimates in to get fitted normal curves to the data. For outlier deleted data, the MLEs of $\mu$ and $\sigma$ are 119.46 and 134.82, respectively -- we will treat these as our target parameter values. From Figures \ref{fig:f6} and \ref{fig:f7}, we see that DPD(0.25) estimates of $\mu$ and $\sigma$ are the close to our target value. However, for a much smaller value of $\beta = 0.05$, we see that the EWD estimates of $\mu$ and $\sigma$ agree with our target value. It can be numerically verified that the theoretical component wise asymptotic variance of $\hat{\mu}$ and $\hat{\sigma}$ using MEWDE method at $\beta = 0.05$ is much less than that of the MDPDE method at $\alpha=0.25$. This makes for a clear case of choosing the MEWDE method over MDPDE method in the context of Telephone-fault data.
+\begin{figure}
+  \centering
+  \includegraphics[height=10.5cm, width=15cm]{img7.png}
+  \caption{Kernel density estimate and different MDPDE based normal fits for the data.}
+  \label{fig:f6}
+  \end{figure}
+ \begin{figure}
+  \centering
+  \includegraphics[height=10.5cm, width=15cm]{img8.png}
+  \caption{Kernel density estimate and different MEWDE based normal fits for the data.}
+  \label{fig:f7}
+\end{figure}
+
+
+
+
+\section{ESTIMATION FOR INDEPENDENT NON-HOMOGENEOUS DATA.}
+\label{sec:inhd}
+\subsection{Introduction}
+\label{inhd:intro}
+Till this point, we have discussed and developed a method to implement robust and somewhat efficient estimation in the context of independent and identically distributed data. It is important to now look at this same method in the context of data which are independent and share common parameters in their distribution but are not identically distributed -- we refer to these as independent and non-homogeneous observations. We will refer to \cite{ghosh2013} multiple times in this section. As was done in that paper, we will develop a general estimation method for handling such situations based on a minimum distance approach which exploits the robustness properties of the minimum Bregman divergence measure. We establish the asymptotic properties of the proposed estimator, and illustrate the benefits of our method in case of linear regression.
+
+We assume that our observed data $Y_1,\ldots, Y_n$ are independent but for each $i$, $Y_i \sim g_i$ where $g_i$ are possibly different densities with
+respect to some common dominating measure. We want to model $g_i$ by the family $\mathscr{F}_{i,\theta} = \{F_i(\cdot; \theta) \mid \theta \in \Omega\}$ for all $i = 1, 2,\ldots$ According to this formulation, we allow for the following
+
+\begin{enumerate}
+  \item The `true' distributions are possibly different. However, the families we use to model said distributions all share the same parameter $\theta$ -- {\em this is different from what we did before}.
+  \item We want to estimate $\theta$
+by minimizing some divergence between the data and the model -- exactly what we did before.
+  \item However, here the model density is different for each $Y_i$, and hence we need to calculate the divergence between data and model separately for each data point -- unlike what we did previously, when we calculated and minimised the Bregman divergence (particularly, the exponentially weighted divergence) between the complete data and one common model.
+  \item In order to consider all the data points it is intuitive to minimize the average divergence between the data points and the models. This means, if $d_{B}(\hat{g}_i(\cdot), f_{i}(\cdot; \theta))$ denotes the Bregman divergence between the density estimate corresponding to the $i-th$ data point and the associated model density, we minimize the objective function with respect to $\theta$.
+      \begin{equation*}
+        n^{-1} \sum_{i=1}^n d_{B}(\hat{g}_i(\cdot), f_{i}(\cdot; \theta))
+      \end{equation*}
+\end{enumerate}
+We use the approach given by \cite{ghosh2013}: {\em In the presence of only one data point $Y_i$ from density $g_i$, the best possible density estimate of $g_i$ is the (degenerate) density which puts the entire mass on $Y_i$.} Consequently, our objective function becomes
+\begin{equation}
+\label{eq16}
+\begin{aligned}
+ H_{n}(\theta) &=  n^{-1} \sum_{i=1}^n \Big[ \int \Big\{ f_{i}(y; \theta) B'(f_{i}(y; \theta)) - B(f_{i}(y; \theta)) \Big\} dy - B'(f_{i}(Y_i; \theta))\Big],\\
+ &= n^{-1} \sum_{i=1}^n V_{i}(Y_i, \theta).
+\end{aligned}
+\end{equation}
+where $B$ is given by (\ref{eq6}). Consequently, the estimating equation becomes
+\begin{equation}
+\label{eq17}
+\begin{aligned}
+\nabla &\sum_{i=1}^n  V_{i}(Y_i, \theta)  = 0, \\
+\sum_{i=1}^n \Big[ u_{i}(Y_i)w(f_{i}(Y_i; \theta)) - &\int \Big\{ u_{i}(t)w(f_{i}(t; \theta))f_{i}(t; \theta)dt \Big\} \Big] = 0.
+\end{aligned}
+\end{equation}
+where $w(t)=B''(t) \times t$. In case of MEWDE($\beta$),  $w(t)=1 - \exp(-t/\beta).$ It is interesting to note that as $\beta \rightarrow 0$, the corresponding objective function becomes
+\begin{equation*}
+  \sum_{i=1}^n [-\log (f_{i}(Y_i, \theta))],
+\end{equation*}
+and the associated estimating equation becomes
+\begin{equation*}
+  \sum_{i=1}^n u_i(Y_i, \theta) = 0.
+\end{equation*}
+So, we arrive at the fact that the objective function given by (\ref{eq16}) and estimating equation given by (\ref{eq17}) are simple generalizations of the maximum likelihood score equation for independent and non-homogeneous data.
+
+\noindent {\em Note:} In terms of statistical functionals, the minimum Bregman divergence based
+functional $T_B(G_1, . . . , G_n)$ for non-homogeneous observations is given by the
+relation
+\begin{equation*}
+ T_\beta(G_1, . . . , G_n) = \underset{\theta \in \Omega}{\mathrm{argmin}}\ n^{-1} \sum_{i=1}^n d_{B}(\hat{g}_i(\cdot), f_{i}(\cdot; \theta)).
+\end{equation*}
+We have already established that the Bregman divergence is a genuine divergence in the sense that
+it is nonnegative and attains its minimum if and only if the two arguments
+are identical, it follows that the functional $T_B(G_1, . . . , G_n)$ is Fisher consistent under the assumption of identifiability of the model.
+
+\subsection{Asymptotic properties.}
+\label{inhd:asymp}
+In this section, we will derive the asymptotic distribution of the minimum exponentially weighted divergence estimator $\hat{\theta}_n$ defined by the relation
+\begin{equation*}
+\hat{\theta}_n = \underset{\theta \in \Omega}{\mathrm{argmin}}\ H_{n}(\theta)
+\end{equation*}
+provided such a minimum exists. We will be working under the framework as discussed in Section \ref{inhd:intro} {\em We
+also assume that there exists a best fitting parameter of $\theta$ which is independent of the index $i$ of the different densities and let us denote it by $\theta_g$. It is important to note that this assumption is satisfied if all the true densities $g_i$ belong to the model family so that $g_i = f_i(\cdot; \theta)$ for some \textbf{common} $\theta_0$, and in that case the best fitting parameter is that true parameter $\theta_0$.} We know that the minimum Bregman divergence based estimator $\hat{\theta}_n$ is obtained as a solution of the estimating equation given by (\ref{eq17}); as per our definition, this equation is satisfied by the minimiser of $H_n(\theta)$ as defined in (\ref{eq16}). We now define, for $i= 1, 2, \ldots$
+\begin{equation}
+\label{eq18}
+H^{(i)}(\theta) = \int \Big\{ f_{i}(y; \theta) B'(f_{i}(y; \theta)) - B(f_{i}(y; \theta)) \Big\} dy - \int \Big\{ B'(f_{i}(y; \theta)) g_{i}(y) \Big\} dy,
+\end{equation}
+so that at the best fitting parameter (i.e., our target parameter value $\theta_g$), we have
+\begin{equation*}
+\nabla H^{(i)}(\theta_g) = 0, \quad i=1, 2, \ldots
+\end{equation*}
+We also define, for each $i=1, 2, \ldots$ the $s \times s$ matrix $J^{(i)}$ whose $(k, l)$-th entry is given by
+\begin{equation}
+\label{eq19}
+J_{kl}^{(i)} = E_{g_{i}}[\nabla_{kl} V_i (Y; \theta)],
+\end{equation}
+and also
+\begin{equation}
+\label{eq20}
+\Psi_{n} = n^{-1} \sum_{i=1}^{n} J^{(i)},
+\end{equation}
+\begin{equation}
+\label{eq21}
+\Omega_{n} = n^{-1} \sum_{i=1}^{n} V_{g_i}[\nabla V_i (Y; \theta)].
+\end{equation}
+We can get a nice expression of the matrix defined in (\ref{eq20}).
+\begin{equation}
+\label{eq22}
+\begin{aligned}
+J^{(i)} &= \int u_{i}(y, \theta_g) u_{i}^T(y, \theta_g) w[f_{i}(y; \theta)] f_{i}(y; \theta) dy \\
+        &\quad + \int [ -\nabla u_{i}(y, \theta_g)  -  u_{i}(y, \theta_g)u_{i}^T(y, \theta_g)  h_i(x)] (g_i(x) - f_{i}(y; \theta))  w[f_{i}(y; \theta)] dy
+\end{aligned}
+\end{equation}
+where $w(t) = B''(t) \cdot t$ and $$h_i(x) = \frac{w'(f_{i}(x; \theta))f_{i}(y; \theta)}{w(f_{i}(x; \theta))}$$. Similarly, for the matrix defined in (\ref{eq21}), we have the following expression.
+\begin{equation}
+\label{eq23}
+\begin{aligned}
+\Omega_{n} &= \frac{1}{n} \sum_{i=1}^{n} \Big[ \int u_{i}(y, \theta_g) u_{i}^T(y, \theta_g) w^2[f_{i}(y; \theta)] dG_i(y) - \xi_i \xi_i^T \Big]\\
+ \text{where}\quad     \xi_i  &= \int u_{i}(y, \theta_g)w[f_{i}(y; \theta)]  dG_i(y).
+\end{aligned}
+\end{equation}
+As was the case for independent and homogeneous data, we will make the following assumptions to establish the asymptotic properties of the minimum EWD estimators. These are analogous to the assumptions given in \cite{ghosh2013}; appropriate modifications have been made to suit the EWD family.
+\begin{enumerate}
+  \item[(B1)] The support $\chi = \{y \mid f_i(y; \theta) > 0\}$ is independent of $i$ and $\theta$ for all $i$; the
+true distributions $G_i$ are also supported on $\chi$ for all $i$.
+    \item[(B2)] There is an open subset $\omega$ of the parameter space $\Omega$, containing the
+best fitting parameter $\theta_g$ such that for almost all $y \in \chi$, and all $\theta \in \Omega$,
+all $i = 1, 2, \ldots$, the density $f_i(y; \theta)$ is thrice differentiable with respect to
+$\theta$ and the third partial derivatives are continuous with respect to $\theta$.
+\item[(B3)] For $i = 1, 2, \ldots$, the integrals $\int [f_{i}(y; \theta) B'(f_{i}(y; \theta)) - B(f_{i}(y; \theta)) ] dy$ and  $\int [B'(f_{i}(y; \theta)) g_{i}(y) ] dy$ can be differentiated thrice with respect to $\theta$, and the derivatives can be taken under the integral sign.
+\item[(B4)] For each $i = 1, 2, \ldots$ the matrices $J^{(i)}$ are positive definite and
+\begin{equation*}
+  \lambda_0 = \underset{n}{\inf}[\text{min eigenvalue of}\ \Psi_n] > 0
+\end{equation*}
+\item[(B5)] There exists a function $M^{(i)}_{jkl}(y)$ such that
+\begin{equation*}
+\begin{aligned}
+&\mid \nabla_{jkl} V_{i}(y; \theta)\mid \leq M_{jkl}^{(i)}(y) \quad \forall \ \theta \in \Omega, \quad \forall i = 1, 2, \ldots \\
+\text{where}\quad &\frac{1}{n}\sum_{i=1}^{n} E_{q_i}\big[ M_{jkl}^{(i)}(Y) \big] = O(1) \quad \forall j, k, l.
+\end{aligned}
+\end{equation*}
+\item[(B6)] For all $j, k$ we have
+\begin{equation*}
+\begin{aligned}
+\underset{N \rightarrow \infty}{\lim} \underset{n}{\sup} \quad \Big\{ \frac{1}{n} \sum_{i=1}^{n} E_{g_i}\big[ \mid \nabla_{j} V_{i}(Y; \theta)  \mid  I (\mid \nabla_{j} V_{i}(Y; \theta)  \mid > N)\big]\Big\} = 0.
+\end{aligned}
+\end{equation*}
+
+\begin{equation*}
+\begin{aligned}
+\underset{N \rightarrow \infty}{\lim} \underset{n}{\sup} \quad \Big\{ \frac{1}{n} \sum_{i=1}^{n}
+E_{g_i}\Big[ & \big( \mid \nabla_{jk} V_{i}(Y; \theta)  - E_{g_i}( \nabla_{jk} V_{i}(Y; \theta)) \mid \big)  \\
+&\quad \times I \big( \mid \nabla_{jk} V_{i}(Y; \theta)  - E_{g_i}( \nabla_{jk} V_{i}(Y; \theta)) \mid \   > N \big) \Big]\Big\} = 0.
+\end{aligned}
+\end{equation*}
+
+\item[(B7)] For all $\epsilon > 0$, we have
+\begin{equation*}
+\underset{N \rightarrow \infty}{\lim} \Big\{ \sum_{i=1}^{n}
+E_{g_i} \Big[   \mid\mid   \Omega_{n}^{-1/2} \nabla V_{i}(Y; \theta) \mid\mid^2 \  I (\mid\mid \Omega_{n}^{-1/2} \nabla V_{i}(Y; \theta) \mid\mid  \ > \ \epsilon \sqrt(n)\Big]\Big\} = 0.
+\end{equation*}
+\end{enumerate}
+
+\begin{theorem}
+ We are now in a position to claim that if assumptions (B1)–(B7) hold, the following results are true.
+ \begin{enumerate}
+  \item There exists a consistent sequence $\theta_n$ of roots to the minimum Bregman divergence based estimating equation (\ref{eq17}).
+  \item The asymptotic distribution of $\Omega_{n}^{-1/2}\Psi_n [\sqrt{n}(\theta_n - \theta_g)]$ is s-dimensional normal with (vector) mean 0 and covariance matrix $I_s$, the s-dimensional identity matrix.
+\end{enumerate}
+\label{thm:thm2}
+\end{theorem}
+
+
+\noindent {\em Note 1:  On assumptions (B1) - (B7).} The assumptions (B1)–(B5) are simple generalizations of the assumptions (A1)-(A5) presented in Section \ref{subsec:asymp} of this report. The assumptions (B6) and (B7) are similar in spirit to the corresponding assumptions required in the case of the maximum likelihood estimators under the similar independent non-homogeneous set-up as discussed in \cite{ibragimov1981}. These assumptions hold automatically for minimum Bregman divergence based estimators in the i.i.d. case (see Note 2 below). In subsequent sections we will see that these assumptions hold, for example, for the normal linear regression models under some mild conditions on the regressor variables.
+
+\noindent{\em Note 2:  For homogeneous data: a special case.} Note that, setting $f_i = f$ for all $i$, we get back the
+corresponding asymptotic properties of the minimum Bregman divergence based estimator for the i.i.d. case as given in Section \ref{subsec:asymp}. If $f_i = f,\quad i = 1, 2, \ldots$, we get $J^{(i)} = J,\ \xi_i = \xi$ for all i; thus $\Psi_n = J$ and $\Omega_n = K$. Here
+$J, K\ \text{and}\ \xi$ are as defined in Section \ref{subsec:asymp}. In this case assumptions (B1)–(B5) are exactly the same as the assumptions (A1)-(A5) given in Section \ref{subsec:asymp}, while assumptions (B6) and (B7) are automatically satisfied by the {\em dominated convergence theorem}. Thus, Theorem \ref{thm:thm1}, which establishes the consistency and asymptotic normality of the minimum Bregman divergence based estimator $\hat{\theta}$ with $\sqrt{n}(\hat{\theta_n} - \theta_g)$ having the asymptotic covariance matrix $\Psi_n^{-1} \Omega_n \Psi_n^{-1} = J^{-1}KJ^{-1}$,  emerges as a special case of Theorem \ref{thm:thm2}. The proof of this theorem follows exactly like the proof presented in Appendix 1 of \cite{ghosh2013}.
+
+\subsection{Application: Normal linear regression}
+The theory proposed in Section \ref{inhd:asymp} would be immediately applicable in the case of linear regression. Specifically, the methodology described before will
+immediately fall into place for the case of linear regression set up with normal errors where the conditional approach to inference given fixed values of the explanatory variable is adopted. In this section, we will discuss applications of the proposed method in case of linear regression. Consider the linear regression model:
+\begin{equation*}
+y_i = x^{T}_i\gamma + \epsilon_i, \quad i= 1, 2, \ldots
+\end{equation*}
+where the error $\epsilon_i$’s are i.i.d. normal variables with mean zero and variance $\sigma^2$, $x^T_i = (x_{i1}, x_{i2}, \ldots, x_{is})$ is the vector of the independent variables corresponding to
+the $i-th$ observation and $\gamma = (\gamma_1,\ldots, \gamma_s)^T$ represents the regression coefficients.
+We will assume that $x_i$’s are fixed. Then $y_i \sim N(x^T_i \gamma, \sigma^2)$ and hence the $y_i$’s are independent but not identically distributed. Thus $y_i$’s satisfy our above setup and hence the minimum Bregman divergence based estimator of the parameter $\theta = (\gamma^T, \sigma)^T$ can be obtained by minimizing the expression in (\ref{eq16}) with $$f_i(y; \theta) = \frac{1}{\sigma}\phi\Big(\frac{y - x_i^T \gamma}{\sigma}\Big)$$ where $\phi(\cdot)$ is the pdf of a standard normal random variable. Following the notation of (\ref{eq17}), we have the score equation as
+\begin{equation*}
+ \sum_{i=1}^{n} \Big[ u_i(Y_i; \theta)w[f_{i}(Y_i; \theta)] - \int u_i(t; \theta)w[f_{i}(t; \theta)]f_{i}(t; \theta)dt \Big] = 0,
+\end{equation*}
+where $w(t) = B''(t) \cdot t$ and the score function is given by
+\begin{equation*}
+  u_i(Y_i; \theta) = \begin{bmatrix}
+  \frac{(y - x_i^T\gamma)}{\sigma^2} x^T_i \quad; \quad
+  \frac{(y - x_i^T\gamma)^2 - \sigma^2}{\sigma^3}
+\end{bmatrix}^T
+\end{equation*}
+Thus, we get the estimating equation to be
+\begin{equation*}
+\begin{array}{c}
+\sum_{i=1}^{n} x_{ij} (y_i - x_i^T \gamma)w(f_i(y; \theta)) = 0 \quad \forall \ j=1, \ldots, s, \\
+n^{-1} \sum_{i=1}^{n}\Bigg[ \Big[\frac{(y - x_i^T\gamma)^2 - \sigma^2}{\sigma^3} \Big] w(f_i(y; \theta)) -
+\int \Big[\frac{(y - x_i^T\gamma)^2 - \sigma^2}{\sigma^3}\Big] w(f_i(y; \theta)) f_i(y; \theta) dy \Bigg] = 0.
+\end{array}
+\end{equation*}
+Now, we can then solve these $s+1$ estimating equations numerically to obtain the estimates of $\theta.$ We make use the R functions \texttt{stats::optim}, \texttt{stats::constrOptim}, \texttt{stats::nlm} and \texttt{rootSolve::multiRoot} developed by  \cite{rCore}(first three) and \cite{rootSolve} respectively for this purpose.
+
+\noindent {\em Note on asymptotic efficiency of the estimator $\hat{\theta} = (\hat{\gamma}^T, \hat{\sigma})^T
+$--} for simplicity we will assume that the true data generating density $g_i$ also belongs to the model family of distributions, i.e. $g_i(\cdot) = f_{i}(\cdot; \theta)\ \forall\ i=1, 2, \ldots$ Then we can derive the simplified form of the matrices $\Psi_n\ \text{and}\ \Omega_n.$
+%Note that for this regression model, we have
+%\begin{equation*}
+%  u_i(Y_i; \theta) = \begin{bmatrix}
+%  \frac{(y - x_i^T\gamma)}{\sigma^2} x^T_i \quad; \quad
+%  \frac{(y - x_i^T\gamma)^2 - \sigma^2}{\sigma^3}
+%\end{bmatrix}^T.
+%\end{equation*}
+We had previously defined $\Psi_n = n^{-1} \sum_{i=1}^{n} J^{(i)}$ and $\Omega_n = n^{-1} \sum_{i=1}^{n} K^{(i)}$. Using (\ref{eq22}) and (\ref{eq23}), and the fact that $g_i(\cdot) = f_{i}(\cdot; \theta)\ \forall\ i=1, 2, \ldots$, we have:
+\begin{equation*}
+\begin{aligned}
+J^{(i)} &= \int u_{i}(y, \theta_g) u_{i}^T(y, \theta_g) w[f_{i}(y; \theta)] f_{i}(y; \theta) dy,\\
+K^{(i)} &= \int u_{i}(y, \theta_g) u_{i}^T(y, \theta_g) w^2[f_{i}(y; \theta)] f_{i}(y; \theta) dy - \xi^{(i)} {\xi^{(i)}}^T,\\
+\xi^{(i)}  &= \int u_{i}(y, \theta_g)w[f_{i}(y; \theta)] f_{i}(y; \theta) dy.
+\end{aligned}
+\end{equation*}
+Under a set of assumptions similar to (B1)–(B7) of Section \ref{inhd:asymp},
+it can be shown that $\hat{\theta}_n$ is a consistent estimator of $\theta$. Further, the asymptotic
+distribution of $\sqrt{n} \Omega_n^{-1/2}\Psi_n(\hat{\theta}_n -  \theta)$ is multivariate normal with mean (vector) zero and covariance matrix $I_{s+1}$. In the next section, we will see how this method works in the context of some real life data sets.
+
+%Let us describe in brief, the setup of linear regression we will be working with. To keep things simple, let us discuss {\em simple linear regression
+%set up with a single independent variable}. One approach is to think of the joint distribution of the {\em entire data}. By considering the explanatory variable $X$ to be random (together with the response variable $Y$), one could write down a single 'multivariate` EWD measure between the data and an appropriate multivariate model (say, the bivariate normal model). Consequently, one could obtain the estimates of the model parameters by using the i.i.d. formulation of the EWD based on the bivariate data vectors $(X, Y)$, and the estimators of the bivariate model may then be presumably used to determine the estimates of the regression parameters of interest. It is of some relief that linear regression model does not one require one  to model the explanatory variable, but only concentrate entirely on the parameters of the conditional distribution alone.Indeed this is how linear regression is performed in most applications and this is the approach we will follow as well. {\em Unlike the multivariate EWD formulation, this requires the treatment of nonhomogeneous observations where the theory developed in this paper becomes immediately applicable.} Not only do we avoid the modeling of parameters which are of no interest to us, we can avoid having to work in higher dimensions -- \cite{basu1998} pointed out that the DPD method typically loses efficiency for fixed $\alpha$ as the dimension of the data vector increases. This is also the case for our EWD method. Under our present formulation, however, it follows from Theorem \ref{thm:thm2} that the asymptotic relative efficiency of the minimum EWD estimators of the regression parameters (relative to the least squares estimators under the normal model) is exactly the same as the aysmptotic relative efficiency of the minimum EWD estimator of the normal mean in the univariate normal model (relative to maximum likelihood). The efficiency gain for the non-homogeneous approach over the multivariate EWD approach will be further pronounced in case of multiple linear regression.
+
+
+
+
+\subsubsection{Hertzsprung-Russell Star Cluster data. }
+We consider the data for the {\em Hertzsprung-Russell diagram
+of the star cluster CYG OB1 containing 47 stars in the direction of Cygnus}  \cite[Table 3, Chap. 2]{rousseeuw1987}. For this data the independent variable $x$ is the logarithm of the effective temperature at the surface of
+the star ($T_e$), and the dependent variable $y$ is the logarithm of its light intensity
+($L/L_0$). The data were thoroughly studied by \cite*{rousseeuw1987}
+who inferred that there are two groups of data-points — four data points clearly form a separate group
+from the rest of the data-points. These data points are known as giants in astronomy. So, these outliers are not recording errors but are actually leverage points with the interpretation that the data are coming from two different groups. Estimates obtained by both the MDPDE (Table \ref{tab:t7}) and MEWDE (Table \ref{tab:t8}) processes are presented below.
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|ccccccc|}
+\hline
+$\alpha$ & $0$ & $0.010$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ \\ \hline
+$\hat{\beta}_0$ & $6.793$ & $6.796$ & $6.803$ & $6.816$ & $-5.797$ & $-8.027$ & $-8.405$ \\
+$\hat{\beta}_1$ & $-0.413$ & $-0.414$ & $-0.415$ & $-0.417$ & $2.440$ & $2.943$ & $3.062$ \\
+$\hat{\sigma}$ & $0.565$ & $0.554$ & $0.560$ & $0.566$ & $0.405$ & $0.393$ & $0.392$ \\ \hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{$\hat{\theta}$ for Hertzsprung-Russell dataset using MDPDE}
+\label{tab:t7}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|ccccccc|}
+\hline
+$\beta$ & $0$ & $0.010$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ \\\hline
+$\hat{\beta}_0$  & $6.793$ & $6.795$ & $-8.236$ & $-8.395$ & $-8.537$ & $-8.408$ & $-8.373$ \\
+$\hat{\beta}_1$ & $-0.413$ & $-0.414$ & $2.988$ & $3.024$ & $3.057$ & $3.014$ & $2.993$ \\
+$\hat{\sigma}$ & $0.565$ & $0.561$ & $0.355$ & $0.359$ & $0.376$ & $0.213$ & $0.123$ \\ \hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{$\hat{\theta}$ for Hertzsprung-Russell dataset using MEWDE}
+\label{tab:t8}
+\end{table}
+
+
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm, width=12cm]{img9.png}
+  \caption{Data-points and fitted regression lines for star cluster data using Least Square
+and MDPDE.}
+\end{figure}
+\begin{figure}
+  \centering
+\includegraphics[height=10cm, width=12cm]{img10.png}
+  \caption{Data-points and fitted regression lines for star cluster data using Least Square
+and MEWDE.}
+\end{figure}
+
+\newpage
+We make the following observations:
+\begin{enumerate}
+  \item It is clear that the estimators corresponding to $\alpha=\beta=0$ (which are the ordinary least square estimators also) are pulled away significantly by the four leverage points and hence it is not possible to separate out the two group of data by looking at the corresponding residuals.
+  \item The MDPDE with $\alpha \geq 0.25$ can successfully ignore the outliers to give excellent robust fits and are much closer to the fit generated by the LMS estimates.
+  \item The MEWDE with $\beta \geq 0.05$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations.
+  \item For both MDPDE and MEWDE methods, based on the residuals , we can also separate out the two group of observations – four large residuals correspond to the four giant stars.
+\end{enumerate}
+
+
+\subsubsection{Belgium Telephone data. }
+We consider the data arising from {\em Belgian Statistical Survey by the Ministry of
+Economy}  \cite[Table 2, Chap. 2]{rousseeuw1987}. Here, the total number (in tens of millions) of international
+phone calls made in a year is the dependent variable $y$. The independent variable is the year number $x = 50, 51, \ldots, 73$. However, due to the use of another recording system (giving the total number of minutes of these calls) from the
+year 1964 to 1969, the data contains heavy contamination in the y-direction in
+that range. The years 1963 and 1970 are also partially affected for the same
+reason. Estimates obtained by both the MDPDE (Table \ref{tab:t9}) and MEWDE (Table \ref{tab:t10}) processes are presented below.
+%Assuming errors are normally distributed, we compute and compare the estimates of the regression coefficients for the regression of $y$ on $x$ and the error variance
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|cccccc|}
+\hline
+$\alpha$ & $0$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ \\ \hline
+$\hat{\beta}_0$ & $-26.01$ & $-25.53$ & $-24.94$ & $-21.97$ & $-5.260$ & $-5.360$ \\
+$\hat{\beta}_1$ &  $0.500$ & $0.500$ & $0.480$ & $0.430$ & $0.110$ & $0.110$ \\
+$\hat{\sigma}$ & $5.380$ & $5.400$ & $5.410$ & $5.290$ & $0.110$ & $0.120$\\ \hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{$\hat{\theta}$ for Belgium phone dataset using MDPDE.}
+\label{tab:t9}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|cccccc|}
+\hline
+$\beta$ & $0$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ \\ \hline
+$\hat{\beta}_0$ & $-26.010$ & $-5.180$ & $-5.190$ & $-5.180$ & $-5.040$ & $-5.660$ \\
+$\hat{\beta}_1$ & $0.500$ & $0.110$ & $0.110$ & $0.110$ & $0.110$ & $0.120$ \\
+$\hat{\sigma}$ & $5.380$ & $0.090$ & $0.090$ & $0.090$ & $0.080$ & $0.060$ \\ \hline
+\end{tabular}
+\vspace{0.1cm}
+\caption{$\hat{\theta}$ for Belgium phone dataset using MEWDE.}
+\label{tab:t10}
+\end{table}
+
+\begin{enumerate}
+\item It is clear that the estimators corresponding to $\alpha = \beta = 0$ (i.e.e, the ordinary LS estimators) are heavily affected by the outliers.
+\item The MDPDE with $\alpha \geq 0.5$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations.
+\item The MEWDE with $\beta \geq 0.05$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations.
+\item In fact the slope parameter is practically constant for all $\alpha \geq 0.5$ (for MDPDE) and for all $\beta \geq 0.05$ (for MEWDE).
+\item The least square estimators of the regression coefficients, after deleting the outlying observations corresponding to the years 1964 to 1970 are $-5.164$ and $0.108$ respectively, quite close to all our robust estimators.
+    \end{enumerate}
+
+
+
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm]{img11.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium Telephone Call data
+using Least Squares and MDPDE.}
+  \centering
+\includegraphics[height=10cm]{img12.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium Telephone Call data
+using Least Squares and MEWDE.}
+\end{figure}
+
+\section{Estimation for independent censored survival data.}
+In various industrial and biomedical settings, the analysis of survival data is of great importance. A cohort of $n$ individuals is followed until a certain specific event is observed. The presence of various complicated censoring mechanisms complicates the analysis of such data to a certain extent. While there exist a rich body of semi-parametric methods to deal with such data, it is common knowledge that such procedures are not as efficient as parametric approaches (such as the maximum likelihood estimation procedure) {\em if the specified parametric form is valid.}
+Often it may be the case that the model that is chosen is misspecified or contaminated -- in such a case, performance of classical parametric methods is severely affected and may lead to extremely poor results. The presence of a censoring mechanism makes the detection of said contamination even more difficult. \cite{basu2006} says: {\em Therefore, robust methods,
+which automatically discount the effects of contamination and model misspecification, can serve to provide a compromise between efficient classical parametric methods and the semi-parametric approach provided they are reasonably efficient at the model.} In that paper, the authors had proceeded to adapt the robust density power divergence methodology of \cite{basu1998} to the case of censored survival data. Here, we develop a more general estimation  process by making use of Bregman divergence. We will focus on the exponentially weighted divergence in particular while studying simulation studies as well as modeling some real life data.
+
+\subsection{Introduction.}
+We start with $\{(X_i, C_i)\}_{i=1}^{n}$ i.i.d. pairs of observations, where $X_i \sim G$ and $C_i \sim H$. What we actually observe is $\{(Y_i, \delta_i)\}_{i=1}^{n}$ where $Y_i = \mathrm{min}(X_i, C_i)$ and $\delta_i = \mathrm{I} (X_i < C_i)$. We also assume that the variable of interest $X$ and censoring variable $C$ are independent. We use the parametric family $\{F_{\theta}\}$ to model the given data. \cite{kaplan1958} developed a nonparametric estimator of the survival function $\overline{G}(t):= 1- G(t)$ given by:
+\begin{equation*}
+\hat{S}_n (x) =
+\left\{
+	\begin{array}{lll}
+		\Pi_{i: Y_{(i)} \leq x} \Big[1 - \frac{1}{n-i+1} \Big] ^{\delta_i} & \mbox{if } x \leq Y_{(n)}, \\
+       0 & \mbox{if } \delta_n = 1 \text{ for } x > Y_{(n)},  \\
+       \text{undefined} & \mbox{if } \delta_n = 0 \text{ for } x > Y_{(n)}
+	\end{array}
+\right.
+\end{equation*}
+where $\{(Y_{(i)}, \delta_{(i)})\}_{i=1}^{n}$ forms the dataset when ordered over $Y_i$. Often, if the largest observation(s) is(are) censored, it is convenient to artificially complete $\hat{S}_n$ by distributing the leftover mass equally among all the censored observations greater than the largest observed failure. We follow this convention as well. In the right censoring context described, we can use the Kaplan-Meier estimate of the survival function to get an estimate of the true distribution function $G$. Again, our objective function is
+\begin{equation}
+\label{eq24}
+D_n(\theta) = \int V_\theta(x) d\hat{G}_n(x) =  \int [ B'(f_\theta(x)) f_\theta(x) - B(f_\theta(x)) ] - \int B'(f_\theta(x)) d\hat{G}_n(x).
+\end{equation}
+and our estimating equation is
+\begin{equation}
+\label{eq25}
+U_n(\theta) = \int [ u_\theta(x)  w(f_\theta(x)) ] dx - \int [ u_\theta(x)  w(f_\theta(x))] d\hat{G}_n(x)
+\end{equation}
+where $B''(t) \times t = w(t)$, $u_\theta(x) = \nabla \log (f_\theta(x))$ and $\hat{G}_n = 1 - \hat{S}_n$.
+
+
+\subsection{Consistency and asymptotic normality.}
+We are in a position to establish the consistency and asymptotic normality of the minimum exponentially weighted divergence estimator in the right censored set up when the $X \sim G.$ The `target parameter' is the minimiser of the population analogue of $D_n(\theta)$, which is assumed to exist and be unique. We consider $\hat{\theta}_n = \mathrm{argmin } D_n (\theta).$ We also assume that $G$ and the censoring distribution $H$ have no common points of discontinuity.
+
+Noting that any minimum Bregman divergence based estimator in such a setup is an M-estimator for censored data, we observe there is a $\psi(\cdots)$ function associated with (\ref{eq25}).  Following the work of \cite{wang1999} and \cite{basu2006} we can obtain strong consistency and asymptotic normality results. As an extension of (A1)-(A7) of \cite{basu2006}, we make the following assumptions for any given strictly convex $B$:
+
+\begin{enumerate}
+  \item[(C1)] The distributions $F_\theta$ have common support, so that the set $A = \{z \mid f_\theta(z)>0\}$ is independent of $\theta$. The true distribution $G$ is also supported on A, on which $g > 0$.
+  \item[(C2)]  There is an open subset $\omega$ of the parameter space $\Omega$ containing the best fitting parameter $\theta$ such that $\Bigl| \int [B'(f_\theta(x)) f_\theta(x) -  B(f_\theta(x))]dx \Bigr| < \infty$ and for almost all $z \in A$ and all $\theta \in \omega$, $f_\theta$ is three times differentiable with respect to $\theta$ and the third partial derivatives are continuous with respect to $\theta$.
+  \item[(C3)] The integrals $\int [f_{\theta}(x) B'(f_{\theta}(x)) - B(f_{\theta}(x))] dx$ and $\int B'(f_{\theta}(x)) g(x) dx$ can be differentiated three times with respect to $\theta$ and the derivatives can be taken under the integral sign. Further, $\mathrm{E}_g (\partial V_\theta(x)/\partial \theta_k \mid_{\theta =0}) < \infty$ for all $k=1, 2, \ldots, p.$
+  \item[(C4)] The $p \times p$ matrix $J(G, \theta)$ is defined by
+  \begin{equation*}J_{k,l}(G, \theta) = \mathrm{E}_G \Bigg( \frac{\partial^2 V_\theta(x)}{\partial \theta_k  \partial \theta_l} \Bigg), \quad k, l = 1, 2, \ldots, p.
+  \end{equation*}	
+	\item[(C5)] For all $k, l, m = 1, 2, \ldots, p,$ there exist functions $M_{klm}(x)$ such that
+    \begin{equation*}
+      \abs*{ \frac{\partial^3 V_\theta(x)}{\partial \theta_k \partial \theta_l \partial \theta_m} } < M_{klm}(x)
+    \end{equation*}
+	for all $\theta \in \Omega$ where $\mathrm{E}_G(M_{klm}(X)) < \infty$ for all $k, l, m = 1, 2, \ldots, p.$	
+	\item[(C6)] For a distribution $L$, let $\tau_L = \sup \{x: L(x) <1\}$ denote the upper bound of the support of $L$. Then, we assume that $\tau_G \leq \tau_H,$ where the equality may hold except when H is continuous at $\tau_G$, and $G(\tau_g) - G(\tau_g -) > 0.$	
+	\item[(C7)] The conditions of Lemma 1 and Theorem 5 of \cite{wang1999} hold. {\em These are essentially conditions on the first two moments of $\psi(x, \theta)$ and on the continuity of their derivatives with respect to the elements of $\theta$.}
+\end{enumerate}
+
+\begin{theorem}
+ Under the above mentioned conditions, with probability tending as $n \rightarrow \infty$, there exist solutions $\hat{\theta}_n$ of the estimating equation (see (\ref{eq25})) such that:
+ \begin{enumerate}
+	\item $\hat{\theta}_n$ is consistent for estimating $\theta$, and
+	\item $\sqrt{n} (\hat{\theta}_n - \theta)$ is multivariate normal with (vector) mean zero and covariance
+matrix $J(G,\theta)^{-1} C(\psi,\theta,G,H)(G,\theta)^{-1}$ where $C(\cdot,\cdot,\cdot,\cdot)$ is as defined in
+equation (2.15) of \cite{wang1999} with our $G$ and $H$ replacing $F$ and $G$ in the notation of that paper.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Simulation study: mean of exponential distribution} A numerical study is done to compare performances of MLE and MEWDE methods. A sample is generated from $\mathrm{E}(5)$ and 0, 5, 10, 15 or 20\% of the observations are contaminated by $\mathrm{E}(1.5)$ successively. We have used an exponential censoring scheme with the censoring rate determined
+so as to keep the expected proportions of censoring under the true distribution at
+10 or 20\%: when the true distribution is $\mathrm{E}(5)$, to keep the expected proportion of censoring at 10\%, the censoring distribution is taken to be $\mathrm{E}(5/9)$; when the expected proportion of censoring is 20\%, the censoring distribution is $\mathrm{E}(5/4)$.
+The values of $\beta$ are chosen to be 1/1024, 1/256, 1/64, 1/16, 1, and  4.
+For given levels of contamination and censoring, the MLE and MEWDE for each
+value of $\beta$ are calculated for a randomly generated exponential sample of size
+100 and the whole procedure is repeated 1000 times. The mean squared errors for the MLE and MEWDE are computed. We present tabulated values of $n \times $ MSE in the Table \ref{tab:t11} below. We observe that under pure data (no contamination) the MEWDEs are generally less efficient than the MLE, as one would expect -- the tabulated values are increasing in $\alpha$. As we introduce some contamination, the superiority of the MLE process is lost, and we are more inclined towards the MEWDE, small values of $\beta$ sufficing to achieve `nearly efficient behaviour in the neighbourhood of the true model'. However, it ought to be noted that the gains from using the robust estimates are reduced somewhat when the censoring proportion increases.
+
+
+\begin{table}[h]
+	\centering
+    \begin{tabular}{|c|c|cccc|}
+        \hline
+		\multirow{2}{*}{Censoring} &
+		\multirow{2}{*}{$\beta$} &
+        \multicolumn{4}{c|}{Contamination proportion.}  \\
+
+			& & None & $5\%$	& $10\%$	&$20\%$	\\
+		\hline
+        \multirow{8}{*}{$10\%$}     & MLE & $27.912$ & $48.344$ & $95.956$ & $232.252$ \\
+                                    & 0.001 & $27.716$ & $42.781$ & $80.679$ & $210.618$ \\
+                                    & 0.004 & $28.045$ & $39.101$ & $71.388$ & $189.458$ \\
+                                    & 0.016 & $29.626$ & $36.551$ & $60.675$ & $153.338$ \\
+                                    & 0.062 & $33.393$ & $35.542$ & $52.153$ & $115.152$ \\
+                                   % & 0.250 & $39.050$ & $37.641$ & $48.570$ & $92.393$ \\
+                                    & 1.000 & $45.554$ & $42.180$ & $50.038$ & $89.971$ \\
+                                    & 4.000 & $50.591$ & $47.329$ & $53.069$ & $92.776$ \\
+                                    & $\sim L_2$ & $53.652$ & $50.569$ & $55.001$ & $94.097$ \\
+
+        \hline
+
+        \multirow{8}{*}{$20\%$}     & MLE & $35.813$ & $45.632$ & $81.461$ & $202.973$ \\
+                                    & 0.001 & $35.507$ & $43.732$ & $76.834$ & $196.049$ \\
+                                    & 0.004 & $34.944$ & $42.283$ & $71.577$ & $189.329$ \\
+                                    & 0.016 & $34.416$ & $41.209$ & $66.345$ & $170.141$ \\
+                                    & 0.062 & $35.790$ & $41.370$ & $59.172$ & $131.799$ \\
+                                   % & 0.250 & $40.602$ & $45.387$ & $55.049$ & $102.225$ \\
+                                    & 1.000 & $46.289$ & $49.535$ & $55.805$ & $94.590$ \\
+                                    & 4.000 & $51.583$ & $53.193$ & $58.737$ & $95.428$ \\
+                                    & $\sim L_2$ & $55.018$ & $55.544$ & $60.807$ & $96.274$ \\
+  \hline
+    \end{tabular}
+    \vspace{0.1cm}
+    \caption{$n \times$ MSE for MLE and MEWDE for censored and contaminated data under exponential model.}
+	\label{tab:t11}
+\end{table}
+
+\subsection{Real life data: modeling Chemotherapy data (source: \cite{efron1988})}
+We generalise the modeling of data originally coming from an exponential distribution to modeling data coming from the Weibull distribution. In this context, we look at a real example taken from a study comparing radiation therapy alone (arm A) and radiation
+therapy and chemotherapy(arm B)for the treatment of head and neck cancer. There were $51$ patients assigned to arm A of the study of which $9$ were lost some censoring mechanism; alternatively, $45$ patients were assigned to arm B of the study of which $14$ were lost to follow-up. Note that censoring levels are fairly high in these data sets, approximately $20$ and $30\%$, respectively.The MLEs, MDPDEs and MEWDEs of the two Weibull parameters are given for various
+values of the tuning parameter in Table 10. There are very considerable
+changes in both parameter estimates with both $\alpha$ and $\beta$ including, importantly, a change from
+$\hat{b} <1$ (MLE, small $\alpha$ MDPDEs and small $\beta$ MEWDEs) to $\hat{b} > 1.$ (larger $\alpha$ MDPDEs and $\beta$ MEWDEs).
+\begin{center}
+\begin{tabular}{|c|c|cc|}
+\hline
+\multirow{2}{*}{Arm} &
+\multirow{2}{*}{$\alpha$} & \multicolumn{2}{c|}{Estimates} \\
+                            & & $\hat{a}$ & $\hat{b}$\\
+                            \hline
+\multirow{8}{*}{A} & MLE &399.24& 0.91\\
+& 0.001 &418.18& 0.98\\
+& 0.100 &412.72& 0.99\\
+& 0.250 &395.31& 1.02\\
+& 0.500 &321.90 &1.16\\
+& $ L_2$ &249.47& 1.47\\
+\hline
+\multirow{8}{*}{B} &
+MLE &925.45 &0.76\\
+&0.001 &789.23 &0.91\\
+&0.100 &791.81 &0.90\\
+&0.250 &785.13 &0.90\\
+&0.500 &726.72 &0.93\\
+&$ L_2$& 343.07 &1.31\\
+\hline
+\end{tabular}
+\quad\quad\quad
+%{Table 10.b. MDPDE based analysis of Efron data assuming Weibull model:Arms A and B.}
+\begin{tabular}{|c|c|cc|}
+\hline
+\multirow{2}{*}{Arm} &
+\multirow{2}{*}{$\beta$} & \multicolumn{2}{c|}{Estimates} \\
+                             & & $\hat{a}$ & $\hat{b}$\\
+                           \hline
+
+\multirow{8}{*}{A} &
+MLE &399.24& 0.91\\
+&0.0001	&	380.16 &  0.99\\
+&0.001	&	253.05  & 1.41\\
+&0.016	&	250.06 &  1.46\\
+&0.062	&	248.73  & 1.47\\
+&$\sim L_2$	&	247.84  & 1.48\\
+\hline
+\multirow{8}{*}{B} &
+MLE &925.45 &0.76\\
+&0.0001	&	653.25 &  0.91\\
+&0.001	&	332.58  & 1.31\\
+&0.004	&	1885.30 &   5.74\\
+&0.016	&	1868.04  &  6.41\\
+&$\sim L_2$	&	2154.50  & 15.64\\
+\hline
+\end{tabular}
+
+\vspace{0.1cm}
+\small{Table 12. Analysis of Efron data assuming Weibull model: Arms A and B.\\}
+{a: Using MDPDE process.}\quad\quad\quad\quad\quad{b: Using MEWDE process.\\}\end{center}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm]{img13.png}
+  \caption{Various density estimates for Arm A of the
+Efron (1988) data using MLE and MDPDE.}
+\end{figure}
+\begin{figure}
+  \centering
+\includegraphics[height=10cm]{img14.png}
+  \caption{Various density estimates for Arm A of the
+Efron (1988) data using MLE and MEWDE.}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=10cm]{img15.png}
+  \caption{Various density estimates for Arm B of the
+Efron (1988) data using MLE and MDPDE.}
+\end{figure}
+\begin{figure}
+  \centering
+\includegraphics[height=10cm]{img16.png}
+  \caption{Various density estimates for Arm B of the
+Efron (1988) data using MLE and MEWDE.}
+\end{figure}
+
+Like the MDPDE process, the robust MEWDE Weibull fits, with $\hat{b}>1$, provide a wholly better fit to the main body of the data at the expense of
+essentially ignoring the long tail. It ought to be noted that in case of Arm A and B, very small values of $\beta$ prove to be enough to provide good fits to the `body' of the data, ignoring the long tail. However, as is noted in \cite{basu2006}, {\em particularly in cases, as here, with substantial `contamination’, it can be argued that the contamination is, in fact, of interest too and should also be modelled. The results of fitting a two component Weibull mixture model to the data by maximum
+likelihood are, therefore, also shown on Figs. 12 - 15.} We note the following points:
+
+\begin{enumerate}
+  \item The two component Weibull mixture models are estimated using the maximum likelihood estimation procedure as follows:
+  \begin{itemize}
+    \item For Arm A: $0.82 \times \text{Wb(}241.53, 1.47\text{)} + 0.18 \times \text{Wb(}1428.11, 9.17\text{)},$
+    \item For Arm B: $0.35 \times \text{Wb(}156, 4.08\text{)} + 0.65 \times \text{Wb(}1800, 0.90\text{)}.$
+  \end{itemize}
+  \item For MDPDEs, we see that as we keep increasing $\alpha$, the estimates keep moving towards the `more' (`less') important component as is given by the mixture model for Arm A (Arm B).
+  \item For MEWDEs, for Arm A, behaviour is like that of MDPDEs. However, for Arm B, the estimate $\hat{a}$ first drops, approaching the scale value of the `less' important component and then shoots up to go towards the scale value of the `more' important component upon increasing $\beta$. The estimate $\hat{b}$ keeps increasing, suggesting an almost flat distribution in the face of the high amount of down-weighting that we have come associate with large values of $\beta$. This might be because in the two component model, the resultant density has a pretty sharp peak around the $100-200$ region, followed by a long flat tail to the right. It may be interesting to replace the Weibull model (with light tails) with a more heavy tailed distribution (such as the F distribution).
+  \item For Arms A and B both, in order to get the `major' component estimate, we need to go up to $\alpha \sim 1$ while using DPD, making use of an estimator that resembles the somewhat inefficient but robust $L_2$ estimator. If we use EWD, we can reach a similar `target' estimator by using very small values of $\beta$, thereby striking a good balance between an efficient yet robust estimator -- we again have a clear case where we may choose the EWD estimator over the DPD estimator.
+\end{enumerate}
+
+
+%\section{Conclusion and future work.}
+%We have discussed behaviour of MEWDEs in the context of both pure and contaminated data, in the framework of homogeneous as well as non-homogeneous distribution of said data. We have also discussed the used of this kind of estimation process in the context of survival data. In all our simulation as well as real-data based studies, we have seen that the EWD never performs worse than the DPD estimator -- in most cases, we can work with smaller value of $\beta$, as compared to cases where we have to turn to larger values of $\alpha$ to get desirable results. Let us quantify this statement further since the scales of $\alpha$ and $\beta$ do not coincide. In simulation studies, for example, we choose to compare MDPDE($\alpha$) and MEWDE($\beta$) where $\mathbb{V}(\sqrt{n}\text{MDPDE}(\alpha)) \approx \mathbb{V}(\sqrt{n}\text{MEWDE}(\beta))$ under the chosen model. In most of our simulation studies, we have seen that the value of $n \times$ MSE of  MDPDE($\alpha$) never drops below that of MEWDE($\beta$). Even in the case of real-data, the `best' EWD estimator has a lower asymptotic variance than the `best' DPD estimator. It may be interesting to develop this EWD--based estimation process further for survival data with covariates, along the lines of \cite{ghosh2017}. Another interesting development can be done in the field of robust Bayes estimation, by making use of the EWD to build a robustified posterior density.
+
+
+\newpage
+\section*{APPENDICES}
+\subsection*{Appendix 1.}
+\begin{equation*}
+\begin{aligned}
+B(x) &= \frac{x^2}{\beta} \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1)} \\
+     &= \frac{x^2}{\beta} \sum_{n=2}^{\infty} \frac{(-x/\beta)^{n-2}}{(n)! (n-1)} \\
+     &= \frac{x^2}{\beta} \frac{\beta^2}{x^2} \sum_{n=2}^{\infty} \frac{(-x/\beta)^n}{(n)!} \int_{0}^{1} t^{n-2} dt \\
+     &= \beta \int_{0}^{1} \frac{1}{t^2} \sum_{n=2}^{\infty} \frac{(-xt/\beta)^n}{(n)!} dt \\
+     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+     &= x \int_{0}^{x/\beta} \frac{\Big(\exp(-t) - 1 + t \Big)}{t^2}  dt \\
+     &= -x + \gamma x + \beta  - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta).
+\end{aligned}
+\eqno{(A1)}
+\end{equation*}
+
+\subsection*{Appendix 2.}
+We pick up from the first statement of the theorem: {the MEWDE estimating equation given by (\ref{eq11}) has a consistent sequence of roots of $\hat{\theta} = \hat{\theta}_n.$} We prove this statement first.
+
+{\em Proof of (3.1)}  To prove the existence (with probability tending to 1) of a sequence of solutions to an estimating equation (which is consistent), we shall consider the behavior of the exponentially weighted divergence on a sphere $Q_a$ with the center at the best fitting parameter $\theta_g$ and radius $a$. We will show that for any sufficiently small $a$ the probability tends to 1 that $H_n(\theta) > H_n(\theta_g)$ for all points $\theta$ on the surface of $Q_a$ , and hence that $H_n(\theta)$ has a local minimum in the interior of $Q_a$ . We recall that
+\begin{equation*}
+    H_{n}(\theta) = \int  \big[f_{\theta}(x)B'(f_{\theta}(x)) - B(f_{\theta}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{\theta}(X_i)).
+\end{equation*}
+Since at a local minimum the exponentially weighted divergence equations must be satisfied it will follow that for any $a>0$, with probability tending to 1 as $n \rightarrow \infty$, the exponentially weighted divergence estimating equation has a solution $\hat{\theta}(a) \in Q_a$. {\em This is the exact route followed while proving the
+existence of a sequence of consistent solutions to the density power divergence estimating equations with probability tending to 1 as presented in BSP \cite*[Chap. 9]{basu2011}.}
+
+To study the behavior of $H_n(\theta)$ on $Q_a$, we expand $H_n(\theta)$ around $\theta_g$. Thus,
+
+\begin{equation*}
+  \begin{aligned}
+    (H_n(\theta_g)-H_n(\theta))   &= -(H_n(\theta) - H_n(\theta_g))\\
+                                  &= \sum_{j}(-A_j)(\theta_j - \theta_j^g)\\
+                                  & \quad + \frac{1}{2!} \sum_{j}\sum_{k}(-B_{j,k})(\theta_j - \theta_j^g)(\theta_k - \theta_k^g) \\
+                                  & \quad + \frac{1}{3!} \sum_{j}\sum_{k}\sum_{l}(\theta_j - \theta_j^g)(\theta_k - \theta_k^g)(\theta_l - \theta_l^g) \frac{1}{n} \sum_{i=1}^{n}{\gamma_{jkl}(x_i)M_{jkl}(x_i)} \\
+                                  &= S_1 + S_2 + S_3,
+  \end{aligned}
+\end{equation*}
+where $A_j = \nabla_j H_n (\theta) \mid_{\theta = \theta_g},$ $B_{jk} = \nabla_{jk} H_n (\theta) \mid_{\theta = \theta_g}$ and $\mid \gamma_{jkl}(x)\mid \leq 1$. It can be established by the {\em Law of Large Numbers} that $A_j \rightarrow 0$ with probability tending to 1. For any given $a$, it therefore follows that $\mid A_j \mid < a^2$ and hence $\mid S_1 \mid < pa^3$ with probability tending to 1. Similarly, inspecting the form of the matrix $J$ in (20) shows that $B_{jk} \rightarrow J_{jk}$ with probability tending to 1.  Mimicking the argument as given in BSP, we can claim that there exist $c > 0, a_0 > 0$ such that for $a < a_0$, $S_2 < - ca^2$ with probability tending to 1. Finally, with probability tending to 1 we have $\mid n^{-1}\sum M_{jkl}(X_i) \mid < 2m_{jkl}$, and hence $\mid S_3 \mid < ba^3$ on $Q_a$ where $b = (1/3) \sum \sum \sum m_{jkl}$. Finally, we are in a position to claim
+\begin{equation*}
+  \max(S_1 + S_2 + S_3) < -ca^2 + (b+s)a^3.
+\end{equation*}
+The quantity on the right side of the equation is negative if $a < c/(b+s).$ Thus, for sufficiently small $a$, we have a sequence of roots which goes to our parameter of interest with probability tending to 1. It remains to show that we can determine such a sequence independently of $a$. Let $\theta^*$  be the root closest to our parameter of interest. This exists because the limit of a sequence of roots is again a root by the continuity of $H_n(\theta)$ as a function of $\theta$. Then clearly $P(\mid\mid \theta^* - \theta \mid \mid\ <\ a) \rightarrow 1$ for all $a > 0$. This concludes the proof. $\hfill \Box$
+
+{\em Proof of (3.2)}  $\sqrt n (\hat{\theta} - \theta_g)$ has an asymptotic multivariate normal distribution with (vector) mean zero and covariance matrix $J^{-1}KJ^{-1}.$ Let $H_n(\theta)$ be as was defined in (17). Expanding $H_n^j(\theta) = \nabla_j H_n(\theta)$ about $\theta_g$, we obtain the following
+\begin{equation*}
+  H_n^j(\theta) = H_n^j(\theta_g) + \sum_{k} (\theta_k - \theta_k^g)H_n^{jk}(\theta_g) + (1/2) \sum_{k}\sum_{l} (\theta_k - \theta_k^g)(\theta_l - \theta_l^g) H_n^{jkl}(\theta^*)
+\end{equation*}
+where $\theta^*$ is a point on the line segment connecting $\theta$ and $\theta_g$ and $H_n^{jk}$ and $H_n^{jkl}$ denote the indicated second and third partial derivatives of $H_n$. Evaluating the above at $\theta = \hat{\theta}$, we get
+\begin{equation*}
+  \sqrt{n} \sum_{k} (\hat{\theta}_k - \theta_k^g) \Big[H_n^{jk}(\theta_g) + \frac{1}{2} \sum_{l} (\hat{\theta}_l - \theta_l^g)H_n^{jkl}(\theta^*) \Big] = - \sqrt{n}H_n^j(\theta_g)
+\end{equation*}
+Taking $Y_{kn} = \sqrt{n}(\hat{\theta}_k - \theta_k^g)$, $A_{jkn} = \Big[ H_n^{jk}(\theta_g) + \frac{1}{2} \sum_{l} (\hat{\theta}_l - \theta_l^g)H_n^{jkl}(\theta^*) \Big]$ and $T_{jn} = -\sqrt{n}H_n^j(\theta_g)$, we can recognise the form above as $\sum A_{jkn}Y_{kn} = T_{jn}.$ By Lemma 5.2 of LC \cite[Chap. 6]{lehmann2006}, the solution $(Y_{1n}, Y_{2n}, \ldots, Y_{sn})$ of the set of equations defined above tend in law to the solutions of $\sum_{k=1}^n a_{jk}Y_k = T_j, (j=1, \ldots, s),$  where $(T_{1n}, \ldots, T_{sn})$ converges weakly to $(T_{1}, \ldots, T_{s})$, and for each fixed $j$ and $k$, $A_{jkn}$ converges in probability to $a_{jk}$ for which the matrix $A = ((a_{jk}))_{s \times s}$ is non-singular. The solution $(Y_1, \ldots, Y_s)$ is given by $Y_j = \sum_{k=1}^s b_{jk}T_k$ where $B = A^{-1}$. From assumption $(A5)$ it follows that $H_n^{jkl}(\theta^*)$ is bounded in probability tending to 1, so the consistency of $\hat{\theta}$ implies that the second term of $A_{jkn} \overset{p}{\rightarrow} 0$. Thus $a_{jk}$ is simply the limit of $H_{n}^{jk}(\theta_g)$. As in the proof of the consistency part, since $H_{n}^{jk}(\theta_g) \rightarrow J_{jk}$, we have $A = J.$ Again, following the approach given in BSP, we can establish that the limiting distribution of $(T_{1n}, \ldots, T_{sn})$ is multivariate normal with mean vector zero and variance covariance matrix given by $J^{-1}KJ^{-1}.\hfill \Box$
+
+% References
+\newpage
+\bibliography{report} % bibliography data in report.bib
+\bibliographystyle{spiebib} % makes bibtex use spiebib.bst
+
+\end{document}

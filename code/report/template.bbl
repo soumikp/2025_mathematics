@@ -1,0 +1,116 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Basu et~al.(1998)Basu, Harris, Hjort, and Jones]{basu1998}
+Basu, A., Harris, I.~R., Hjort, N.~L., and Jones, M.
+\newblock Robust and efficient estimation by minimising a density power
+  divergence.
+\newblock \emph{Biometrika}, 85\penalty0 (3):\penalty0 549--559, 1998.
+
+\bibitem[Basu et~al.(2011)Basu, Shioya, and Park]{basu2011}
+Basu, A., Shioya, H., and Park, C.
+\newblock \emph{Statistical inference: the minimum distance approach}.
+\newblock Chapman and Hall/CRC, 2011.
+
+\bibitem[Basu et~al.(2006)Basu, Basu, and Jones]{basu2006}
+Basu, S., Basu, A., and Jones, M.
+\newblock Robust and efficient parametric estimation for censored survival
+  data.
+\newblock \emph{Annals of the Institute of Statistical Mathematics},
+  58\penalty0 (2):\penalty0 341--355, 2006.
+
+\bibitem[Beran(1977)]{beran1977}
+Beran, R.
+\newblock Minimum hellinger distance estimates for parametric models.
+\newblock \emph{The Annals of Statistics}, 5\penalty0 (3):\penalty0 445--463,
+  1977.
+
+\bibitem[Bregman(1967)]{bregman1967}
+Bregman, L.~M.
+\newblock The relaxation method of finding the common point of convex sets and
+  its application to the solution of problems in convex programming.
+\newblock \emph{USSR computational mathematics and mathematical physics},
+  7\penalty0 (3):\penalty0 200--217, 1967.
+
+\bibitem[Efron(1988)]{efron1988}
+Efron, B.
+\newblock Logistic regression, survival analysis, and the kaplan-meier curve.
+\newblock \emph{Journal of the American statistical Association}, 83\penalty0
+  (402):\penalty0 414--425, 1988.
+
+\bibitem[Ghosh and Basu(2013)]{ghosh2013}
+Ghosh, A. and Basu, A.
+\newblock Robust estimation for independent non-homogeneous observations using
+  density power divergence with applications to linear regression.
+\newblock \emph{Electronic Journal of statistics}, 7:\penalty0 2420--2456,
+  2013.
+
+\bibitem[Hampel et~al.(2011)Hampel, Ronchetti, Rousseeuw, and
+  Stahel]{hampel2011}
+Hampel, F.~R., Ronchetti, E.~M., Rousseeuw, P.~J., and Stahel, W.~A.
+\newblock \emph{Robust statistics: the approach based on influence functions}.
+\newblock John Wiley \& Sons, 2011.
+
+\bibitem[Huber and Ronchetti(2009)]{huber2009}
+Huber, P.~J. and Ronchetti, E.~M.
+\newblock \emph{Robust statistics}.
+\newblock John Wiley \& Sons, 2009.
+
+\bibitem[Ibragimov and Has'~Minskii(1981)]{ibragimov1981}
+Ibragimov, I.~A. and Has'~Minskii, R.~Z.
+\newblock \emph{Statistical estimation: asymptotic theory}, volume~16.
+\newblock Springer Science \& Business Media, 1981.
+
+\bibitem[Kaplan and Meier(1958)]{kaplan1958}
+Kaplan, E.~L. and Meier, P.
+\newblock Nonparametric estimation from incomplete observations.
+\newblock \emph{Journal of the American statistical association}, 53\penalty0
+  (282):\penalty0 457--481, 1958.
+
+\bibitem[Lehmann and Casella(2006)]{lehmann2006}
+Lehmann, E.~L. and Casella, G.
+\newblock \emph{Theory of point estimation}.
+\newblock Springer Science \& Business Media, 2006.
+
+\bibitem[Mukherjee et~al.(2018)Mukherjee, Mandal, and Basu]{mukherjee2018}
+Mukherjee, T., Mandal, A., and Basu, A.
+\newblock The {B}-exponential divergence and its generalizations with
+  applications to parametric estimation.
+\newblock \emph{Statistical Methods \& Applications}, pages 1--17, 2018.
+
+\bibitem[{R Core Team}(2018)]{rCore}
+{R Core Team}.
+\newblock \emph{R: A Language and Environment for Statistical Computing}.
+\newblock R Foundation for Statistical Computing, Vienna, Austria, 2018.
+\newblock URL \url{https://www.R-project.org/}.
+
+\bibitem[Rousseeuw and Leroy(1987)]{rousseeuw1987}
+Rousseeuw, P.~J. and Leroy, A.~M.
+\newblock \emph{Robust regression and outlier detection}, volume~1.
+\newblock Wiley Online Library, 1987.
+
+\bibitem[Simpson(1987)]{simpson1987}
+Simpson, D.~G.
+\newblock Minimum {Hellinger} distance estimation for the analysis of count
+  data.
+\newblock \emph{Journal of the American Statistical Association}, 82\penalty0
+  (399):\penalty0 802--807, 1987.
+
+\bibitem[Soetaert(2009)]{rootSolve}
+Soetaert, K.
+\newblock \emph{rootSolve: Nonlinear root finding, equilibrium and steady-state
+  analysis of ordinary differential equations}, 2009.
+\newblock R package 1.6.
+
+\bibitem[Wang(1999)]{wang1999}
+Wang, J.-L.
+\newblock Asymptotic properties of m-estimators based on estimating equations
+  and censored data.
+\newblock \emph{Scandinavian journal of statistics}, 26\penalty0 (2):\penalty0
+  297--318, 1999.
+
+\end{thebibliography}

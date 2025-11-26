@@ -1,0 +1,25 @@
+\BOOKMARK [1][-]{section.1}{INTRODUCTION}{}% 1
+\BOOKMARK [1][-]{section.2}{THE EXPONENTIALLY WEIGHTED DIVERGENCE}{}% 2
+\BOOKMARK [1][-]{section.3}{PROPERTIES}{}% 3
+\BOOKMARK [2][-]{subsection.3.1}{Link with M-estimation.}{section.3}% 4
+\BOOKMARK [2][-]{subsection.3.2}{Asymptotic properties.}{section.3}% 5
+\BOOKMARK [2][-]{subsection.3.3}{Influence function and standard error.}{section.3}% 6
+\BOOKMARK [1][-]{section.4}{ESTIMATION FOR INDEPENDENT AND HOMOGENEOUS DATA.}{}% 7
+\BOOKMARK [2][-]{subsection.4.1}{Introduction.}{section.4}% 8
+\BOOKMARK [2][-]{subsection.4.2}{Simulation study: mean of univariate normal.}{section.4}% 9
+\BOOKMARK [2][-]{subsection.4.3}{Simulation study: standard deviation of univariate normal.}{section.4}% 10
+\BOOKMARK [2][-]{subsection.4.4}{Real life data: modeling Drosophila data using Poisson distribution.}{section.4}% 11
+\BOOKMARK [2][-]{subsection.4.5}{Simulation study: mean of exponential distribution.}{section.4}% 12
+\BOOKMARK [2][-]{subsection.4.6}{Real life data: modeling Telephone-fault data using normal distribution.}{section.4}% 13
+\BOOKMARK [1][-]{section.5}{ESTIMATION FOR INDEPENDENT NON-HOMOGENEOUS DATA.}{}% 14
+\BOOKMARK [2][-]{subsection.5.1}{Introduction}{section.5}% 15
+\BOOKMARK [2][-]{subsection.5.2}{Asymptotic properties.}{section.5}% 16
+\BOOKMARK [2][-]{subsection.5.3}{Application: Normal linear regression}{section.5}% 17
+\BOOKMARK [3][-]{subsubsection.5.3.1}{Hertzsprung-Russell Star Cluster data. }{subsection.5.3}% 18
+\BOOKMARK [3][-]{subsubsection.5.3.2}{Belgium Telephone data. }{subsection.5.3}% 19
+\BOOKMARK [1][-]{section.6}{Estimation for independent censored survival data.}{}% 20
+\BOOKMARK [2][-]{subsection.6.1}{Introduction.}{section.6}% 21
+\BOOKMARK [2][-]{subsection.6.2}{Consistency and asymptotic normality.}{section.6}% 22
+\BOOKMARK [2][-]{subsection.6.3}{Simulation study: mean of exponential distribution}{section.6}% 23
+\BOOKMARK [2][-]{subsection.6.4}{Real life data: modeling Chemotherapy data \(source: efron1988\)}{section.6}% 24
+\BOOKMARK [1][-]{section.7}{Conclusion and future work.}{}% 25

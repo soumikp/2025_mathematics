@@ -1,0 +1,35 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Basu et~al.(2006)Basu, Basu, and Jones]{basu2006}
+Basu, S., Basu, A., and Jones, M.
+\newblock Robust and efficient parametric estimation for censored survival
+  data.
+\newblock \emph{Annals of the Institute of Statistical Mathematics},
+  58\penalty0 (2):\penalty0 341--355, 2006.
+
+\bibitem[Efron(1988)]{efron1988}
+Efron, B.
+\newblock Logistic regression, survival analysis, and the kaplan-meier curve.
+\newblock \emph{Journal of the American statistical Association}, 83\penalty0
+  (402):\penalty0 414--425, 1988.
+
+\bibitem[Ghosh and Basu(2013)]{ghosh2013}
+Ghosh, A. and Basu, A.
+\newblock Robust estimation for independent non-homogeneous observations using
+  density power divergence with applications to linear regression.
+\newblock \emph{Electronic Journal of statistics}, 7:\penalty0 2420--2456,
+  2013.
+
+\bibitem[Wang(1999)]{wang1999}
+Wang, J.-L.
+\newblock Asymptotic properties of m-estimators based on estimating equations
+  and censored data.
+\newblock \emph{Scandinavian journal of statistics}, 26\penalty0 (2):\penalty0
+  297--318, 1999.
+
+\end{thebibliography}

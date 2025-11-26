@@ -1,0 +1,72 @@
+% ----------------------------------------------------------------
+% Report Class (This is a LaTeX2e document)  *********************
+% ----------------------------------------------------------------
+\documentclass[11pt]{report}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+% THEOREMS -------------------------------------------------------
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+% ----------------------------------------------------------------
+\begin{document}
+
+\begin{equation}
+{D_{B}(p,q)=B(p)-B(q)-\langle \nabla B(q),p-q\rangle}.
+\end{equation}
+
+\begin{equation}
+{D_{B}(g,f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B\ '(f(x))]dx}.
+\end{equation}
+
+\begin{equation}
+    \begin{aligned}
+     \theta_g &=  \underset{\theta \in \Theta}{\mathrm{argmin}}\  D_{B}(g,f_{\theta}) \\
+     &= \underset{\theta \in \Theta}{\mathrm{argmin}} \int_x [B(g(x))-B(f_{\theta}(x)) - (g(x)-f_{\theta}(x)) B'(f_{\theta}(x))].
+    \end{aligned}
+    \end{equation}
+    
+    \begin{equation}
+    \begin{aligned}
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) B''(f_{\theta}(X_i))f_{\theta}(X_i) = \int u_{\theta}(x)  B''({f_\theta}(x)) f_{\theta}^2(x) dx.
+     \end{aligned}
+    \end{equation}
+    
+    \begin{equation}
+    B''(t) \times t = w(t).
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+D_{KL}(g, f_{\theta}) &= \int g(x)\ \log \Big(\frac{g(x)}{f_{\theta}(x)}\Big) dx. \\
+n^{-1} \sum_{i=1}^{n} u_{\theta}(X_i) &= \int u_{\theta}(x) f_{\theta}(x) dx.
+\end{aligned}
+\end{equation}
+
+
+\begin{equation}
+\begin{aligned}
+    D_{L_{2}}(g, f_{\theta}) &= \int [g(x) - f_{\theta}(x)]^2dx.\\
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f_{\theta}(x_i) &= \int u_{\theta}(x) f^{2}_{\theta}(x) dx.
+\end{aligned}
+\end{equation}
+
+
+
+\begin{equation*}
+\centering
+    DPD{(\alpha)} = \int \Big[ f_{\theta}^{\ 1+\alpha}(x) - \Big(1+\frac{1}{\alpha}\Big) g(x) f^{\ \alpha}_{\theta}(x) + \frac{1}{\alpha} g^{1+\alpha}(x)\Big] dx
+    \end{equation*}
+    
+    \begin{equation*}
+    n^{-1} \sum_{i=1}^{n} u_{\theta}(x_i) f^{\ \alpha}_{\theta}(x_i) = \int u_{\theta}(x) f^{\ 1+\alpha}_{\theta}(x) dx.
+  \end{equation*}
+
+\end{document}
+% ----------------------------------------------------------------

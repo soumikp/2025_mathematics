@@ -1,0 +1,1279 @@
+%  LaTeX support: latex@mdpi.com 
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+
+%=================================================================
+\documentclass[mathematics,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+%\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth
+
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci
+
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acoustics, actuators, addictions, adhesives, admsci, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, air, algorithms, allergies, alloys, amh, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aquacj, architecture, arm, arthropoda, arts, asc, asi, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, behavsci, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, businesses, cancers, carbon, cardiogenetics, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, dynamics, earth, ebj, ecm, ecologies, econometrics, economies, education, eesp, ejihpe, electricity, electrochem, electronicmat, electronics, encyclopedia, endocrines, energies, eng, engproc, ent, entomology, entropy, environments, epidemiologia, epigenomes, esa, est, famsci, fermentation, fibers, fintech, fire, fishes, fluids, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, fuels, future, futureinternet, futureparasites, futurepharmacol, futurephys, futuretransp, galaxies, games, gases, gastroent, gastrointestdisord, gastronomy, gels, genealogy, genes, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, glacies, grasses, greenhealth, gucdd, hardware, hazardousmatters, healthcare, hearts, hemato, hematolrep, heritage, higheredu, highthroughput, histories, horticulturae, hospitals, humanities, humans, hydrobiology, hydrogen, hydrology, hygiene, idr, iic, ijerph, ijfs, ijgi, ijmd, ijms, ijns, ijpb, ijt, ijtm, ijtpp, ime, immuno, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jal, jcdd, jcm, jcp, jcs, jcto, jdad, jdb, jeta, jfb, jfmk, jimaging, jintelligence, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joitmc, joma, jop, jor, journalmedia, jox, jpbi, jpm, jrfm, jsan, jtaer, jvd, jzbg, kidney, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, land, languages, laws, life, lights, limnolrev, lipidology, liquids, literature, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, materials, materproc, mathematics, mca, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, oceans, ohbm, onco, oncopathology, optics, oral, organics, organoids, osteology, oxygen, parasites, parasitologia, particles, pathogens, pathophysiology, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, philosophies, photochem, photonics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, preprints, proceedings, processes, prosthesis, proteomes, psf, psych, psychiatryint, psychoactives, psycholint, publications, purification, quantumrep, quaternary, qubs, radiation, reactions, realestate, receptors, recycling, regeneration, religions, remotesensing, reports, reprodmed, resources, rheumato, risks, robotics, rsee, ruminants, safety, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, signals, sinusitis, siuj, skins, smartcities, sna, societies, socsci, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stresses, surfaces, surgeries, suschem, sustainability, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, tourismhosp, toxics, toxins, transplantology, transportation, traumacare, traumas, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, wem, wevj, wild, wind, women, world, youth, zoonoticdis
+
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by: 
+% abstract, addendum, article, benchmark, book, bookreview, briefcommunication, briefreport, casereport, changes, clinicopathologicalchallenge, comment, commentary, communication, conceptpaper, conferenceproceedings, correction, conferencereport, creative, datadescriptor, discussion, entry, expressionofconcern, extendedabstract, editorial, essay, erratum, fieldguide, hypothesis, interestingimages, letter, meetingreport, monograph, newbookreceived, obituary, opinion, proceedingpaper, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, supfile, systematicreview, technicalnote, viewpoint, guidelines, registeredreport, tutorial,  giantsinurology, urologyaroundtheworld
+% supfile = supplementary materials
+
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+
+%---------
+% pdftex
+%---------
+% The option pdftex is for use with pdfLaTeX. Remove "pdftex" for (1) compiling with LaTeX & dvi2pdf (if eps figures are used) or for (2) compiling with XeLaTeX.
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2025}
+\copyrightyear{2025}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{ } 
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{ } 
+\datepublished{ } 
+%\datecorrected{} % For corrected papers: "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers: "Retracted: XXX" date in the original paper.
+\hreflink{https://doi.org/} % If needed use \linebreak
+%\doinum{}
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, float, amsmath, amssymb, lineno, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, colortbl, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, array, tabularx, pbox, ragged2e, tocloft, marginnote, marginfix, enotez, amsthm, natbib, hyperref, cleveref, scrextend, url, geometry, newfloat, caption, draftwatermark, seqsplit
+% cleveref: load \crefname definitions after \begin{document}
+
+%=================================================================
+% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+
+%=================================================================
+% Full title of the paper (Capitalized)
+\Title{On Minimum Bregman Divergence Inference}
+
+% MDPI internal command: Title for citation in the left column
+\TitleCitation{On Minimum Bregman Divergence Inference}
+
+% Author Orchid ID: enter ID or remove command
+\newcommand{\orcidauthorA}{0000-0002-3619-2804} % Add \orcidA{} behind the author's name
+%\newcommand{\orcidauthorB}{0000-0000-0000-000X} % Add \orcidB{} behind the author's name
+
+% Authors, for the paper (add full first names)
+\Author{Soumik Purkayastha$^{1, 2}$*\orcidA{} and Ayanendranath Basu$^{3}$}
+
+%\longauthorlist{yes}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Soumik Purkayastha and  Ayanendranath Basu}
+
+% MDPI internal command: Authors, for citation in the left column, only choose below one of them according to the journal style
+% If this is a Chicago style journal 
+% (arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci): 
+% Lastname, Firstname, Firstname Lastname, and Firstname Lastname.
+
+% If this is a APA style journal 
+% (admsci, behavsci, businesses, econometrics, economies, education, ejihpe, games, humans, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth): 
+% Lastname, F., Lastname, F., \& Lastname, F.
+
+% If this is a ACS style journal (Except for the above Chicago and APA journals, all others are in the ACS format): 
+% Lastname, F.; Lastname, F.; Lastname, F.
+\isAPAStyle{%
+       \AuthorCitation{Purkayastha, S. \& Basu, A.}
+         }{%
+        \isChicagoStyle{%
+        \AuthorCitation{Purkayastha, S. \& Basu, A.}
+        }{
+        \AuthorCitation{Purkayastha, S. \& Basu, A.}
+        }
+}
+
+% Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
+\address{%
+$^{1}$ \quad Department of Biostatistics and Health Data Science, University of Pittsburgh, Pittsburgh, PA, USA; soumik@pitt.edu\\
+$^{2}$ \quad Center for Healthcare Evaluation, Research, and Promotion, VA Pittsburgh Health System, Pittsburgh, PA, USA; soumik.purkayastha@va.gov\\
+$^{3}$ \quad Interdisciplinary Statistical Research Unit, Indian Statistical Institute, Kolkata, WB, INDIA; ayanbasu@isical.ac.in}
+
+% Contact information of the corresponding author
+\corres{Correspondence: soumik@pitt.edu}
+
+% Current address and/or shared authorship
+%\firstnote{Current address: Affiliation.}  
+% Current address should not be the same as any items in the Affiliation section.
+
+%\secondnote{These authors contributed equally to this work.}
+% The commands \thirdnote{} till \eighthnote{} are available for further notes.
+
+%\simplesumm{} % Simple summary
+
+%\conference{} % An extended version of a conference paper
+
+% Abstract (Do not insert blank lines, i.e. \\) 
+\abstract{The popular density power divergence (DPD) is a sub-class of Bregman divergences, and it generates an useful class of minimum divergence estimators.  In this paper, we propose and study a new sub-class of Bregman divergences called the exponentially weighted divergence (EWD) with the aim of generating better or competitive inference procedures. 
+The EWD is specifically constructed to constrain the corresponding weight function within the $[0, 1]$ interval, which helps to intuitively understand and perceive the nature and degree of robustness of the resulting inference procedures; such interpretations are less obvious for the DPD. Performances of the two classes in the area of parametric estimation are compared -- both through extensive simulations as well as through real life examples. Our parametric estimation   procedure, while motivated by i.i.d. data applications,  are extended to handle independent but non-homogeneous data structures. 
+General tests of parametric hypotheses based on the Bregman divergences are also considered. We establish the asymptotic null distribution of our proposed test statistic and explore its behaviour when applied to real data. The inference procedures generated by the new EWD divergence appear to provide better alternatives to parametric statistical inference based on DPD-based procedures.}
+
+% Keywords
+\keyword{density power divergence,
+influence function,
+M-estimation,
+minimum distance inference, robust regression, robust testing} 
+
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data
+%\dataset{DOI number or link to the deposited data set if the data set is published separately. If the data set shall be published as a supplement to this paper, this field will be filled by the journal editors. In this case, please submit the data set as a supplement.}
+%\datasetlicense{License under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{For entry manuscripts only: please provide a brief overview of the entry title instead of an abstract.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent The goal is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple text allowing the reader to quickly and simplified find out what the article is about and what can be cited from it. Each of these parts should be devoted up to 2~bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What is the implication of the main finding?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\newcommand{\pref}[1]{(\ref{#1})}
+% \theoremstyle{theorem}%
+% \newtheorem{theorem}{Theorem}
+% \theoremstyle{remark}%
+% \newtheorem{remark}{Remark}%
+% \theoremstyle{definition}%
+% \newtheorem{definition}{Definition}%
+
+
+\usepackage{amsthm} 
+
+% 1. Fix the style (MDPI uses 'plain', 'theorem' is not a valid style)
+\theoremstyle{plain}
+
+% 2. Map your lowercase environments to MDPI's existing Uppercase ones
+% This allows \begin{theorem} to work by using the template's \begin{Theorem}
+\let\theorem\Theorem
+\let\endtheorem\endTheorem
+
+\let\remark\Remark
+\let\endremark\endRemark
+
+\let\definition\Definition
+\let\enddefinition\endDefinition
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \setcounter{section}{-1} %% Remove this when starting to work on the template.
+% \section{How to Use this Template}
+
+% The template details the sections that can be used in a manuscript. Note that the order and names of article sections may differ from the requirements of the journal (e.g., the positioning of the Materials and Methods section). Please check the instructions on the authors' page of the journal to verify the correct order and names. For any questions, please contact the editorial office of the journal or support@mdpi.com. For LaTeX-related questions please contact latex@mdpi.com.%\endnote{This is an endnote.} % To use endnotes, please un-comment \printendnotes below (before References). Only journal Laws uses \footnote.
+
+% The order of the section titles is different for some journals. Please refer to the "Instructions for Authors” on the journal homepage.
+
+\section{Introduction}
+\label{sec:intro}  % \label{} allows reference to this section
+Density based minimum divergence methods are popular tools in statistical inference. In parametric estimation, this amounts to choosing the model density closest (in terms of the selected divergence) to the empirical data density. This approach often combines strong robustness properties with high asymptotic efficiency. An important class of density based divergences is the class of $\phi$ divergences (see \cite{csiszar1963}). Under standard regularity conditions, all minimum $\phi$ divergence estimators have full asymptotic efficiency at the model \cite{lindsay94}; many also have attractive robustness properties. The seminal Hellinger distance study of \cite{beran1977} appears to be the first which demonstrated that strong robustness properties may be achieved simultaneously with full asymptotic efficiency. Later, the same has been demonstrated with respect to much of the $\phi$ divergence class (see, eg., \cite{basu2011}). The usefulness of the corresponding procedures in providing robust alternatives to the likelihood ratio test has also been explored in the literature \citep{simpson1989, lindsay94, basu2011}. The approach has been further refined and extended in many directions by later authors. On the whole, the utility of the minimum divergence procedures based on $\phi$ divergences is well established in the literature.
+
+One major criticism of this inference procedure is that it inevitably involves the use of some form of non-parametric smoothing (such as kernel density estimation) to produce a continuous estimate of the true density. This can throw up several potential difficulties including the problematic bandwidth selection issue and the slow convergence of the of kernel density estimator to the `truth' (particularly for high dimensional data). The theoretical derivations are also harder. Development of methods which eliminate these difficulties may be worthwhile even if that involves a marginal loss in asymptotic efficiency.
+
+An alternative class of minimum divergence estimators which avoids non-parametric smoothing in the construction of the empirical divergence is the class of minimum Bregman divergence estimators. An important example is the family of density power divergences (henceforth DPD($\alpha$), where $\alpha$ is the tuning parameter); the corresponding minimum density power divergence estimators (henceforth MDPDE($\alpha$)) have been shown to combine strong robustness properties with high asymptotic efficiency (see \cite{basu1998}). Divergences within the Bregman class have been called decomposable divergences by \cite{broniatowski2012decomposable} and non-kernel divergences by \cite{jana2019characterization}. These divergences have simple estimating equations and much of their asymptotic properties can be obtained from the M-estimation theory. The  Kullback-Leibler divergence, which is a decomposable divergence, is the only common member between the $\phi$ divergence and the Bregman divergence classes. 
+
+In the context of density-based minimum divergence estimation, we have several `good' choices available. To justify the development of another family of estimators, one must demonstrate that the new estimators are competitive, if not better than the existing standard. Within the class of  minimum divergence estimators which do not require any nonparametric smoothing, the MDPDE($\alpha$) is the current standard. In this paper, we  will develop a family of divergences yielding minimum divergence estimators which satisfy this requirement; at the least, this family provides a highly competitive standard. Our proposed class of divergences will be called the \textit{exponentially weighted divergence} family, indexed by a tuning parameter $\beta$ (henceforth referred to as EWD($\beta$)). The corresponding minimum divergence estimator will be denoted by MEWDE($\beta$).
+
+This divergence will also be useful in the field of hypothesis testing.  Although the likelihood ratio test has several asymptotic optimality properties at the model, it is also known to have very poor robustness properties. Many density based minimum distance procedures yield robust tests of hypothesis with high efficiency, eg.,  \cite{pardo2006statistical, basu2013testing, basu2018testing}. Some of these papers address the general problem of parametric hypothesis testing based on the density power divergence. The present work considers this problem in the context of a general Bregman divergence, with special emphasis on our proposed EWD($\beta$) class. To summarize, the primary contributions of this paper are fourfold:
+\begin{enumerate}
+    \item  We introduce the Exponentially Weighted Divergence (EWD), a novel sub-class of Bregman divergences. Unlike the popular Density Power Divergence (DPD), the EWD is constructed to ensure the associated weight function remains bounded within the $[0,1]$ interval, offering a more intuitive interpretation of robustness and outlier downweighting.
+    \item While much of the existing literature focuses on i.i.d. data, we establish the asymptotic properties (consistency and normality) of the Minimum EWD Estimator (MEWDE) for independent but non-homogeneous observations, making the method applicable to complex regression settings.
+    \item We extend the utility of the EWD beyond estimation to general parametric hypothesis testing. We derive the asymptotic null distribution of the proposed Bregman divergence test statistic, providing a robust alternative to the classical likelihood ratio test.
+    \item Through extensive simulation studies and applications to real-world datasets (including biological and economic data), we demonstrate that the EWD frequently outperforms or remains highly competitive with the DPD, particularly in scenarios involving heavy contamination or leverage points
+\end{enumerate}
+
+The rest of the paper is organized as follows. Section \ref{sec: ewd} introduces the general framework of minimum Bregman divergence estimation for independent non-homogeneous observations and defines our proposed sub-class, the Exponentially Weighted Divergence (EWD) family. Section \ref{sec:props} establishes the theoretical properties of the estimator, including Fisher consistency and asymptotic normality, and analyzes its robustness via the influence function. Section \ref{sec:sims} presents extensive simulation studies comparing the finite-sample performance of the proposed method against existing standards. Section \ref{sec:rda} demonstrates the practical utility of the estimator through several real-data examples, ranging from univariate problems to multiple linear regression. Section \ref{sec:tune} discusses a data-driven strategy for selecting the optimal tuning parameter. Section \ref{sec:testing} extends the framework to robust hypothesis testing and derives the asymptotic null distribution of the proposed test statistic. Finally, Section \ref{sec:conc} offers concluding remarks, while proofs and additional regression examples are provided in the Appendices. 
+
+\section{The Bregman Divergence}
+\label{sec: ewd}
+
+\subsection{Introduction to minimum Bregman divergence estimation}
+The Bregman divergence between two densities $g$ and $f$ is defined as 
+\begin{equation}
+{D_{B}(g, f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B'(f(x))]dx},
+\label{eqn:bregdiv}
+\end{equation}
+where $B: \mathbb{R} \rightarrow \mathbb{R}$ is a strictly convex function and $B'(\cdot)$ is the derivative of $B$ with respect to its argument. The strict convexity of $B$ assures that the measure $D_B(g, f)$ is non-negative, and equals zero if and only if the arguments are identically equal.  \cite{csiszar1991}  discuss this and other measures in greater detail. We note that the convex functions $B(y)$ and $B^{*}(y) = B(y) + ay + c$ generate identical divergences in Equation \pref{eqn:bregdiv} for $a, c \in \mathbb{R}$. In this section we discuss minimum Bregman divergence inference in case of data that are independent, but not necessarily identically distributed. The i.i.d. data case emerges as a special case of this setup. 
+
+We assume that the data $X_1,\ldots, X_n$ are independent. For $i=1, 2, \ldots, n$ we have $X_i \sim g_i$, where $g_i$ are possibly different densities with respect to some common dominating measure. We model $g_i$ by the family $\mathscr{F}_{i,{\boldsymbol{\theta}}} = \{f_{i, \boldsymbol{\theta}} \mid {\boldsymbol{\theta}} \in \Omega \subseteq \mathbb{R}^s\}$ for each $i = 1, 2,\ldots, n$.  An estimate of the Bregman divergence between the density $g_i$ and the associated model density $f_{i,\boldsymbol{\theta}}$ ($\in$ $\mathscr{F}_{i, \boldsymbol{\theta}}$)  is given by $D_{B}(\hat{g}_i, f_{i,{\boldsymbol{\theta}}})$,
+where $\hat{g}_i$ is a non-parametric density estimate of $g_i$.
+
+Since our aim is to reach some `common' value of ${\boldsymbol{\theta}}$ (if it exists) which can be used to model each $g_i$ individually, it is  intuitive to minimize the average divergence between the data points and the models, given by $H_n(\boldsymbol{\theta}) = n^{-1} \sum_{i=1}^n D_{B}(\hat{g}_i, f_{i, \boldsymbol{\theta}})$ with respect to ${\boldsymbol{\theta}}$. In presence of only one data point $X_i$ from density $g_i$, the best density estimate of $g_i$ is the (degenerate) density which puts the entire mass on the observed value of $X_i$ and this yields the objective function (ignoring the terms independent of $\boldsymbol{\theta}$) given by 
+\begin{equation}
+\begin{aligned} 
+\label{eqn:objfunc}
+H_n(\boldsymbol{\theta}) = \frac{1}{n} \sum_{i=1}^n \left[ \int \Big( f_{i,\boldsymbol{\theta}}(x) B'(f_{i,\boldsymbol{\theta}}(x)) - B(f_{i,\boldsymbol{\theta}}(x)) \Big) dx - B'(f_{i,\boldsymbol{\theta}}(X_i))\right] = \frac{1}{n} \sum_{i=1}^n V_{i, \boldsymbol{\theta}}(X_i).  
+\end{aligned}
+\end{equation}
+Let $\nabla_{\boldsymbol{\theta}}$ represent the gradient with respect to $\boldsymbol{\theta}$. Considering partial derivatives of the objective function in Equation \pref{eqn:objfunc}, we arrive at the estimating equation
+\begin{equation}
+\begin{aligned}
+\label{eqn:esteqn}
+\sum_{i=1}^n \Big[u_{i,\boldsymbol{\theta}}(X_i)w(f_{i, \boldsymbol{\theta}}(X_i)) - \int  u_{i,\boldsymbol{\theta}}(x)w(f_{i, \boldsymbol{\theta}}(x)) f_{i, \boldsymbol{\theta}}(x) dx  \Big] = \boldsymbol{0},
+\end{aligned}
+\end{equation}
+where $u_i(x) = \nabla_{\boldsymbol{\theta}} \log(f_{i, \boldsymbol{\theta}}(x))$ is the likelihood score function of the density $f_{i, \boldsymbol{\theta}}(x)$ used to model the $i$-th data point, and 
+$w(t)=B''(t) \times t$. If the data were i.i.d. with common density $g$, we would choose a common model density $f_{\bm{\theta}}$ for modeling and inference. Consequently, Equation \pref{eqn:esteqn}  would yield
+\begin{equation*}
+    \sum_{i=1}^n \Big[u_{\boldsymbol{\theta}}(X_i)w(f_{\boldsymbol{\theta}}(X_i)) - \int  u_{\boldsymbol{\theta}}(x)w(f_{\boldsymbol{\theta}}(x)) f_{\boldsymbol{\theta}}(x) dx  \Big] = \boldsymbol{0},
+\end{equation*}
+where $u_{\boldsymbol{\theta}}(x) = \nabla_{\boldsymbol{\theta}} \log(f_{\boldsymbol{\theta}}(x))$ is the likelihood score function of the model density $f_{\boldsymbol{\theta}}(x)$. Equation \pref{eqn:esteqn} is a generalisation of weighted likelihood estimating equation for the case of independent and non-homogeneous data.
+
+
+\subsection{The exponentially weighted divergence}
+To develop new estimation procedures based on Bregman divergences, one can either (a) start with a specific convex function $B$ as given in Equation \pref{eqn:objfunc} and construct a weighted likelihood equation, or (b) begin with a suitable robust weight representation as in Equation \pref{eqn:esteqn} and backtrack to recover the corresponding convex function $B$. We take the latter approach.%; see \citet{biswas2019}.
+
+Philosophically, our treatment of outliers is probabilistic; an outlying point is one which has a small probability of occurrence under the model $f_{{\boldsymbol{{\boldsymbol{\theta}}}}} \in \mathscr{F}_{{\boldsymbol{{\boldsymbol{\theta}}}}}.$ We downweight those observations in the estimating equation for which the value of $f_{{\boldsymbol{\theta}}}(x)$ is small. We plot the weight functions for some members of the DPD($\alpha$) family at different values of $\alpha$ in Figure \ref{fig:dpd_wtfunc}. We note that the strength of downweighting increases with increasing $\alpha$.  For $f_{\boldsymbol{\theta}}(x) > 1$, these weights grow unboundedly for all $\alpha > 0$ as the argument increases. 
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.4\textheight, width=0.8\textwidth]{images/img1.eps}
+  \caption{Weight functions of some DPD($\alpha$) members.}\label{fig:dpd_wtfunc}
+\end{figure} As an alternative, we propose a new class of divergences based on a different choice of the weight function given by (depending on a non-negative index $\beta$)
+\begin{equation}
+\label{eqn:wtfunc}
+    w_{\beta}(t) = \left\{
+	\begin{array}{ll}
+		1 - \exp(-t/\beta) & \mbox{if } \beta > 0, \\
+		1 & \mbox{if } \beta = 0.
+	\end{array}
+\right.
+\end{equation}
+These weights smoothly drop to zero for decreasing values of the pdf $f_{\boldsymbol{\theta}}(x)$ for $\beta > 0$. Unlike the DPD($\alpha$) weights, they are bounded above by 1. We plot the weight functions given by Equation \pref{eqn:wtfunc} for specific values of $\beta$ in  Figure  \ref{fig:ewd_wtfunc}.
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.4\textheight, width=0.8\textwidth]{images/img2.eps}
+  \caption{Weight functions of some EWD($\beta$) members.}\label{fig:ewd_wtfunc}
+\end{figure}
+The likelihood equation may be recovered at $\beta = 0$, where, to avoid the complications of division by zero, the weights have been defined by the corresponding limiting case as $\beta \rightarrow 0$. Using the relation $w(t) = B''(t) \times t$, we recover the associated $B$ function 
+\begin{equation*}
+    B_\beta(x) = \frac{x^2}{\beta}\Big[ \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1) }\Big].
+\end{equation*}
+In the appendix, we show that this can be further simplified to
+\begin{equation*}
+  B_\beta(x) = -x + \gamma x + \beta  - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta),
+\end{equation*}
+where $\gamma$ is the Euler-Mascheroni constant
+and $\Gamma(\alpha,\beta)$ is the incomplete Gamma integral. We can equivalently consider the following simplified form of the defining function
+\begin{equation}
+\label{eqn:ewdbfunc}
+B_\beta^*(x) = - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta).
+\end{equation}
+The associated Bregman divergence (which we will refer to as the exponentially weighted divergence EWD($\beta)$) has the form
+\begin{equation}
+\label{eqn:ewdobj}
+    \frac{1}{n} \sum_{i=1}^n \Big[ \int \Big( f_{i,\boldsymbol{\theta}}(x) B'(f_{i,\boldsymbol{\theta}}(x)) - B(f_{i,\boldsymbol{\theta}}(x)) \Big) dx - B'(f_{i,\boldsymbol{\theta}}(X_i))\Big],
+\end{equation} where $B = B_\beta^*$ is as in Equation (\ref{eqn:ewdbfunc}). The MEWDE($\beta$) solves the estimating equation 
+\begin{equation}
+\begin{aligned} 
+\label{eqn:ewdest}
+    \sum_{i=1}^n \Bigg[ u_{i, \boldsymbol{\theta}}(X_i)\Big[1-\exp \Big(-f_{i, \boldsymbol{\theta}}(X_i)/\beta \Big) \Big] -
+    \int  u_{i, \boldsymbol{\theta}}(x)\Big[1-\exp \Big(-f_{i, \boldsymbol{\theta}}(x)/\beta \Big) \Big] f_{i, \boldsymbol{\theta}}(x) dx \Bigg]  = \boldsymbol{0}.
+\end{aligned} 
+\end{equation}
+
+\section{Properties}
+\label{sec:props}
+\subsection{Fisher consistency of minimum Bregman divergence estimators}
+\label{subsec:fishcons}
+We consider independent data $X_1, \ldots, X_n$ with $X_i \sim g_i$, where $g_i$ are (possibly) different densities with respect to some common dominating measure. Let $G_i$ be the distribution function associated with $g_i$ for $i = 1, 2, \ldots, n.$  The minimum Bregman divergence functional $T_B(G_1, G_2, \ldots, G_n)$ for non-homogeneous observations is given by the relation $T_B(G_1, G_2, \ldots, G_n) = \underset{\boldsymbol{\theta} \in \Omega}{\text{argmin}}\ H_n^*(\boldsymbol{\theta})$, where $H_n^*(\theta) = \frac{1}{n} \sum_{i=1}^n D_B(g_i, f_{i, \theta})$ is the theoretical version of the expression is defined by Equation \pref{eqn:objfunc}. As the Bregman divergence so defined is a genuine divergence in the sense that it is non-negative and attains its minimum if and only if
+each data generating distribution $G_i$ equals the model counterpart $F_{i,\theta}$, the functional $T$ is Fisher consistent in the sense 
+$T(F_{1,\theta}, F_{2, \theta}, \ldots, F_{n, \theta}) = \boldsymbol{\theta}$. 
+
+\subsection{Asymptotic properties}
+\label{subsec:asymp}
+
+We derive the asymptotic distribution of the minimum Bregman divergence estimator $\hat{\boldsymbol{\theta}}_n$ defined by the relation $\hat{{\boldsymbol{\theta}}}_n = \underset{{\boldsymbol{\theta}} \in \Omega}{\text{argmin}}\ H_{n}({\boldsymbol{\theta}})$, 
+provided such a minimum exists, where $H_n(\theta)$ is as defined in Equation \pref{eqn:objfunc}. In particular the presented results hold for MEWDE($\beta$).  
+
+We assume that the data are generated from the setup described in Section \ref{subsec:fishcons}. We model $g_i$ by the parametric family $\mathscr{F}_{i,{\boldsymbol{\theta}}} = \{f_{i, \boldsymbol{\theta}} : {\boldsymbol{\theta}} \in \Omega, \Omega \subseteq \mathbb{R}^s\}$ for each $i = 1, 2,\ldots, n$. We
+also assume that there exists a best fitting value of $\boldsymbol{\theta}$ which is independent of the index $i$ of the different densities and let us denote it by ${\boldsymbol{\theta}}_g$. It is important to note that this assumption is satisfied if all the true densities $g_i$ belong to the model family so that $g_i = f_{i, \boldsymbol{\theta}}$ for some common $\boldsymbol{\theta}= {\boldsymbol{\theta}}_g$. The minimum Bregman divergence estimating equation i given by Equation  \pref{eqn:esteqn}, which is solved by the minimizer of $H_n({\boldsymbol{\theta}})$ as defined in Equation  \pref{eqn:objfunc}. We now define, for $i= 1, 2, \ldots$ 
+\begin{equation}
+\label{eqn:popobjfunc_i}
+    H^{(i)}({\boldsymbol{\theta}}) = \int \Big( f_{i, \boldsymbol{\theta}}(x) B'(f_{i, \boldsymbol{\theta}}(x)) - B(f_{i, \boldsymbol{\theta}}(x))  -  B'(f_{i, \boldsymbol{\theta}}(x)) g_{i}(x) \Big) dx,
+\end{equation} so that for the best fitting parameter $\boldsymbol{\theta}_g$, we have $\nabla_{\boldsymbol{\theta}} H^{(i)}(\boldsymbol{\theta}_g) = \boldsymbol{0}$, for  $i = 1, 2, \ldots$ We also define, for each $i=1, 2, \ldots$, the $s \times s$ matrix $J^{(i)}$ with $(k,l)$-th entry given by 
+\begin{equation}
+\label{eqn:popjmat_i}
+J_{kl}^{(i)} = E_{g_{i}}[\nabla_{kl} V_{i, \boldsymbol{\theta}} (X_i)],
+\end{equation}
+where $V_{i, \boldsymbol{\theta}}(X_i)$ is as defined in Equation \pref{eqn:objfunc}, $\nabla_{kl} V_{i, \boldsymbol{\theta}} (X_i) = \frac{\partial^2 V_{i, \boldsymbol{\theta}} (X_i)}{\partial \theta_k \partial \theta_l}$ is the $(k, l)$-th component of $\nabla_\theta V_{i, \theta}(X_i)$, $E_{g_i}[\cdot]$ denotes expectation under the distribution specified by $g_i$ and $\theta_i$ denotes the $i$-th component of $\boldsymbol{\theta}$. We also define
+\begin{equation}
+\label{eqn:popjmat}
+\Psi_{n} = \frac{1}{n} \sum_{i=1}^{n} J^{(i)},
+\end{equation} and the matrix
+\begin{equation}
+\label{eqn:popkmat}
+\Omega_{n} =\frac{1}{n} \sum_{i=1}^{n} V_{g_i}[\nabla_{\boldsymbol{\theta}} V_{i, \boldsymbol{\theta}} (X_i)],
+\end{equation} where $V_{g_i}$ denotes taking variance under the distribution specified by $g_i$. The matrix defined in Equation \pref{eqn:popjmat_i} has the following expression 
+\begin{equation}
+\begin{aligned}
+    \label{eqn:popjmat_i_alt}
+    J^{(i)}= &\int u_{i, \boldsymbol{\theta}_g}(x) u_{i, \boldsymbol{\theta}_g}^T(x) w(f_{i, {\boldsymbol{\theta}_g}}(x)) f_{i, {\boldsymbol{\theta}_g}}(x) dx \quad +  \\
+        & \int \Big(\nabla_{\boldsymbol{\theta}} u_{i, \boldsymbol{\theta}_g}(x)  +  u_{i, \boldsymbol{\theta}_g}(x) u_{i, \boldsymbol{\theta}_g}^T(x)  h_i(x) \Big) \Big( f_{i, {\boldsymbol{\theta}_g}}(x)- g_i(x)   \Big)  w(f_{i, {\boldsymbol{\theta}_g}}(x)) dx, 
+    \end{aligned}
+\end{equation}
+where $w(t) = B''(t) \times t$, $w'$ is the derivative of $w$ w.r.t. its argument and $$h_i(t) = \left(w'(f_{i, {\boldsymbol{\theta}}}(t))f_{i, {\boldsymbol{\theta}}}(t)\right)/ w(f_{i, {\boldsymbol{\theta}}}(t)).$$ Similarly, the matrix defined in Equation \pref{eqn:popkmat}, has the expression
+\begin{equation}
+\begin{aligned}
+\Omega_{n} &= \frac{1}{n} \sum_{i=1}^{n}  \int \Big( u_{i, \boldsymbol{\theta}_g}(x) u_{i, \boldsymbol{\theta}_g}^T(x) w^2(f_{i, \boldsymbol{\theta}_g}(x)) g_i(x) dx - \xi_i \xi_i^T \Big),  
+\end{aligned}
+\end{equation} where $\xi_i  = \int u_{i, \boldsymbol{\theta}_g}(x)w(f_{i, \boldsymbol{\theta}_g}(x))g_i(x) dx.$
+We will make the following assumptions to establish the asymptotic properties of the minimum Bregman divergence estimators. These are in the spirit of \cite{basu1998}, with appropriate modifications to cover the general independent but non-homogeneous data case.
+
+\textit{Assumption (A1)}: The support $\chi = \{x : f_{i, \boldsymbol{\theta}}(x) > 0\}$ is independent of $i$ and ${\boldsymbol{\theta}}$ for all $i$; the true densities $g_i$ are also supported on $\chi$ for all $i$.
+
+\textit{Assumption (A2)}: There is an open subset $\omega$ of the parameter space $\Omega$, containing the
+best fitting parameter $\boldsymbol{\theta}_g$ such that for almost all $x \in \chi$, and all $\boldsymbol{\theta} \in \Omega$,
+all $i = 1, 2, \ldots$, the density $f_{i, \boldsymbol{\theta}}(x)$ is thrice differentiable with respect to $\boldsymbol{\theta}$ and the third partial derivatives are continuous with respect to $\boldsymbol{\theta}$.
+
+\textit{Assumption (A3)}: For $i = 1,\ldots, n$, both $\int [ f_{i, \boldsymbol{\theta}}(x) B'(f_{i, \boldsymbol{\theta}}(x)) - B(f_{i, \boldsymbol{\theta}}(x)) ] dx$ and $\int  B'(f_{i, \boldsymbol{\theta}}(x)) g_i(x) dx $ can be differentiated thrice with respect to $\boldsymbol{\theta}$, and the derivatives can be taken under the integral sign.
+
+\textit{Assumption (A4)}: For each $i = 1, 2, \ldots$ the matrices $J^{(i)}$ are positive definite and $\lambda_0 = \underset{n}{\inf} \ [\text{min eigenvalue of } \Psi_n ]$ is positive.  
+
+\textit{Assumption (A5)}: There exists a function $M^{(i)}_{jkl}(x)$ such that$\mid \nabla_{jkl} V_{i, \boldsymbol{\theta}}(x)\mid \ \leq M_{jkl}^{(i)}(x) \ \forall \ {\boldsymbol{\theta}} \in \Omega \text{ and } \forall \ i = 1, 2, \ldots$ where $n^{-1}\sum_{i=1}^{n} E_{g_i}[ M_{jkl}^{(i)}(X_i)] = O(1) \ \forall \ j, k, l.$
+
+\textit{Assumption (A6)}: For all $j, k$ we have 
+\begin{equation*}
+\begin{aligned}
+\underset{N \rightarrow \infty}{\lim} \underset{n}{\sup} \ \Big\{ & \frac{1}{n} \sum_{i=1}^{n} E_{g_i} \Big( \mid \nabla_{j} V_{i, \boldsymbol{\theta}}(X_i) \mid  I (\mid \nabla_{j} V_{i, \boldsymbol{\theta}}(X_i)   \mid > N)\Big)\Big\} = 0.\\
+\underset{N \rightarrow \infty}{\lim} \underset{n}{\sup}  \ \Big\{ &\frac{1}{n} \sum_{i=1}^{n}
+E_{g_i}\Big( \big( \mid \nabla_{jk} V_{i, \boldsymbol{\theta}}(X_i)   - E_{g_i}( \nabla_{jk} V_{i, \boldsymbol{\theta}}(X_i)) \mid \big) \ \times  \\
+&  \ I \big( \mid \nabla_{jk} V_{i, \boldsymbol{\theta}}(X_i)   - E_{g_i}( \nabla_{jk} V_{i, \boldsymbol{\theta}}(X_i)) \mid \   > N \big) \Big)\Big\} = 0.
+\end{aligned}
+\end{equation*} where $I(A)$ denotes the indicator variable associated with the event $A$. 
+
+\textit{Assumption (A7)}: For all $\epsilon > 0$, we have
+\begin{equation*}
+\underset{n \rightarrow \infty}{\lim} \Big\{ \sum_{i=1}^{n}
+E_{g_i} \Big(   \mid\mid   \Omega_{n}^{-1/2} \nabla_{\boldsymbol{\theta}} V_{i, \boldsymbol{\theta}}(X_i) \mid\mid^2  I (\mid\mid \Omega_{n}^{-1/2} \nabla_{\boldsymbol{\theta}} V_{i, \boldsymbol{\theta}}(X_i) \mid\mid  \ > \ \epsilon \sqrt{n}\Big)\Big\} = 0.
+\end{equation*}
+\begin{theorem}
+ Under assumptions (A1) - (A7), the following results hold. 
+\label{thm:asymp}
+\begin{enumerate}
+    \item There exists a consistent sequence $\hat{\boldsymbol{\theta}}_n$ of roots satisfying the minimum Bregman divergence estimating equation given by Equation \pref{eqn:esteqn}.
+    \item The asymptotic distribution of $\Omega_{n}^{-1/2}\Psi_n [\sqrt{n}(\hat{{\boldsymbol{\theta}}}_n - {\boldsymbol{\theta}}_g)]$ is s-dimensional normal with mean vector $\boldsymbol{0}$ and covariance $I_s$, the s-dimensional identity matrix.
+\end{enumerate}
+\end{theorem}
+In the interest of brevity, we do not present the proof here. The proof of this theorem follows exactly like the proof presented in Appendix 1 of \cite{ghosh2013}. 
+
+\begin{remark}
+Setting $f_i = f \ \forall i$, we get the corresponding asymptotic properties of the minimum Bregman divergence estimator for i.i.d.  case as given in \citet{basu1998}.  In particular, choosing $B(x) = x^{1+\alpha}/\alpha$, we recover the asymptotic distribution of MDPDE($\alpha$). Assumptions (A1) - (A5) are similar to those given by \citet{basu1998} while assumptions (A6) and (A7) are automatically satisfied by the dominated convergence theorem for i.i.d. data.
+\end{remark}
+
+\subsection{Influence function analysis}
+Let $G_i$ ($g_i$) be the true distribution (density) for $Y_i, \ i = 1, 2, \ldots, n$ and $T_B(G_1, G_2, \ldots, G_n)$ be the minimum Bregman divergence functional obtained, under appropriate regularity conditions, as the solution of the system given by Equation \pref{eqn:esteqn}. To derive the influence function of the minimum Bregman divergence estimator in the context of non-homogeneous data, we 
+%will follow the approach used by \citet{huber1983minimax}. We 
+consider the set of contaminated distributions $G_{i, \epsilon} = (1 - \epsilon) G_i + \epsilon \Delta(t_i)$, where $\Delta(t_i)$ is the degenerate distribution at the point of contamination $t_i$ ($i = 1, 2, \ldots, n$) and $0 < \epsilon < 1$. The associated contaminated density is given by $g_{i, \epsilon}$. Let $\boldsymbol{\theta}_0 = T_B(G_1, G_2, \ldots, G_n)$ and let $\boldsymbol{\theta}^i_\epsilon = T_B(G_1, G_2, \ldots, G_{i-1}, G_{i, \epsilon}, G_{i+1}, \ldots , G_n)$ be the minimum Bregman divergence functional with contamination only in the $i$-th direction. Substituting $\boldsymbol{\theta}^i_\epsilon$ and $g_{i, \epsilon}$ in the estimating equations \pref{eqn:esteqn}, differentiating with respect to $\epsilon$ and evaluating the derivative at $\epsilon = 0$, we obtain the influence function of the functional which considers contamination only along the $i$-th direction to be  
+\begin{equation*}
+    IF_i(t_i, T_B, G_1, G_2, \ldots, G_n) =  \frac{\Psi^{-1}_n}{n} \Big[u_{i, \boldsymbol{\theta}}(t_i) w(f_{i, \boldsymbol{\theta}}(t_i)) - \xi_i \Big],
+\end{equation*} where $\Psi_n$ is as defined in Equation \pref{eqn:popjmat}, $w(t) = B''(t) \times t$ and $\xi_i  = \int u_{i, \boldsymbol{\theta}}(x)w(f_{i, \boldsymbol{\theta}}(x))g_i(x) dx$. Letting $\boldsymbol{\theta}_\epsilon = T_B(G_{1, \epsilon}, G_{2, \epsilon}, \ldots, G_{n, \epsilon})$ and proceeding similarly, we obtain the influence function with contamination at all the data points as 
+\begin{equation}
+    \label{eqn:inffunc}
+    IF(t_1, \ldots, t_n, T_B, G_1, \ldots, G_n) =  \frac{\Psi^{-1}_n}{n} \sum_{i=1}^n \Big[u_{i, \boldsymbol{\theta}}(t_i) w(f_{i, \boldsymbol{\theta}}(t_i)) - \xi_i \Big].
+\end{equation} In particular, letting $t_i = t$, $G_i = G$ and $f_i = f,\ \forall i$, we get back the influence function of the minimum Bregman divergence estimator for the i.i.d. case. In particular, for the MEWDE($\beta$), the influence function reduces to 
+\begin{equation}
+      IF(t, T_{\beta}, G) = J^{-1} \Big[u_{{\boldsymbol{\theta}}}(t)\big[ 1 - \exp (f_{{\boldsymbol{\theta}}}(t)/\beta) \big] - \xi \Big],
+\end{equation} where
+\begin{equation*}
+    \begin{aligned}
+        J &= \int  u_{{\boldsymbol{\theta}}}(x) u^{T}_{{\boldsymbol{\theta}}}(x) [1-\exp(-f_{{\boldsymbol{\theta}}}(x)/\beta)] f_{{\boldsymbol{\theta}}}(x) dx, \\
+        \xi &= \int u_{{\boldsymbol{\theta}}}(x) [1-\exp(-f_{{\boldsymbol{\theta}}}(x)/\beta)] f_{{\boldsymbol{\theta}}}(x) dx.
+    \end{aligned}
+\end{equation*}
+Figure \ref{fig:inffunc} describes the theoretical influence function for $\hat{\mu}(\beta)$ -- the MEWDE($\beta$) functional for the mean parameter of 
+the contaminated normal distribution $(1 - \epsilon) N(\mu, 1) + \epsilon \Delta_t$ for various contamination values $t$. For all $\beta > 0$ considered here, we note their bounded and redescending nature.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width = \textwidth, height = 0.45\textheight]{images/img3.eps}
+    \caption{Influence function for $\hat{\mu}$ from the contaminated normal distribution $(1 - \epsilon) N(\mu, 1) + \epsilon \Delta_t$ for some MEWDE($\beta$).}
+    \label{fig:inffunc}
+\end{figure}
+
+\section{Simulation studies for MEWDE($\beta$)}
+\label{sec:sims}
+\subsection{Introduction}
+For i.i.d. data, when the true density $g$ belongs to the model, i.e. $g = f_{{\boldsymbol{\theta}}}$ for some ${\boldsymbol{\theta}} \in \Omega$, let  $\hat{\boldsymbol{\theta}}$ refer to the MEWDE of an unknown parameter $\boldsymbol{\theta}$. For $\beta > 0$, the asymptotic distribution of $\sqrt{n}(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta})$ is an $s$- variate normal distribution with mean vector $\boldsymbol{0}$ and dispersion matrix given by $J^{-1} K J^{-1}$, where 
+\begin{equation}
+\begin{aligned}
+\label{eqn:asymp_iid}
+  J &= \int  u_{{\boldsymbol{\theta}}}(x) u^{T}_{{\boldsymbol{\theta}}}(x) [1-\exp(-f_{{\boldsymbol{\theta}}}(x)/\beta)] f_{{\boldsymbol{\theta}}}(x) dx, \\
+  K &= \int  u_{{\boldsymbol{\theta}}}(x) u^{T}_{{\boldsymbol{\theta}}}(x) [1-\exp(-f_{{\boldsymbol{\theta}}}(x)/\beta)]^{2} f_{{\boldsymbol{\theta}}}(x)  dx \quad - \quad \xi\xi^T, \\
+  \xi &= \int u_{{\boldsymbol{\theta}}}(x) [1-\exp(-f_{{\boldsymbol{\theta}}}(x)/\beta)] f_{{\boldsymbol{\theta}}}(x) dx.
+\end{aligned}
+\end{equation}
+As $\beta \rightarrow 0$, both $J$ and $K$ reduce to the Fisher information matrix. We now consider different parametric families and compare the performance of MEWDE's and MDPDE's  under different contamination scenarios. 
+
+\subsection{Simulation scheme}
+\label{subsec:simscheme}
+First we compute, for a fixed parametric family of densities $\mathscr{F}_{\boldsymbol{\theta}} = \{f_{\boldsymbol{\theta}}: \boldsymbol{\theta} \in \Omega \subseteq \mathrm{R}^s\}$, the empirical mean square errors (MSEs) of the parameter estimates -- for several members of both the MDPDE and the MEWDE classes -- under pure data generated from the given parametric model.  Then we identify several sets of combinations $(\alpha, \beta)$, the tuning parameters of the two families,  for which the empirical MSEs of MDPDE($\alpha$) and MEWDE($\beta$) are approximately equal. Subsequently we generate data from contaminated model distributions having densities of the form
+$g(x) = (1 - \epsilon) f_{\boldsymbol{\theta}_0}(x) + \epsilon v(x)$, where $\epsilon$ is the contaminating proportion, $v(x)$ is a suitable contaminating density, but $\boldsymbol{\theta}_0$ is still the target parameter. We compare the MSEs (against $\boldsymbol{\theta}_0$) of MDPDE ($\alpha$) and MEWDE($\beta$) to determine which one has  better outlier stability.  Unless otherwise specified, we have used samples of size $n  = 200$, with $r = 2000$ replications for each scenario. The finite sample relative efficiency (FSRE) of the MDPDE is defined to be the ratio of MSE(MLE) to MSE(MDPDE); similarly for the MEWDE. 
+
+\subsection{Results}
+We consider three separate simulation designs involving (a) estimation of the mean of a univariate normal distribution with known standard deviation, (b) estimation of the standard deviation of a univariate normal distribution with known mean and (c) estimation of the mean parameter of an exponential distribution. 
+
+For simulation (a), the true distribution is taken to be $N(0,1)$ and the contaminating distribution is $N(\mu_c,1)$. We run simulations for $\mu_c = 3 \text{ and } 5$ and estimate the mean under the $N(\mu, 1)$ model.  Our findings are presented in Table \ref{tab:norm_mean}.
+\begin{table}[h]
+  \centering
+  \caption{FSRE's of MDPDE(denoted D($\alpha$)) and MEWDE (denoted EWD($\beta$)). Figures in bold denote best FSRE in that contamination scheme. The minimum $L_2$ ($D(1)$) case is provided for comparison. }
+  \label{tab:norm_mean}
+  \begin{tabular}{lcccccccc}
+    \hline
+    % after \\: \hline or \cline{col1-col2} \cline{col3-col4} ...
+     & \multicolumn{4}{c}{$\mu_c = 3$} && \multicolumn{3}{c}{$\mu_c = 5$} \\
+    \cline{2-5} \cline{7-9} \multicolumn{1}{c}{$\hat{\mu}$}  & $\epsilon=0$ & $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ && $\epsilon=0.05$ & $\epsilon=0.10$ & $\epsilon=0.20$ \\ \hline
+MLE & $\boldsymbol{1}$ & $1$ & $1$ & $1$ && $1$ & $1$ & $1$ \\\hline
+D(0.05) & $0.996$ & $1.358$ & $1.358$ & $1.250$ && $2.635$ & $2.568$ & $2.059$ \\
+E(0.001) & $0.996$ & $1.791$ & $1.806$ & $1.495$ && $12.326$ & $31.141$ & $52.727$ \\ \hline
+D(0.1) & $0.956$ & $2.567$ & $3.027$ & $2.552$ && $10.966$ & $23.342$ & $29.168$ \\
+E(0.004) & $0.954$ & $3.409$ & $4.863$ & $4.221$ && $\boldsymbol{13.509}$ & $\boldsymbol{43.633}$ & $\boldsymbol{140.125}$ \\\hline
+D(0.43) & $0.871$ & $3.592$ & $6.075$ & $6.213$ && $12.106$ & $38.450$ & $115.779$ \\
+E(0.063) & $0.867$ & $\boldsymbol{4.003}$ & $7.947$ & $9.664$ && $12.356$ & $40.769$ & $137.303$ \\\hline
+D(0.74) & $0.749$ & $3.693$ & $8.567$ & $13.500$ && $10.495$ & $34.680$ & $117.038$ \\
+E(0.25) & $0.747$ & $3.763$ & $\boldsymbol{9.075}$ & $15.557$ && $10.525$ & $34.861$ & $118.461$ \\\hline
+D(0.98) & $0.666$ & $3.428$ & $8.837$ & $17.716$ && $9.304$ & $30.871$ & $105.076$ \\
+E(4) & $0.666$ & $3.430$ & $8.861$ & $17.852$ && $9.304$ & $30.871$ & $105.129$ \\\hline
+$L_2$ & $0.659$ & $3.401$ & $8.821$ & $\boldsymbol{17.977}$ && $9.206$ & $30.553$ & $104.007$ \\ \hline
+  \end{tabular}
+\end{table}
+We note that for uncontaminated data, the MLE is the most efficient estimator, as it should be.  However, even under a small contamination there is a severe degradation in performance of the MLE, and the other two estimators quickly overtake it. As the proportion of contamination increases, larger tuning parameters give better performance (on account of their stronger downweighting). However, this improvement is not absolute. Generally, with increasing tuning parameter,  the performance of the estimators reach a peak at some point, and thereafter drops again. Another point of interest is when the contaminating component is far separated from the target distribution, smaller parameters suffice to provide good outlier stability. However, the most important observation is that in all the identified pairs having comparable pure data MSE, the MEWDE beats the MDPDE, sometimes quite soundly, under contaminated scenarios. %In Supplementary Figures 3 and 4 we graphically present the MSEs of different members of the MEWDE($\beta$) class for the indicated pure normal data and contaminated normal data situations over a sequence of sample sizes. 
+
+Since our findings for simulations (b) and (c) are similar, in the interest of conciseness, we only present our findings for (a) in the main paper. In all three cases, we note that the MEWDE class provides convincing improvements over the  MDPDE class. 
+
+\section{Modeling real data}
+\label{sec:rda}
+\subsection{Shoshoni rectangles}
+\label{subsec:shoshoni}
+We consider the data on Shoshoni rectangles presented and analyzed by \cite{hettmansperger2010}. %The histogram of the observations (Supplementary Table 5) indicates that three out of the twenty  observations (colored in red) are well-separated from the `main body' of the remaining observations. Supplementary Figure 6 of the full data (suitably centered and scaled) Q-Q plot supports the claim that the 3 largest observations are possible outliers. In contrast, a study of the Q-Q plot generated from the `outlier deleted' data (again  suitably centered and scaled), motivates us to model the dataset using a normal distribution with  unknown mean $\mu$ and standard deviation $\sigma$ (i.e., $\boldsymbol{\theta} = (\mu, \sigma)^T$). 
+Indicating the full data maximum likelihood estimates by ML and the outlier deleted ones by ML+D, we get, under the normal model, $\hat{\mu}_{ML} = 0.660$ and $\hat{\sigma}_{ML} =0.093$; the outlier deleted estimates are
+$\hat{\mu}_{ML+D} = 0.628$ and $\hat{\sigma}_{ML+D} =0.043$.  
+Thus the outliers have a moderate effect on the mean, but a substantial effect on the scale parameter. However all the different tuning parameters $\beta$ for EWD used in this case produce stable estimators and outlier resistant fits to the full data. As the outliers are quite distant from the majority of the data, small values of $\beta$ appear to sufficient in either case. Figures \ref{fig:shoshoni_ewd} and \ref{fig:shoshoni_dpd} describe how the kernel density estimate and normal density curves based on the MEWDEs and the MDPDEs, respectively fit the data. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.37\textheight, width=\textwidth]{images/img8.eps}
+  \caption{Density estimates for Shoshoni rectangles using MEWDEs.}\label{fig:shoshoni_ewd}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.37\textheight, width=\textwidth]{images/img7.eps}
+  \caption{Density estimates for Shoshoni rectangles using MDPDEs.}\label{fig:shoshoni_dpd}
+\end{figure}
+
+\subsection{Drosophila offspring counts}
+\label{subsec:drosophila}
+We compare the performance of the MEWDE and MDPDE in the context of data on fruit flies (see \cite{woodruff1984chemical}). In this experiment male flies were sprayed with a chemical, and then made to mate with unexposed females. The response, for each father fly, was the number of daughter flies having a recessive lethal mutation in the $X$-chromosome. 
+
+\begin{table}[h]
+\centering
+\caption{Fitted frequencies for Drosophila data using MLE, MDPDE(denoted by D($\alpha$)) and MEWDE(denoted by E($\beta$)), where $\alpha$ and $\beta$ are tuning parameters for MDPDE and MEWDE respectively. }
+\label{tab:drosophila}
+\begin{tabular}{lccccccc}
+\hline
+Count & 0 &1 & 2&3& 4 & $\geq 5$ & $\hat{\lambda}$ \\
+
+Observed & 23 & 7 & 3 & 0 &0 & 1 (91) & -- \\
+\hline
+MLE. & $1.596$ & $4.882$ & $7.467$ & $7.613$ & $5.822$ & $6.620$ & $3.059$ \\
+\hline
+%D($0.001$) & $2.775$ & $6.954$ & $8.712$ & $7.276$ & $4.558$ & $3.725$ & $2.506$ \\
+%$\hat{\lambda}_{0.01}$ & $21.743$ & $9.721$ & $2.173$ & $0.324$ & $0.036$ & $0.003$ & $0.447$ \\
+D($0.10$) & $22.981$ & $9.002$ & $1.763$ & $0.230$ & $0.023$ & $0.002$ & $0.392$ \\
+%$\hat{\lambda}_{0.25}$ & $23.116$ & $8.919$ & $1.721$ & $0.221$ & $0.021$ & $0.002$ & $0.386$ \\
+D($0.50$) & $23.375$ & $8.759$ & $1.641$ & $0.205$ & $0.019$ & $0.002$ & $0.375$ \\
+D($0.75$) & $23.549$ & $8.649$ & $1.588$ & $0.194$ & $0.018$ & $0.001$ & $0.367$ \\
+\hline
+E($0.001$) &$22.894$ & $9.055$ & $1.791$ & $0.236$ & $0.023$ & $0.002$ & $0.396$ \\
+E($0.02$)& $22.614$ & $9.222$ & $1.880$ & $0.256$ & $0.026$ & $0.002$ & $0.408$ \\
+E($0.25$)& $23.712$ & $8.545$ & $1.540$ & $0.185$ & $0.017$ & $0.001$ & $0.360$ \\
+\hline
+$L_2$ & $23.609$ & $8.611$ & $1.570$ & $0.191$ & $0.017$ & $0.001$ & $0.365$ \\
+\hline
+MLE + D  & $22.93$ & $9.03$ & $1.78$ & $0.23$ &$0.02$ & $0$ & $0.39$ \\
+\hline
+\end{tabular}
+\end{table}The frequencies of these responses (presented in the first row of Table \ref{tab:drosophila}) are modeled as Poisson variables, and the estimates of the Poisson mean parameter $\lambda$ (as well as the estimated frequencies), using several members of the DPD and EWD families, the MLE and the MLE+D (outlier deleted MLE) are presented in Table \ref{tab:drosophila}. The single extreme value at 91 is treated as the obvious outlier. Both sets of estimators have comparable (satisfactory) performance, which adequately discount the outlier. 
+
+\subsection{Homicide from firearm use and GDP}
+\label{subsec:firearm}
+We consider modeling age-standardized national firearm-related homicide rates in 23 Western countries as a function of per-capita gross domestic product as of 2017. Country-specific information on GDP (from \cite{cia}) and data on firearm-related homicide rates (from \cite{owidhomicides}) were obtained. Figure \ref{fig:homicide_plot} is a scatter-plot of the data set described, where the independent variable per-capita gross domestic product is plotted on the X-axis, and firearm related homicide rate on the Y-axis. 
+\begin{figure}[h]
+  \centering
+  \includegraphics[height = 0.45\textheight]{images/img9.eps}
+  \caption{Modeling firearm-related homicide rates in  Western  countries  as  a  function  of  per-capita  gross  domestic  product: fits with MLE and MEWDE.}\label{fig:homicide_plot}
+\end{figure}The USA has an abnormally high firearm related homicide rate in relation to its per-capita GDP, and this single outlier forces the least squares regression line to have a positive slope, which clearly contradicts the general configuration of points. In comparison, the two MEWDE fits show a clear reversal in slope, and give more satisfactory descriptions of the rest of the data, sacrificing the large outlier. Table \ref{tab:homicide_tab} shows how estimated coefficients vary as we change the tuning parameter $\beta$. 
+\begin{table}[h]
+\centering
+\caption{Estimated regression parameters for homicide data.}
+\label{tab:homicide_tab}
+\begin{tabular}{lccccccc}
+\hline
+Estimates & MLE & E(0.002) & E(0.02) &  E(0.25) &  E(1) &  MLE+D  \\ \hline
+Intercept       & $-0.293$ & $0.356$ & $0.356$ & $0.404$ & $0.359$ & $0.356$ \\ 
+GDP ($\times 10^{-6}$)         & $14.49$  &  $-3.045$   & $-3.042$&  $-4.087$  &  $-3.250$   &   $-3.042$   \\
+\hline
+Error s.d.  & $0.959$ & $0.110$ & $0.111$ & $0.131$ & $0.106$ & $0.088$ \\
+\hline
+\end{tabular}
+\end{table}       
+We observe that for very small $\beta$, the MEWDE almost mimics the outlier-deleted maximum likelihood estimator (MLE$+$D), implying that the MEWDE fits the data well by automatically downweighting the outlier, even for very small values of $\beta$.
+
+\subsection{Solubility of alcohols in water}
+\label{subsec:alcohol}
+We consider fitting a multiple linear regression model to the dataset concerning alcohol solubility in water (see \cite{maronna2019}). The dataset gives, for 44 aliphatic alcohols, the logarithm of their solubility together with three physicochemical characteristics (namely, solvent accessible surface-bounded molecular volume (SAG), 
+mass and volume). The interest is in predicting the solubility. Following the authors' suggestion of fitting an MM regression-based model to the data, we observe that 
+four data points (roughly $10\%$ of the data set) are assigned much smaller `robustness weights' as compared to the remaining 40 data points.  Treating these four observations as outliers, we obtain the outlier-deleted maximum likelihood estimates (denoted by MLE$+$D) of the regression coefficients and error standard deviation. We also compute the robust LMS estimate. In order to estimate the error s.d. $\sigma$, we compute $\hat{\sigma} = \text{median} \lvert r_i - \text{median}(r_i) \rvert / 0.67449$. Finally, we compute minimum EWD($\beta$) regression parameter estimates for various values of $\beta$. Our findings are presented in Table \ref{tab:alcohol}.
+\begin{table}[h]
+\centering
+\caption{Estimated regression parameters for alcohol solubility data}
+\label{tab:alcohol}
+\begin{tabular}{lcccccccc}
+\hline
+Estimates & MLE & LMS & E(0.1) &  E(0.4) & E(0.7) & MLE$+$D \\ \hline
+Intercept & $8.777$ & $3.617$ & $5.883$ & $3.974$ & $5.444$ & $6.829$ \\
+SAG & $0.014$ & $0.177$ & $0.110$ & $0.163$ & $0.129$ & $0.077$ \\ 
+Volume & $-0.040$ & $-0.191$ & $-0.133$ & $-0.179$ & $-0.152$ & $-0.102$ \\ 
+Mass & $0.027$ & $0.248$ & $0.172$ & $0.235$ & $0.206$ & $0.127$ \\  \hline
+Error s.d. & $0.504$ & $0.405$ & $0.372$ & $0.145$ & $0.221$ & $0.389$  \\
+\hline
+\end{tabular}
+\end{table}
+As a visual inspection is not possible for the fits in this multiple linear regression model, the coefficients of Table \ref{tab:alcohol} are not sufficient on their own to give a full idea about how stable and outlier-resistant the fits are. By means of Figures \ref{fig:solubility_scatter} and \ref{fig:solubility_density}  in the appendix, we examine the residuals of each of the fits for the data and explore how well they fare in terms of separating out the outliers. Figures \ref{fig:solubility_scatter} and \ref{fig:solubility_density} demonstrate a particular MEWDE and the LMS estimate are much more successful in making the outliers stand out and giving stable fits compared to the least squares fit provided by the MLE.
+
+\section{Tuning parameter selection}
+\label{sec:tune}
+In minimum EWD estimation, small values of $\beta$ provide greater model efficiency, while large values of $\beta$ provide greater outlier stability and protection against small model violations. Given any real data set we must choose the `optimal', data-based  tuning parameter $\beta$ so that the procedure has the right amount of balance for the data set in  question. We follow the approach of \cite{warwick2005} to derive the optimal estimate of the tuning parameter. This approach constructs an empirical estimate of the mean square error as a function of the tuning parameter  $\beta$ and a pilot estimator ${\boldsymbol{\theta}}^P$ given by
+\begin{equation}
+\begin{aligned}
+\label{eqn:tune_par}
+  \widehat{MSE_\beta}({\boldsymbol{\theta}}^P)= \left(\widehat{{\boldsymbol{\theta}}}_{\beta}-{\boldsymbol{\theta}}^{P}\right)^{T} \left(\widehat{{\boldsymbol{\theta}}}_{\beta}-{\boldsymbol{\theta}}^{P}\right)+ \frac{1}{n} \text{tr}\left(\Psi_{n}^{-1}\left(\widehat{{\boldsymbol{\theta}}}_{\beta}\right) \Omega_{n}\left(\widehat{{\boldsymbol{\theta}}}_{\beta}\right) \Psi_{n}^{-1}\left(\widehat{{\boldsymbol{\theta}}}_{\beta}\right)\right),
+\end{aligned}    
+\end{equation}
+where $\rm tr(\cdot)$ is the trace of a matrix and  $\Psi_n$ and $\Omega_n$ are the matrices defined in Equations \pref{eqn:popjmat} and \pref{eqn:popkmat}, respectively, evaluated at $\boldsymbol{\theta} = \hat{\boldsymbol{\theta}}_{\beta} = \text{MEWDE}(\beta)$. Further, tr($\cdot$) denotes the trace of a matrix. By minimizing the objective function given in Equation \pref{eqn:tune_par} over $\beta > 0$, we get a data driven `optimal' estimate of the tuning parameter. \cite{warwick2005} propose the minimum $L_2$ estimator as the pilot estimator in the above calculation. Through this procedure, the optimal tuning parameter for the data on Shoshoni rectangles is found to be $\beta_{\text{OPT}} = 0.43$, and the associated estimated parameters are $\hat{\mu}= 0.63$ and $\hat{\sigma}= 0.05$. The corresponding(sample size-scaled) asymptotic mean-squared error is $5.07 \times 10^{-3}$. For the data on Drosophila fruit flies, the optimal tuning parameter is found to be $\beta_{OPT} = 0.08$, and the estimated mean parameter is $\hat{\lambda} = 0.377$. The corresponding (sample size-scaled) asymptotic mean-squared error is $0.46$. For the data on firearm-related homicide and GDP, the optimal tuning parameter is $\beta_{OPT} = 1.6$, and the corresponding estimated regression parameters (intercept, GDP, error standard deviation) are $(0.416, -3.932 \times 10^{-6}, 0.066)$. Finally, for the data on alcohol solubility, the optimal tuning parameter is $\beta_{OPT} = 0.66$, and the corresponding estimated regression parameters (intercept, SAG, Volume, Mass, error standard deviation) are $(6.084, 0.112, -0.135, 0.174, 0.062)$.
+
+\section{Testing of hypotheses}
+\label{sec:testing}
+\subsection{Introduction}
+\label{sec:test_intro}
+Here we develop general robust tests of hypothesis based on Bregman divergences. This generalizes the works of \cite{basu2013testing, basu2018testing}. We establish the asymptotic null distribution of the proposed test statistic and apply the theory developed to a real-life data set. Our focus will remain on EWD($\beta$).
+
+Unlike the previous sections, we will consider the case of i.i.d. data only.  We begin with an identifiable parametric family of probability measures $P_{\boldsymbol{\theta}}$ on a measurable space $\{\chi, \mathscr{A}\}$ with an open parameter space $\Omega \subseteq \mathbb{R}^s,\ s\geq1.$ Measures $P_{\boldsymbol{\theta}}$ are described by densities $f_{\boldsymbol{\theta}}  = dP_{\boldsymbol{\theta}} /d\mu$, absolutely continuous with respect to a dominating $\sigma$-finite measure $\mu$ on $\chi$. We have an i.i.d. sample of size $n$ given by $X_1, X_2, \ldots, X_n$ from a 
+density belonging to the family $\mathscr{F}_{\boldsymbol{{\boldsymbol{\theta}}} } = \{f_{\boldsymbol{{\boldsymbol{\theta}}}} :  \boldsymbol{{\boldsymbol{\theta}}}  \in \Omega \}$.
+We will assume that the support of the distribution is independent of $ \boldsymbol{{\boldsymbol{\theta}}} $. The hypothesis of interest is $H_0 : \boldsymbol{{\boldsymbol{\theta}}} \in \Omega_0 \text{ against } H_1: \boldsymbol{{\boldsymbol{\theta}}} \notin \Omega_0.$
+We use the common approach where the restricted parameter space specified by $H_0$ can be rewritten by a set of $r < s$ restrictions of the form 
+\begin{equation}
+\label{eqn:test_hypo}
+\boldsymbol{m({\boldsymbol{\theta}}) = 0}_r
+\end{equation}
+on $\Omega$, where $\boldsymbol{m}: \mathbb{R}^s \rightarrow \mathbb{R}^r$ is a vector valued function such that the $s \times r$ matrix $M({\boldsymbol{\theta}}) = \frac{\partial \boldsymbol{m^T({\boldsymbol{\theta}})}}{\partial \boldsymbol{{\boldsymbol{\theta}}}}$ exists and is continuous in $\boldsymbol{{\boldsymbol{\theta}}}$ and rank($M({\boldsymbol{\theta}})$) $= r$. 
+
+\subsection{The test statistic}
+\label{subsec:bdts}
+To perform this test of hypothesis, we  first obtain $\boldsymbol{\hat{{\boldsymbol{\theta}}}}_{B_1}$, the unrestricted minimum Bregman divergence estimator for a given $B_1$ function and then obtain the restricted estimator $\boldsymbol{\tilde{{\boldsymbol{\theta}}}}_{B_1}$, subject to the constraints of Equation (\ref{eqn:test_hypo}). We then examine the family of Bregman divergence test statistics (BDTS) 
+\begin{equation}
+\label{eqn:test_stat}
+    T_{B_2}(\hat{\boldsymbol{{\boldsymbol{\theta}}}}_{B_1}, \tilde{\boldsymbol{{\boldsymbol{\theta}}}}_{B_1} ) = 2n \times {D}_{B_2}(f_{\boldsymbol{\hat{{\boldsymbol{\theta}}}}_{B_1}}, f_{\boldsymbol{\tilde{{\boldsymbol{\theta}}}}_{B_1}}),
+\end{equation} where $D_{B_2} (g, f)$ is the Bregman divergence between two densities $g$ and $f$, defined in Equation \pref{eqn:bregdiv} with $B_2$ as the $B$ function. We will consider the functions $B_1$ and $B_2$ to have the same functional form (eg., as given by the exponentially weighted divergences) only differing, if at all, in the values of their tuning parameters. Thus, in the derivation of the asymptotic distribution of the test statistics, the functions $B_1$ and $B_2$ are allowed to be different. In practice, however, a single, suitably chosen common function $B$ will generally work well in most cases. 
+
+In addition to assumptions (A1) to (A5) presented in Section 3.2, we make the following assumption 
+
+\textit{Assumption (A6)}: For all $\boldsymbol{{\boldsymbol{\theta}}} \in \omega$, the partial derivatives $\partial^2 m_l(\boldsymbol{{\boldsymbol{\theta}}})/ \partial {\boldsymbol{\theta}}_j \partial {\boldsymbol{\theta}}_k$ are bounded for all $j$, $k$ and $l$, where $m_l(\cdot)$ is the $l$-th element of $\boldsymbol{m}(\cdot)$.
+
+\begin{theorem}
+\label{thm:constrained}
+Under assumptions (A1) - (A6), and assuming that the true distribution belongs to the model, i.e., $G = F_{\boldsymbol{\theta}_g}$ for some $\boldsymbol{\theta}_g \in \Omega$ which satisfies the set of constraints given by Equation \pref{eqn:test_hypo}, the constrained minimum Bregman divergence estimator $\tilde{\boldsymbol{\theta}}_{n,B_1}$ has the following properties: the underlying $B$ function is denoted by $B_1$. 
+\begin{enumerate}
+    \item Consistency: $\tilde{\boldsymbol{\theta}}_{n,B_1} \overset{P}{\rightarrow} \boldsymbol{\theta_g}$ as $n \rightarrow \infty$.  
+    \item Asymptotic normality: The asymptotic null distribution of $\sqrt{n} (\tilde{\boldsymbol{\theta}}_{n,B_1} - \boldsymbol{\theta}_g)$ is $s$-dimensional multivariate normal with the zero mean vector and an $s\times s$ dispersion matrix $\Sigma_{B_1} = P_{B_1}K_{B_1}P_{B_1}$, where $K_{B_1}$ is the i.i.d. analogue of the $\Omega_n$ matrix defined by Equation \pref{eqn:popkmat} with $B_1$ serving as the $B$ function. The $P_{B_1}$ matrix is defined as $P_{B_1} = J^{-1}_{B_1} - Q_{B_1}MJ^{-1}_{B_1}$, where $J_{B_1}$ is the i.i.d. analogue of the $\Psi_n$ matrix defined by Equation \pref{eqn:popjmat}. Further, $Q = J^{-1}_{B_1} M [M^{T}J^{-1}_{B_1}M]^{-1}$; $M = M(\boldsymbol{\theta})$ is as defined in Section \pref{sec:test_intro}.
+\end{enumerate}
+\end{theorem}
+The proof of this theorem follows exactly like the proof presented in the Appendix  of \cite{basu2018testing}. 
+ \begin{remark}
+ Theorem \ref{thm:constrained} extends Theorem \ref{thm:asymp} in the context of i.i.d. data. Under the setup of Theorem \ref{thm:asymp}, ${M}$ becomes a null matrix and consequently, $P_{B_1} = J^{-1}_{B_1}$ and the asymptotic dispersion matrix of the unrestricted minimum Bregman divergence estimator assumes the form specified by Theorem \ref{thm:asymp}.
+\end{remark}
+Theorem \ref{thm:bdts} presents the asymptotic distribution of the test statistic defined in Equation \pref{eqn:test_stat}.
+\begin{theorem}
+\label{thm:bdts}
+Under assumptions (A1) - (A6), the asymptotic distribution of the test statistic defined in Equation \pref{eqn:test_stat} is identical with, under the null hypothesis specified in Equation \pref{eqn:test_hypo}, the distribution of the random variable 
+\begin{equation}
+\label{eqn:test_stat_approx}
+    \sum_{i=1}^{k} \lambda_{i}(B_1, B_2, \boldsymbol{{\boldsymbol{\theta}}}) Z^2_i,
+\end{equation} 
+where $Z_1, \ldots, Z_k$ are independent standard normal variables and $\lambda_i(B_1, B_2, \boldsymbol{{\boldsymbol{\theta}}})$ for $i= 1, \ldots, k$ are the nonzero eigenvalues of the matrix 
+$A_{B_2}B_{B_1} K_{B_1} B_{B_1},$ and $k$ is the rank of the matrix  
+$B_{B_1}K_{B_1} B_{B_1}
+                    A_{B_2} B_{B_1} K_{B_1} B_{B_1}.$
+The $(i,j)$-th element of $A_{B_2}$ is defined as follows
+$$A_{B_2}(i, j) = \int B_2''(f_{\boldsymbol{{\boldsymbol{\theta}}_g}}(x)) \Bigg[ \frac{\partial f_{\boldsymbol{{\boldsymbol{\theta}}_g}}(x)}{\partial {\boldsymbol{\theta}}_i} \frac{\partial f_{\boldsymbol{{\boldsymbol{\theta}}_g}}(x)}{\partial {\boldsymbol{\theta}}_j} \Bigg] dx$$ and the matrix $B_{B_1}$ is equal to 
+$$J^{-1}_{B_1} M [M^{T} J^{-1}_{B_1} M]^{-1}M^{T} J^{-1}_{B_1}.$$
+\end{theorem}
+The proof of this theorem follows exactly like the proof presented in the Appendix  of \cite{basu2018testing}.
+\begin{remark}
+We note that the ranks of $B_{B_1}K_{B_1} B_{B_1}
+                    A_{B_2} B_{B_1} K_{B_1} B_{B_1}$, $B_{B_1} K_{B_1} B_{B_1}$ and $M$ are simultaneously equal to $r$. 
+\end{remark}
+\begin{remark}
+ An easy way to approximate the required critical region of the above test  is outlined here. From Theorem \ref{thm:bdts} it is obvious that the $k$ eigenvalues described are functions of $\boldsymbol{\theta}_g$. Under the null, they can be consistently estimated by plugging in $\tilde{\boldsymbol{\theta}}_{B_1}$ in place of $\boldsymbol{\theta}_g$. Let these estimated eigenvalues be $\hat{\lambda}_1, \cdots, \hat{\lambda}_k$. Generating $k$ independent observations $Z_1, \cdots, Z_k$ from the $N(0,1)$ distribution, one can approximate the quantiles of $\sum_{i} \hat{\lambda}_i Z^2_i$ by replicating this procedure a large number of times, which can then serve as consistent estimates of the quantiles of the limiting variable in Equation \pref{eqn:test_stat_approx}. 
+\end{remark}
+\begin{remark}
+An approximate form of the power function of the test statistic can be obtained by following the steps outlined by Theorem 7 of \cite{basu2018testing}.
+\end{remark}
+
+\subsection{An Example: Testing of Hypothesis for the Shoshoni Data}
+The Shoshoni data, considered earlier in Section \ref{subsec:shoshoni} are assumed to come from a $N(\mu, \sigma^2)$ distribution with both location and scale parameters being unknown. \cite{hettmansperger2010} note that if we were to implement the outlier-sensitive likelihood ratio test for the hypothesis
+\begin{equation}
+    H_0: \mu = 0.618 \text{ versus } H_1: \mu \neq 0.618,
+    \label{hypo}
+\end{equation}
+ we would get a $p$-value of 0.053, which is at the borderline of significance at 5\% level. On the other hand, the non-parametric one-sample sign test 
+returns an entirely insignificant $p$ value of 0.823. It would be interesting to investigate the performance of the robust test statistic presented in Section \ref{subsec:bdts} in this context. In particular, we focus on the test statistic obtained by setting $B_1 = B_2 = B$, where $B$ is the function corresponding to the exponentially weighted divergence, as defined in Equation \pref{eqn:ewdbfunc}. We term the test statistic so obtained as the exponentially weighted divergence test statistic (denoted by EWDTS($\beta$)) and compute it for varying values of $\beta > 0$. For $\beta \rightarrow 0$, the test resembles the standard likelihood ratio test and returns a $p$-value slightly exceeding the $0.05$ threshold, as reported by \cite{hettmansperger2010}. As $\beta$ increases, the $p$-value quickly becomes highly insignificant, indicating that the borderline significance under the likelihood based methods is driven by the outliers. Note that the $p$-value for the $t$-test statistic for the data with three outliers removed is $0.329$, which conforms to the $p$-values of to the EWDTS for moderately large values of $\beta$. The graph of the $p$-values (Figure \ref{fig:shoshoni_ewdts}) demonstrate the outlier stability of EWDTS for large values of $\beta$. 
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth, height = 0.5\textheight]{images/img17.eps}
+  \caption{$p$-value of EWDTS($\beta$) for $\beta > 0$ for the Shoshoni rectangles dataset.}\label{fig:shoshoni_ewdts}
+\end{figure}
+
+\section{Conclusion}
+\label{sec:conc}
+In this paper, we have presented an estimator based on a sub-class of density-based Bregman divergences, which is seen to be outperforming the existing standard (i.e., the DPD based estimator). We have shown several asymptotic and distributional properties of the proposed estimator, both in the context of i.i.d data as well as independent and non-homogenous data. A special case of linear regression (both simple and multiple) has been explored in the context of real data. We have also discussed `judicial' choice(s) of the tuning parameter which, when chosen properly, yields highly robust and efficient estimators which can often dominate the MDPDE. We have also considered an hypothesis testing strategy for parametric models which may serve as robust alternatives to the classical likelihood ratio and other likelihood based tests. As we have noted, the weight function generated by EWD converges to 1 as its argument, the value of the density function, increases. We feel that this is the more balanced way for weighting the observations, rather than the weighing provided by the DPD, where the weights increase indefinitely with increase in the value of the density. It may also be mentioned that the proposal based on the EWD has the potential to be useful in all the situations where the DPD has been successfully applied, such as generalized linear models, survival analysis and Bayesian inference, to name a few. We hope to pursue all of these in our future research. 
+
+In case of  hypothesis testing, we have only investigated the analogues of the likelihood-ratio tests. Other Wald-type tests based on the EWD   should also be studied which are likely to have simpler asymptotic null distributions compared to that in Equation \pref{eqn:test_stat_approx}. The DPD based Wald-type test has been extensively used in the literature, and comparisons with EWD based tests will be interesting. We also hope to refine the tuning parameter selection strategy using the recently developed method of \cite{basak2020optimal}.
+
+
+\authorcontributions{Conceptualization, S.P. and A.B.; methodology, S.P. and A.B.; software, S.P.; validation, S.P. and A.B.; formal analysis, S.P. and A.B.; writing---original draft preparation, S.P.; writing---review and editing, A.B.; visualization, S.P.; supervision, A.B.; all authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+%\institutionalreview{In this section, you should add the Institutional Review Board Statement and approval number, if relevant to your study. You might choose to exclude this statement if the study did not require ethical approval. Please note that the Editorial Office might ask you for further information. Please add “The study was conducted in accordance with the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving humans. OR “The animal study protocol was approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving animals. OR “Ethical review and approval were waived for this study due to REASON (please provide a detailed justification).” OR “Not applicable” for studies not involving humans or animals.}
+
+
+%\dataavailability{We encourage all authors of articles published in MDPI journals to share their research data. In this section, please provide details regarding where data supporting reported results can be found, including links to publicly archived datasets analyzed or generated during the study. Where no new data were created, or where data is unavailable due to privacy or ethical restrictions, a statement is still required. Suggested Data Availability Statements are available in section ``MDPI Research Data Policies'' at \url{https://www.mdpi.com/ethics}.} 
+
+\acknowledgments{This research was supported in part by the University of Pittsburgh Center for Research Computing and Data, RRID:SCR022735, through the resources provided. Specifically, this work used the HTC cluster, which is supported by NIH award number S10OD028483.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional
+
+%% Only for journal Encyclopedia
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:
+\\
+\noindent 
+\begin{tabular}{@{}ll}
+BDTS & Bregman Divergence Test Statistic\\
+DPD & Density Power Divergence\\
+EWD & Exponentially Weighted Divergence\\
+EWDTS & Exponentially Weighted Divergence Test Statistic\\
+FSRE & Finite Sample Relative Efficiency\\
+GDP & Gross Domestic Product\\
+IID & Independent and Identically Distributed\\
+LMS & Least Median of Squares\\
+MDPDE & Minimum Density Power Divergence Estimator\\
+MEWDE & Minimum Exponentially Weighted Divergence Estimator\\
+MLE & Maximum Likelihood Estimator\\
+MSE & Mean Square Error\\
+PDF & Probability Density Function\\
+SAG & Solvent Accessible Surface-bounded Molecular Volume
+\end{tabular}
+}
+
+\appendix
+\section{The $B$ function of EWD($\beta$)}
+\label{appA}
+\begin{equation*}
+\begin{aligned}
+B(x) &= \frac{x^2}{\beta} \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1)} \\
+     &= \frac{x^2}{\beta} \sum_{n=2}^{\infty} \frac{(-x/\beta)^{n-2}}{(n)! (n-1)} \\
+     &= \frac{x^2}{\beta} \frac{\beta^2}{x^2} \sum_{n=2}^{\infty} \frac{(-x/\beta)^n}{(n)!} \int_{0}^{1} t^{n-2} dt \\
+     &= \beta \int_{0}^{1} \frac{1}{t^2} \sum_{n=2}^{\infty} \frac{(-xt/\beta)^n}{(n)!} dt \\
+     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+     &= x \int_{0}^{x/\beta} \frac{\Big(\exp(-t) - 1 + t \Big)}{t^2}  dt \\
+     &= x \Bigg[ - \frac{\exp(-t) - 1 + t}{t} \biggr\rvert_{0}^{x/\beta} - \int_0^{x/\beta} \Big[ \frac{\exp (-t) - 1}{t} \Big] dt \Bigg]   \\
+     &= x [ I_1 - I_2]
+\end{aligned}
+\end{equation*}
+where
+\begin{equation*}
+x \cdot I_1=   \beta -\beta \exp(-x/\beta) - x,
+\end{equation*}
+and
+\begin{equation*}
+\begin{aligned}
+x \cdot I_2 &=x \Bigg\{\int_0^{x/\beta} \Big[ \frac{\exp (-t) - 1}{t} \Big] dt\Bigg\}\\
+ &=x \Bigg\{\lim_{\Delta \rightarrow \infty}  \Bigg[\int_0^{\Delta} \Big[ \frac{\exp (-t) - 1}{t} \Big] dt - \int_{x/\beta}^{\Delta} \Big[ \frac{\exp (-t) - 1}{t} \Big] dt\Bigg] \Big\}\\
+     &= x \Bigg\{\lim_{\Delta \rightarrow \infty} \Bigg[ \log(\Delta)[\exp(-\Delta) - 1]  +  \int_0^{\Delta} \Big[ \log(t) \exp (-t)  \Big] dt \\
+     & \quad \quad \quad \quad - \int_{x/\beta}^{\Delta} \frac{\exp(-t)}{t} dt + \log \Big(\frac{\Delta}{x/\beta}\Big) \Bigg]\Bigg\}\\
+     &= x \Bigg[ \lim_{\Delta \rightarrow \infty} \log(\Delta) \exp(-\Delta) + \int_0^\infty \log(t)\exp(-t) dt - \int_{x/\beta}^\infty \frac{\exp(-t)}{t}dt - \log(x/\beta)\Bigg]\\
+&= x \cdot [0 - \gamma - \Gamma(0, x/\beta) - \log(x/\beta)]\\
+     &= - x \cdot [\gamma + \Gamma(0, x/\beta)+ \log(x/\beta)].
+    \end{aligned}
+\end{equation*}
+Here $\gamma$ is the Euler-Mascheroni constant, usually defined as
+%the limiting difference between the harmonic series and the natural logarithm
+$$\gamma = \underset{n \rightarrow \infty}{\lim} \Bigg(\sum_{k=1}^{n} \frac{1}{k} - \log n\Bigg) = - \int_0^{\infty} \exp(-x) \log(x) dx,$$ and $\Gamma(\alpha,\beta)$ is the incomplete Gamma integral defined as $$\Gamma(\alpha,\beta) = \int_{\beta}^{\infty} y^{\alpha-1} \exp(-y) dy.$$ Finally, we can write
+\begin{equation*}
+\begin{aligned}
+B(x) &= \frac{x^2}{\beta} \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1)} \\
+    &= x [ I_1 - I_2 ]\\
+    &= -x + \gamma x + \beta  - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta).
+\end{aligned}
+\end{equation*}
+
+
+
+
+% \section{A sketch of a proof of Theorem \ref{thm:thm1}}
+% \label{appB}
+% {\em Proof of (1):} the MEWDE estimating equation has a consistent sequence of roots of $\hat{{\bm{\theta}}} = \hat{{\bm{\theta}}}_n.$ To prove the existence (with probability tending to 1) of a sequence of solutions to an estimating equation (which is consistent), we shall consider the behavior of the exponentially weighted divergence on a sphere $Q_a$ with the center at the best fitting parameter ${\bm{\theta}}_g$ and radius $a$. We will show that for any sufficiently small $a$ the probability tends to 1 that $H_n({\bm{\theta}}) > H_n({\bm{\theta}}_g)$ for all points ${\bm{\theta}}$ on the surface of $Q_a$ , and hence that $H_n({\bm{\theta}})$ has a local minimum in the interior of $Q_a$ . We recall that
+% \begin{equation*}
+%     H_{n}({\bm{\theta}}) = \int  \big[f_{{\bm{\theta}}}(x)B'(f_{{\bm{\theta}}}(x)) - B(f_{{\bm{\theta}}}(x))\big] dx - n^{-1} \sum_{i=1}^{n} B'(f_{{\bm{\theta}}}(X_i)).
+% \end{equation*}
+
+% Since at a local minimum the exponentially weighted divergence equations must be satisfied it will follow that for any $a>0$, with probability tending to 1 as $n \rightarrow \infty$, the exponentially weighted divergence estimating equation has a solution $\hat{{\bm{\theta}}}(a) \in Q_a$. This is the exact route followed while proving the existence of a sequence of consistent solutions to the density power divergence estimating equations with probability tending to 1 as presented in Chapter 9 of \cite{basu2011}.
+
+
+% To study the behavior of $H_n({\bm{\theta}})$ on $Q_a$, we expand $H_n({\bm{\theta}})$ around ${\bm{\theta}}_g$. Thus,
+% \begin{equation*}
+%  (H_n({\bm{\theta}}_g)-H_n({\bm{\theta}}))   = -(H_n({\bm{\theta}}) - H_n({\bm{\theta}}_g))
+% \end{equation*}
+
+% \begin{equation*}
+% =\sum_{j}(-A_j)({\bm{\theta}}_j - {\bm{\theta}}_j^g)
+% \end{equation*}
+% \begin{equation*}
+%  \quad + \frac{1}{2!} \sum_{j}\sum_{k}(-B_{j,k})({\bm{\theta}}_j - {\bm{\theta}}_j^g)({\bm{\theta}}_k - {\bm{\theta}}_k^g)
+% \end{equation*}
+% \begin{equation*}
+% \quad + \frac{1}{3!} \sum_{j}\sum_{k}\sum_{l}({\bm{\theta}}_j - {\bm{\theta}}_j^g)({\bm{\theta}}_k - {\bm{\theta}}_k^g)({\bm{\theta}}_l - {\bm{\theta}}_l^g) \frac{1}{n} \sum_{i=1}^{n}{\gamma_{jkl}(x_i)M_{jkl}(x_i)}
+% \end{equation*}
+% \begin{equation*}
+% = S_1 + S_2 + S_3,
+% \end{equation*}
+% where $A_j = \nabla_j H_n ({\bm{\theta}}) \mid_{{\bm{\theta}} = {\bm{\theta}}_g},$ $B_{jk} = \nabla_{jk} H_n ({\bm{\theta}}) \mid_{{\bm{\theta}} = {\bm{\theta}}_g}$ and $\mid \gamma_{jkl}(x)\mid \leq 1$. It can be established by the {\em Law of Large Numbers} that $A_j \rightarrow 0$ with probability tending to 1. For any given $a$, it therefore follows that $\mid A_j \mid < a^2$ and hence $\mid S_1 \mid < pa^3$ with probability tending to 1. Similarly, inspecting the form of the matrix $J$ in Equation (\ref{eq12}) shows that $B_{jk} \rightarrow J_{jk}$ with probability tending to 1.  Mimicking the argument as given in \cite{basu2011}, we can claim that there exist $c > 0, a_0 > 0$ such that for $a < a_0$, $S_2 < - ca^2$ with probability tending to 1. Finally, with probability tending to 1 we have $\mid n^{-1}\sum M_{jkl}(X_i) \mid < 2m_{jkl}$, and hence $\mid S_3 \mid < ba^3$ on $Q_a$ where $b = (1/3) \sum \sum \sum m_{jkl}$. Finally, we are in a position to claim
+% \begin{equation*}
+%   \max(S_1 + S_2 + S_3) < -ca^2 + (b+s)a^3.
+% \end{equation*}
+% The quantity on the right side of the equation is negative if $a < c/(b+s).$ Thus, for sufficiently small $a$, we have a sequence of roots which goes to our parameter of interest with probability tending to 1. It remains to show that we can determine such a sequence independently of $a$. Let ${\bm{\theta}}^*$  be the root closest to our parameter of interest. This exists because the limit of a sequence of roots is again a root by the continuity of $H_n({\bm{\theta}})$ as a function of ${\bm{\theta}}$. Then clearly $P(\mid\mid {\bm{\theta}}^* - {\bm{\theta}} \mid \mid\ <\ a) \rightarrow 1$ for all $a > 0$. This concludes the proof. $\hfill \Box$
+
+% {\em Proof of (2):}  Let $H_n({\bm{\theta}})$ be as was defined in Equation (\ref{eq9}). Expanding $H_n^j({\bm{\theta}}) = \nabla_j H_n({\bm{\theta}})$ about ${\bm{\theta}}_g$, we obtain the following
+% \begin{equation*}
+%   H_n^j({\bm{\theta}}) = H_n^j({\bm{\theta}}_g) + \sum_{k} ({\bm{\theta}}_k - {\bm{\theta}}_k^g)H_n^{jk}({\bm{\theta}}_g) + (1/2) \sum_{k}\sum_{l} ({\bm{\theta}}_k - {\bm{\theta}}_k^g)({\bm{\theta}}_l - {\bm{\theta}}_l^g) H_n^{jkl}({\bm{\theta}}^*)
+% \end{equation*}
+% where ${\bm{\theta}}^*$ is a point on the line segment connecting ${\bm{\theta}}$ and ${\bm{\theta}}_g$ and $H_n^{jk}$ and $H_n^{jkl}$ denote the indicated second and third partial derivatives of $H_n$. Evaluating the above at ${\bm{\theta}} = \hat{{\bm{\theta}}}$, we get
+% \begin{equation*}
+%   \sqrt{n} \sum_{k} (\hat{{\bm{\theta}}}_k - {\bm{\theta}}_k^g) \Big[H_n^{jk}({\bm{\theta}}_g) + \frac{1}{2} \sum_{l} (\hat{{\bm{\theta}}}_l - {\bm{\theta}}_l^g)H_n^{jkl}({\bm{\theta}}^*) \Big] = - \sqrt{n}H_n^j({\bm{\theta}}_g)
+% \end{equation*}
+% Taking $Y_{kn} = \sqrt{n}(\hat{{\bm{\theta}}}_k - {\bm{\theta}}_k^g)$, $A_{jkn} = \Big[ H_n^{jk}({\bm{\theta}}_g) + \frac{1}{2} \sum_{l} (\hat{{\bm{\theta}}}_l - {\bm{\theta}}_l^g)H_n^{jkl}({\bm{\theta}}^*) \Big]$ and $T_{jn} = -\sqrt{n}H_n^j({\bm{\theta}}_g)$, we can recognise the form above as $\sum A_{jkn}Y_{kn} = T_{jn}.$ By Lemma 5.2 in Chapter 6 of LC \cite{lehmann2006}, the solution $(Y_{1n}, Y_{2n}, \ldots, Y_{sn})$ of the set of equations defined above tend in law to the solutions of $\sum_{k=1}^n a_{jk}Y_k = T_j, (j=1, \ldots, s),$  where $(T_{1n}, \ldots, T_{sn})$ converges weakly to $(T_{1}, \ldots, T_{s})$, and for each fixed $j$ and $k$, $A_{jkn}$ converges in probability to $a_{jk}$ for which the matrix $A = ((a_{jk}))_{s \times s}$ is non-singular. The solution $(Y_1, \ldots, Y_s)$ is given by $Y_j = \sum_{k=1}^s b_{jk}T_k$ where $B = A^{-1}$. From assumption $(A5)$ it follows that $H_n^{jkl}({\bm{\theta}}^*)$ is bounded in probability tending to 1, so the consistency of $\hat{{\bm{\theta}}}$ implies that the second term of $A_{jkn} \overset{p}{\rightarrow} 0$. Thus $a_{jk}$ is simply the limit of $H_{n}^{jk}({\bm{\theta}}_g)$. As in the proof of the consistency part, since $H_{n}^{jk}({\bm{\theta}}_g) \rightarrow J_{jk}$, we have $A = J.$ Again, following the approach given in BSP, we can establish that the limiting distribution of $(T_{1n}, \ldots, T_{sn})$ is multivariate normal with mean vector zero and variance covariance matrix given by $J^{-1}KJ^{-1}.\hfill \Box$
+
+\section{Additional examples of simple linear regression}
+\subsection{Hertzsprung-Russell Star Cluster data}
+\label{appHR}
+We consider the data for the {\em Hertzsprung-Russell diagram}
+of the star cluster CYG OB1 containing 47 stars in the direction of Cygnus  \cite[Table 3, Chap. 2]{rousseeuw1987}. For these data the independent variable $x$ is the logarithm of the effective temperature at the surface of
+the star ($T_e$), and the dependent variable $y$ is the logarithm of its light intensity
+($L/L_0$). The data were thoroughly studied by \cite*{rousseeuw1987}
+who inferred that there are two groups of data-points — four data points (in the top right corner of the scatter plot) clearly form a separate group
+in comparison with the rest of the data-points. These data points are known as giants in astronomy. So, these outliers are not recording errors but are actually leverage points with the interpretation that the data are coming from two different groups. Estimates of the linear regression parameters obtained by the minimum DPD and minimum EWD methods are presented in Tables \ref{tab:t9} and \ref{tab:t10}, respectively. 
+\begin{table}[h]
+\centering
+\caption{$\hat{{\bm{\theta}}}$ for Hertzsprung-Russell dataset using MDPDE(D($\alpha$))}
+\label{tab:t9}
+\begin{tabular}{lccccccc}
+\toprule
+Estimates & MLE & D($0.01$) & D($0.05$) & D($0.1$) & D($0.25$) & D($0.5$) & D($1$) \\ \midrule
+Intercept & $6.793$ & $6.796$ & $6.803$ & $6.816$ & $-5.797$ & $-8.027$ & $-8.405$ \\
+Slope & $-0.413$ & $-0.414$ & $-0.415$ & $-0.417$ & $2.440$ & $2.943$ & $3.062$ \\ \midrule
+Error s.d. & $0.565$ & $0.554$ & $0.560$ & $0.566$ & $0.405$ & $0.393$ & $0.392$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{$\hat{{\bm{\theta}}}$ for Hertzsprung-Russell dataset using MEWDE(E($\beta$))}
+\label{tab:t10}
+\begin{tabular}{lccccccc}
+\toprule
+Estimates & MLE & E($0.01$) & E($0.05$) & E($0.1$) & E($0.25$) & E($0.5$) & E($1$) \\ \midrule
+Intercept  & $6.793$ & $6.795$ & $-8.236$ & $-8.395$ & $-8.537$ & $-8.408$ & $-8.373$ \\
+Slope & $-0.413$ & $-0.414$ & $2.988$ & $3.024$ & $3.057$ & $3.014$ & $2.993$ \\ \midrule
+Error s.d. & $0.565$ & $0.561$ & $0.355$ & $0.359$ & $0.376$ & $0.213$ & $0.123$ \\  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=0.4\textheight]{images/img9a.png}
+  \caption{Data-points and fitted regression lines for Hertzsprung Russell star cluster data using least squares and minimum DPD estimates.}
+  \label{fig:hertzsprung_dpd}
+\end{figure}
+\begin{figure}
+  \centering
+\includegraphics[height=0.4\textheight]{images/img10a.png} 
+  \caption{Data-points and fitted regression lines for Hertzsprung Russell star cluster data using least squares and minimum EWD estimates.}
+  \label{fig:hertzsprung_ewd}
+\end{figure}
+
+Based on Figures \ref{fig:hertzsprung_dpd} and \ref{fig:hertzsprung_ewd}, we observe that:
+\begin{enumerate}
+  \item Clearly that the estimators corresponding to $\alpha=0 \text{ and } \beta=0$ (which are  identical and also coincide with the ordinary least squares estimators) are pulled away significantly by the four leverage points and hence it is not possible to separate out the two group of data by looking at the corresponding residuals.
+  \item The MDPDE with $\alpha \geq 0.25$ can successfully ignore the outliers to give excellent robust fits and are much closer to the fit generated by the LMS estimates.
+  \item The MEWDE with $\beta \geq 0.05$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations.
+  \item For both MDPDE and MEWDE methods, based on the residuals , we can also separate out the two group of observations – four large residuals correspond to the four giant stars.
+\end{enumerate}
+Thus the analysis based on DPD and EWD give stable and competitive inference in this case. 
+
+
+\subsection{Number of international telephone calls in Belgium (1950-73)}
+\label{appBT}
+We consider a segment of data obtained from the {\em Belgian Statistical Survey} by the Ministry of
+Economy, Belgium  \cite[Table 2, Chap. 2]{rousseeuw1987}. Here, the total number (in tens of millions) of international
+phone calls made in a year is the dependent variable $y$. The independent variable is the year number $x = 50, 51, \ldots, 73$. However, due to the use of another recording system (giving the total number of minutes of these calls) from the
+year 1964 to 1969, the data contain heavy contamination in the y-direction in
+that range. The years 1963 and 1970 are also partially affected for the same
+reason. Estimates of the linear regression parameters obtained by the minimum DPD and minimum EWD methods are presented in Tables \ref{tab:t11} and \ref{tab:t12} respectively. 
+%Assuming errors are normally distributed, we compute and compare the estimates of the regression coefficients for the regression of $y$ on $x$ and the error variance
+
+
+\begin{table}[h]
+\centering
+\caption{$\hat{{\bm{\theta}}}$ for Belgium telephone data using MDPDE(D($\alpha$)).}
+\label{tab:t11}
+\begin{tabular}{lcccccc}
+\toprule
+Estimates & D($0$) & D($0.05$) & D($0.1$) & D($0.25$) & D($0.5$) & D($1$) \\ \midrule
+Intercept & $-26.01$ & $-25.53$ & $-24.94$ & $-21.97$ & $-5.260$ & $-5.360$ \\
+Slope &  $0.500$ & $0.500$ & $0.480$ & $0.430$ & $0.110$ & $0.110$ \\\midrule
+Error s.d. & $5.380$ & $5.400$ & $5.410$ & $5.290$ & $0.110$ & $0.120$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{$\hat{{\bm{\theta}}}$ for Belgium telephone data using MEWDE(E($\beta$)).}
+\label{tab:t12}
+\begin{tabular}{lcccccc}
+\toprule
+Estimates& E($0$) & E($0.05$) & E($0.1$) & E($0.25$) & E($0.5$) & E($1$) \\ \midrule
+Intercept & $-26.010$ & $-5.180$ & $-5.190$ & $-5.180$ & $-5.040$ & $-5.660$ \\
+Slope &  $0.500$ & $0.110$ & $0.110$ & $0.110$ & $0.110$ & $0.120$ \\\midrule
+Error s.d. & $5.380$ & $0.090$ & $0.090$ & $0.090$ & $0.080$ & $0.060$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+  \centering
+  \includegraphics[height=0.4\textheight]{images/img11a.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium telephone data using least squares and minimum DPD estimates.}
+\label{fig:belgium_dpd}
+\end{figure}
+
+\begin{figure}
+  \centering
+\includegraphics[height=0.4\textheight]{images/img12a.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium telephone data using least squares and minimum EWD estimates.}
+\label{fig:belgium_ewd}
+\end{figure}
+
+We make the following observations based on Figures \ref{fig:belgium_dpd} and \ref{fig:belgium_ewd}:
+\begin{enumerate}
+\item It is clear that the estimators corresponding to $\alpha = 0 \text{ and } \beta = 0$ (which are identical and coincide with the ordinary LS estimators) are heavily affected by the outliers.
+\item The MDPDE with $\alpha \geq 0.5$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations. While analyzing this dataset, \cite{ghosh2013} note that the slope parameter remains practically constant for all $\alpha \geq 0.4$.
+\item The MEWDE with $\beta \geq 0.05$ are strongly robust with respect to the outliers, giving excellent fits to the remaining observations. We note that the estimated regression parameters do not differ by much for all $\beta \geq 0.05$ when compared to the outlier-influenced ML regression estimates.
+\item The least square estimators of the regression parameters, after deleting the outlying observations corresponding to the years 1964 to 1970 are $-5.260$, $0.111$ and $0.146$, quite close to all our robust estimators.
+    \end{enumerate}
+Clearly, the performance of the MDPDEs and the MEWDEs are quite competitive in this example. 
+
+
+\subsection{Residual analysis of certain fits for alcohol solubility data.}
+\label{app_alcohol}
+In continuation with the example considered in the main article, we have, in Figure \ref{fig:solubility_scatter}, presented  the residual plots (against fitted values) of some fits (ML, LMS, ML+D (outlier deleted) and minimum EWD(0.66)) for the alcohol solubility data \citep{maronna2019}. In Figure \ref{fig:solubility_density} we present the kernel density estimates of the residuals of the same fits. 
+
+As noted in the manuscript, we observe that the LMS and minimum EWD(0.66) procedures identify a few outliers. On the other hand, these observations remain masked in case of the maximum likelihood method, while the ML+D method does not identify any outlier. This is indicated by the lack of the long tails for the ML and ML+D methods. 
+
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/f1.pdf}
+  \caption{Scatter plots of the residuals against fitted values for ML, LMS, ML+D and minimum EWD($0.66$) fits for alcohol solubility data \citep{maronna2019}.}
+  \label{fig:solubility_scatter}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/f2.pdf}
+  \caption{Kernel density estimates of the residuals arising from ML, LMS, ML+D and minimum EWD($0.66$) fits for alcohol solubility data \citep{maronna2019}. Vertical black lines correspond to $25^{\text{th}}$, $50^{\text{th}}$ and $75^{\text{th}}$ percentiles of corresponding density curves, while red rug-lines correspond to the actual residuals from which the kernel density estimates are obtained.}
+  \label{fig:solubility_density}
+\end{figure} 
+  
+
+
+
+
+
+%\begin{table}[h]
+%\centering
+%\caption{DPD($D(\alpha)$) estimates of regression parameters for stackloss data (\cite{brownlee1965}).}
+%\label{tab:tab9}
+%\begin{tabular}{lccccccc}
+%\toprule
+%Estimates& MLE & $D(0.1)$ & $D(0.25)$ & $D(0.5)$ & $D(0.75)$ &  $L_2$ & MLE+D \\ \midrule
+%Intercept & $$-$39.92$ & $$-$39.51$ & $$-$38.95$ & $$-$37.39$ & $$-$37.32$  & $$-$36.10$ & $$-$41.09$ \\
+%Air flow & $0.716$ & $0.752$ & $0.851$ & $0.846$ & $0.852$ &  $0.351$ & $0.938$ \\
+%Water temp. & $1.295$ & $1.136$ & $0.893$ & $0.443$ & $0.425$ &$0.882$ & $0.539$ \\
+%Acid conc. & $$-$0.152$ & $$-$0.143$ & $$-$0.158$ & $$-$0.069$ & $$-$0.069$ & $0.120$ & $$-$0.109$ \\ \midrule
+%Err. var. & $2.990$ & $2.850$ & $2.525$ & $0.899$ & $0.823$ & $0.155$ & $1.836$ \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+
+
+%\begin{quote}
+%   This is a short a quotation.  It consists of a
+%   single paragraph of text.  There is no paragraph
+%   indentation.
+%\end{quote}
+%and longer ones.
+%\begin{quotation}
+%   This is a longer quotation.  It consists of two paragraphs
+%   of text.  The beginning of each paragraph is indicated
+%   by an extra indentation.
+%
+%   This is the second paragraph of the quotation.  It is just
+%   as dull as the first paragraph.
+%\end{quotation}
+
+
+
+%
+%
+%
+%
+%
+%\begin{thm}
+%All conjectures are interesting, but some conjectures are more
+%interesting than others.
+%\end{thm}
+%
+%\begin{proof}
+%Obvious.
+%\end{proof}
+
+
+
+%\appendix
+%
+%\section{Appendix section}\label{app}
+%
+%We consider a sequence of queueing systems
+%indexed by $n$.  It is assumed that each system
+%is composed of $J$ stations, indexed by $1$
+%through $J$, and $K$ customer classes, indexed
+%by $1$ through $K$.  Each customer class
+%has a fixed route through the network of
+%stations.  Customers in class
+%$k$, $k=1,\ldots,K$, arrive to the
+%system according to a
+%renewal process, independently of the arrivals
+%of the other customer classes.  These customers
+%move through the network, never visiting a station
+%more than once, until they eventually exit
+%the system.
+%
+%\subsection{Appendix subsection}
+%
+%However, different customer classes may visit
+%stations in different orders; the system
+%is not necessarily ``feed-forward.''
+%We define the {\em path of class $k$ customers} in
+%as the sequence of servers
+%they encounter along their way through the network
+%and denote it by
+%\begin{equation}
+%\mathcal{P}=\bigl(j_{k,1},j_{k,2},\dots,j_{k,m(k)}\bigr). \label{path}
+%\end{equation}
+%
+%Sample of cross-reference to the formula \ref{path} in Appendix \ref{app}.
+%
+%\section*{Acknowledgements}
+%And this is an acknowledgements section with a heading that was produced by the
+%$\backslash$section* command. Thank you all for helping me writing this
+%\LaTeX\ sample file.
+
+
+%\newpage
+%\begin{supplement}[id=suppA]
+%\sname{Supplement A}
+% \stitle{Weight functions associated with DPD($\alpha$) and EWD($\beta$).}
+%  \slink[doi]{COMPLETED BY THE TYPESETTER}
+% \sdatatype{.pdf}
+%
+%  \sdescription{}
+%  \section{ABC}\begin{figure}[h]
+%  \centering
+%  \caption{Plot of weight functions of various DPD($\alpha$).}
+%  \label{fig:f1}
+%  \includegraphics[height=10cm]{img1.png}
+%  \end{figure}
+% We will first study how the down-weighting of outliers happens in the context of minimum DPD estimation (see Figure \ref{fig:f1}). So we see that for any $x$ such that $f_{{\bm{\theta}}}(x) \leq 1$, the MDPDE($\alpha$) tends to downweight that particular $x$ for $\alpha > 0.$ Obviously, for $\alpha = 0,$ we have the MLE, which gives equal importance to all obervations -- this is the reason why it has very poor robustness when dealing with contaminated data.
+%\begin{figure}[h]
+%  \centering
+%  \caption{Plot of weight functions of various EWD($\beta$).}
+%  \label{fig:f2}
+%  \includegraphics[height=10cm]{img2.png}
+%\end{figure}
+%However, while working with the weight function given by (\ref{eq5}), we see that the set of observations $\{x: f_{{\bm{\theta}}}(x) \geq c_{\beta} \}$ gets almost equal weight under EWD($\beta$). The value of $c_{\beta}$ is increasing in $\beta$, the tuning parameter. The observations belonging to $\{x: f_{{\bm{\theta}}}(x) < c_{\beta} \}$ are down-weighted by a factor as given by (\ref{eq5}).}
+%\end{supplement}
+%
+%\begin{supplement}[id=suppB]
+%\sname{Supplement B}
+% \stitle{Simplification of $B$ function.}
+% \slink[doi]{COMPLETED BY THE TYPESETTER}
+% \sdatatype{.pdf}
+%
+%  \sdescription{\begin{equation*}
+%\begin{aligned}
+%B(x) &= \frac{x^2}{\beta} \sum_{n=0}^{\infty} \frac{(-x/\beta)^n}{(n+2)! (n+1)} \\
+%     &= \frac{x^2}{\beta} \sum_{n=2}^{\infty} \frac{(-x/\beta)^{n-2}}{(n)! (n-1)} \\
+%     &= \frac{x^2}{\beta} \frac{\beta^2}{x^2} \sum_{n=2}^{\infty} \frac{(-x/\beta)^n}{(n)!} \int_{0}^{1} t^{n-2} dt \\
+%     &= \beta \int_{0}^{1} \frac{1}{t^2} \sum_{n=2}^{\infty} \frac{(-xt/\beta)^n}{(n)!} dt \\
+%     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+%     &= \beta \int_{0}^{1} \frac{\Big(\exp(-xt/\beta) - 1 + \frac{xt}{\beta} \Big)}{t^2}  dt \\
+%     &= x \int_{0}^{x/\beta} \frac{\Big(\exp(-t) - 1 + t \Big)}{t^2}  dt \\
+%     &= -x + \gamma x + \beta  - \beta \exp(-x/\beta) + x \Gamma(0, x/\beta) + x\log(x/\beta).
+%\end{aligned}
+%\end{equation*}}
+%\end{supplement}
+
+%\begin{supplement}[id=suppC]
+%\sname{Supplement C}
+% \stitle{Sketch of a proof for Theorem \ref{thm:thm1}.}
+% \slink[doi]{COMPLETED BY THE TYPESETTER}
+% \sdatatype{.pdf}
+%  \sdescription{}
+%  {
+
+
+
+%\begin{supplement}[id=suppD]
+%\sname{Supplement D}
+% \stitle{Influence function of MEWDE($\beta$).}
+% \slink[doi]{COMPLETED BY THE TYPESETTER}
+% \sdatatype{.pdf}
+%  \sdescription{
+%\begin{figure}
+%  \caption{Influence function for the estimates of the normal mean under the $N(\mu, 1)$ model at the $N(0, 1)$ distribution.}
+%  \label{fig:f3}
+%  \centering
+%  \includegraphics[height=10cm]{img3.png}
+%\end{figure}}
+%\end{supplement}
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\isPreprints{}{% This command is only used for ``preprints''.
+\begin{adjustwidth}{-\extralength}{0cm}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+%\printendnotes[custom] % Un-comment to print a list of endnotes
+
+\reftitle{References}
+
+% Please provide either the correct journal abbreviation (e.g. according to the “List of Title Word Abbreviations” http://www.issn.org/services/online-services/access-to-the-ltwa/) or the full name of the journal.
+% Citations and References in Supplementary files are permitted provided that they also appear in the reference list here. 
+
+%=====================================
+% References, variant A: external bibliography
+%=====================================
+\bibliography{references}
+
+%=====================================
+% References, variant B: internal bibliography
+%=====================================
+
+% ACS format
+% \isAPAandChicago{}{%
+% \begin{thebibliography}{999}
+% % Reference 1
+% \bibitem[Author1(year)]{ref-journal}
+% Author~1, T. The title of the cited article. {\em Journal Abbreviation} {\bf 2008}, {\em 10}, 142--149.
+% % Reference 2
+% \bibitem[Author2(year)]{ref-book1}
+% Author~2, L. The title of the cited contribution. In {\em The Book Title}; Editor 1, F., Editor 2, A., Eds.; Publishing House: City, Country, 2007; pp. 32--58.
+% % Reference 3
+% \bibitem[Author1 and Author2 (year)]{ref-book2}
+% Author 1, A.; Author 2, B. \textit{Book Title}, 3rd ed.; Publisher: Publisher Location, Country, 2008; pp. 154--196.
+% % Reference 4
+% \bibitem[Author4(year)]{ref-unpublish}
+% Author 1, A.B.; Author 2, C. Title of Unpublished Work. \textit{Abbreviated Journal Name} year, \textit{phrase indicating stage of publication (submitted; accepted; in press)}.
+% % Reference 5
+% \bibitem[Author8(year)]{ref-url}
+% Title of Site. Available online: URL (accessed on Day Month Year).
+% % Reference 6
+% \bibitem[Author6(year)]{ref-proceeding}
+% Author 1, A.B.; Author 2, C.D.; Author 3, E.F. Title of presentation. In Proceedings of the Name of the Conference, Location of Conference, Country, Date of Conference (Day Month Year); Abstract Number (optional), Pagination (optional).
+% % Reference 7
+% \bibitem[Author7(year)]{ref-thesis}
+% Author 1, A.B. Title of Thesis. Level of Thesis, Degree-Granting University, Location of University, Date of Completion.
+% \end{thebibliography}
+% }
+
+% % Chicago format (Used for journal: arts, genealogy, histories, humanities, jintelligence, laws, literature, religions, risks, socsci)
+% \isChicagoStyle{%
+% \begin{thebibliography}{999}
+% % Reference 1
+% \bibitem[Aranceta-Bartrina(1999a)]{ref-journal}
+% Aranceta-Bartrina, Javier. 1999a. Title of the cited article. \textit{Journal Title} 6: 100--10.
+% % Reference 2
+% \bibitem[Aranceta-Bartrina(1999b)]{ref-book1}
+% Aranceta-Bartrina, Javier. 1999b. Title of the chapter. In \textit{Book Title}, 2nd ed. Edited by Editor 1 and Editor 2. Publication place: Publisher, vol. 3, pp. 54–96.
+% % Reference 3
+% \bibitem[Baranwal and Munteanu {[1921]}(1955)]{ref-book2}
+% Baranwal, Ajay K., and Costea Munteanu. 1955. \textit{Book Title}. Publication place: Publisher, pp. 154--96. First published 1921 (op-tional).
+% % Reference 4
+% \bibitem[Berry and Smith(1999)]{ref-thesis}
+% Berry, Evan, and Amy M. Smith. 1999. Title of Thesis. Level of Thesis, Degree-Granting University, City, Country. Identifi-cation information (if available).
+% % Reference 5
+% \bibitem[Cojocaru et al.(1999)]{ref-unpublish}
+% Cojocaru, Ludmila, Dragos Constatin Sanda, and Eun Kyeong Yun. 1999. Title of Unpublished Work. \textit{Journal Title}, phrase indicating stage of publication.
+% % Reference 6
+% \bibitem[Driver et al.(2000)]{ref-proceeding}
+% Driver, John P., Steffen Rohrs, and Sean Meighoo. 2000. Title of Presentation. In \textit{Title of the Collected Work} (if available). Paper presented at Name of the Conference, Location of Conference, Date of Conference.
+% % Reference 7
+% \bibitem[Harwood(2008)]{ref-url}
+% Harwood, John. 2008. Title of the cited article. Available online: URL (accessed on Day Month Year).
+% \end{thebibliography}
+% }{}
+
+% % APA format (Used for journal: admsci, behavsci, businesses, econometrics, economies, education, ejihpe, games, humans, ijfs, journalmedia, jrfm, languages, psycholint, publications, tourismhosp, youth)
+% \isAPAStyle{%
+% \begin{thebibliography}{999}
+% % Reference 1
+% \bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020a}}]{ref-journal}
+% Azikiwe, H., \& Bello, A. (2020a). Title of the cited article. \textit{Journal Title}, \textit{Volume}(Issue), 
+% Firstpage--Lastpage/Article Number.
+% % Reference 2
+% \bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020b}}]{ref-book1}
+% Azikiwe, H., \& Bello, A. (2020b). \textit{Book title}. Publisher Name.
+% % Reference 3
+% \bibitem[Davison(1623/2019)]{ref-book2}
+% Davison, T. E. (2019). Title of the book chapter. In A. A. Editor (Ed.), \textit{Title of the book: Subtitle} 
+% (pp. Firstpage--Lastpage). Publisher Name. (Original work published 1623) (Optional).
+% % Reference 4
+% \bibitem[Fistek et al.(2017)]{ref-proceeding}
+% Fistek, A., Jester, E., \& Sonnenberg, K. (2017, Month Day). Title of contribution [Type of contribution]. Conference Name, Conference City, Conference Country.
+% % Reference 5
+% \bibitem[Hutcheson(2012)]{ref-thesis}
+% Hutcheson, V. H. (2012). \textit{Title of the thesis} [XX Thesis, Name of Institution Awarding the Degree].
+% % Reference 6
+% \bibitem[Lippincott \& Poindexter(2019)]{ref-unpublish}
+% Lippincott, T., \& Poindexter, E. K. (2019). \textit{Title of the unpublished manuscript} [Unpublished manuscript/Manuscript in prepara-tion/Manuscript submitted for publication]. Department Name, Institution Name.
+% % Reference 7
+% \bibitem[Harwood(2008)]{ref-url}
+% Harwood, J. (2008). \textit{Title of the cited article}. Available online: URL (accessed on Day Month Year).
+% \end{thebibliography}
+% }{}
+
+% If authors have biography, please use the format below
+%\section*{Short Biography of Authors}
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author1.pdf}}}
+%{\textbf{Firstname Lastname} Biography of first author}
+%
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author2.jpg}}}
+%{\textbf{Firstname Lastname} Biography of second author}
+
+% For the MDPI journals use author-date citation, please follow the formatting guidelines on http://www.mdpi.com/authors/references
+% To cite two works by the same author: \citeauthor{ref-journal-1a} (\citeyear{ref-journal-1a}, \citeyear{ref-journal-1b}). This produces: Whittaker (1967, 1975)
+% To cite two works by the same author with specific pages: \citeauthor{ref-journal-3a} (\citeyear{ref-journal-3a}, p. 328; \citeyear{ref-journal-3b}, p.475). This produces: Wong (1999, p. 328; 2000, p. 475)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors’ response\\
+%Reviewer 2 comments and authors’ response\\
+%Reviewer 3 comments and authors’ response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\PublishersNote{}
+%\isPreprints{}{% This command is only used for ``preprints''.
+\end{adjustwidth}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+\end{document}
+

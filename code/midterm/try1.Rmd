@@ -1,0 +1,16 @@
+---
+title: "On minimum Bregman divergence estimation."
+author: "Mid-term presentation."
+date: "4th March, 2019."
+output:
+  ioslides_presentation:
+    incremental: yes
+    widescreen: yes
+    smaller: yes
+    self_contained: true
+    font-import: http://fonts.googleapis.com/css?family=Ubuntu
+    font-family: Ubuntu
+---
+
+# Introduction. 
+

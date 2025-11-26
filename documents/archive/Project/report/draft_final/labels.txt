@@ -1,0 +1,10 @@
+1: B(g, f)
+2: Bregman estimating equation.
+3. B and w functions
+4 DPD and estimating equation 
+5 ewd weight function
+6 b function for ewd
+7 ewd div
+8 ewd est eqn
+9 psi function
+10 theoretical est eqn

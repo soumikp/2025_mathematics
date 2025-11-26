@@ -1,0 +1,584 @@
+\documentclass[10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usetheme[subsectionpage=progressbar]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{mathrsfs}
+\usepackage{lipsum}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage[justification=centering]{caption}
+\usepackage{color, colortbl}
+\usepackage{booktabs}
+\usepackage[authoryear]{natbib}
+\usepackage[scale=2]{ccicons}
+\usepackage{xcolor}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+\setlength{\columnseprule}{1pt}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\newcolumntype{a}{>{\columncolor{LightCyan}}r}
+\newcolumntype{b}{>{\columncolor{lime}}r}
+
+\apptocmd{\frame}{}{\justifying}{}
+\metroset{block=fill}
+\setbeamercolor{progress bar}{fg=teal,bg=white}
+\setbeamercolor{palette primary}{fg=teal,bg=black}
+\setbeamercolor{structure}{fg=teal,bg=black}
+
+
+\title{On minimum Bregman divergence estimation.}
+\subtitle{End-term presentation.}
+% \date{\today}
+
+\date{}
+\author{Soumik Purkayastha (MS 1706). \\ Guide: Professor A. Basu.}
+\institute{Indian Statistical Institute.}
+% \titlegraphic{\hfill\includegraphics[height=1.5cm]{logo.pdf}}
+
+\begin{document}
+\bibliographystyle{plainnat}
+\maketitle
+
+\begin{frame}{Table of contents}
+  \setbeamertemplate{section in toc}[subsections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Summary of previous work.}
+\begin{frame}[fragile]{Summary of previous work (i)}
+\justifying
+
+\begin{equation}
+{D_{B}(g,f)=\int_x [B(g(x))-B(f(x))- (g(x)-f(x))B\ '(f(x))]dx}.
+\end{equation}
+\begin{center}
+  \textbf{\textcolor{teal}{Aim: Estimate $\theta_g$ by minimising a data-based estimate of some `divergence' between $f_\theta$ and $g$}}
+\end{center}
+Data: $X_1, \ldots, X_n$ from ${G}$ (density $g$). 
+
+We model data by using $\mathscr{F}_\theta$, $\theta \in \Theta$ (density $f_\theta$).
+\begin{equation}
+\theta_g =  \underset{\theta \in \Theta}{\mathrm{argmin}}\  D_{B}(g,f_{\theta})
+\end{equation}
+\begin{equation}
+\hat{\theta}_n = \underset{\theta \in \Theta}{\mathrm{argmin}} \int_x [f_\theta(x)B'(f_\theta(x))-B(f_\theta(x))]dx - \int_x B'(f_\theta(x))d\hat{G}_n(x).
+\end{equation}
+\end{frame}
+
+\begin{frame}[fragile]{Summary of previous work (ii)}
+\justifying
+\begin{equation}
+ n^{-1} \sum_{i=1}^{n} u_\theta(X_i) B''(f_\theta(X_i))f_\theta(X_i) = \int u_\theta(x)  B''(f_\theta(x)) f_\theta^2(x) dx.
+\end{equation}
+\begin{center}
+  \textbf{\textcolor{teal}{Note: similarity of this estimating equation with that of weighted likelihood method.}}
+\end{center}
+\begin{equation}
+ n^{-1} \sum_{i=1}^{n} u_\theta(X_i) w_\theta(X_i) = \int u_\theta(x) w_\theta(x) f_\theta(x) dx.
+\end{equation}
+\begin{center}
+  \textbf{\textcolor{teal}{(5) $\implies$ estimating eqn. leading to an M-estimator $\implies$ asymptotic properties, influence curve formulation.}}
+\end{center}
+\begin{equation}
+ B''(t) \times t = w(t).
+\end{equation}
+\end{frame}
+
+\begin{frame}[fragile]{Summary of previous work (iii)}
+\justifying
+DPD($\alpha$)
+\begin{enumerate}
+  \item $w(t) = t^\alpha, \quad 0 \leq \alpha \leq 1.$
+  \item $B(t) = \frac{t^{1+\alpha}- t}{\alpha}$
+  \item $w$ function is unbounded.
+\end{enumerate}
+EWD($\beta$)
+\begin{enumerate}
+  \item $w(t) = 1 - \exp(-t/\beta), \quad 0 \leq \beta.$
+  \item \textcolor[rgb]{1.00,0.00,0.00}{$B(t)  = -t + \gamma t + \beta  
+        - \beta \exp(-t/\beta) 
+        + t \Gamma(0, t/\beta) 
+        + t\log(t/\beta)$}
+  \item $w$ function is bounded.
+\end{enumerate}
+\begin{center}
+  \textbf{\textcolor{teal}{Basis for comparison in case of simulated data: $$n \times AVAR(MDPDE(\alpha)) \approx n \times AVAR(MEWDE(\beta))$$}}
+\end{center}
+\end{frame}
+
+\section{Estimation for independent and homogeneous data.}
+\begin{frame}[fragile]{Simulation results (i.a).}
+\begin{center}
+\begin{small}
+\begin{table}
+\centering
+\begin{center}
+  \caption{$n \times$ MSE's of MLE, MDPDE and MEWDE for $(1-\epsilon)N(0,1) + \epsilon N(\theta_c, 1)$ model. \\$n=100$ and $nrep=1000$.}
+\end{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|r|}{$\theta_c \ \rightarrow$} & \multicolumn{4}{c|}{3} & \multicolumn{3}{c|}{6} \\   \hline
+\multicolumn{2}{|r|}{$\epsilon \ \rightarrow$} & 0.0 & 0.05 & 0.10 & 0.20 & 0.05 & 0.10 & 0.20 \\    \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{MLE} &  \textcolor{red}{1.010} & 4.012 & 14.961 & 55.913 & 12.936 & 55.913 & 218 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.43018)} & 1.136 & 1.509 & 2.803 & 9.191 & 1.219 & 1.280 & 1.456 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(0.0625)} & 1.140 & \textcolor{red}{1.430} & 2.268 & 6.191 & \textcolor{red}{1.218} & \textcolor{red}{1.272} & \textcolor{red}{1.423} \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.74187)} & 1.329 & 1.546 & 2.150 & 4.642 & 1.401 & 1.459 & 1.625 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(0.25)} & 1.331 & 1.528 & \textcolor{red}{2.056} & 4.125 & 1.397 & 1.460 & 1.623 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.97937)} & 1.502 & 1.680 & 2.127 & 3.723 & 1.570 & 1.636 & 1.815 \\   \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(4)} & 1.502 & 1.678 & 2.122 & 3.700 & 1.570 & 1.636 & 1.815 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.99477)} & 1.514 & 1.690 & 2.130 & 3.691 & 1.582 & 1.648 & 1.828 \\   \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(16)} & 1.514 & 1.690 & 2.129 & \textcolor{red}{3.685} & 1.582 & 1.648 & 1.828 \\   \hline
+\end{tabular}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation results (i.b).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img5.png}
+  \caption{Behaviour of MSE of MEWDE($\beta$) for pure data.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation results (i.c).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img6.png}
+  \caption{Behaviour of MSE of MEWDE($\beta$) for contaminated data.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation results (ii).}
+\begin{center}
+\begin{small}
+\begin{table}
+\centering
+\begin{center}
+  \caption{$n \times$ MSE's of MLE, MDPDE and MEWDE for $(1-\epsilon)N(0,1) + \epsilon N(0, {\sigma_c}^2)$ model. \\$n=100$ and $nrep=1000$.}
+\end{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|r|}{$\sigma_c$:} & \multicolumn{4}{c|}{2} & \multicolumn{3}{c|}{3} \\ \hline
+\multicolumn{2}{|r|}{$\epsilon$:} & 0.0 & 0.05 & 0.10 & 0.20 & 0.05 & 0.10 & 0.20 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{MLE} & \textcolor{red}{0.476} & 1.494 & 3.755 & 11.439 & 5.848 & 19.249 & 58.034 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.5512)} & 0.675 & 0.915 & 1.300 & 3.435 & 0.982 & 1.676 & 5.540 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(0.0625)} & 0.680 & \textcolor{red}{0.895} & \textcolor{red}{1.205} & 3.037 & \textcolor{red}{0.929} & \textcolor{red}{1.437} & \textcolor{red}{4.232} \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.7989)} & 0.793 & 1.014 & 1.341 & 3.134 & 1.083 & 1.665 & 4.766 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(0.25)} & 0.794 & 1.009 & 1.315 & \textcolor{red}{3.016} & 1.069 & 1.604 & 4.438 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.9376)} & 0.852 & 1.070 & 1.389 & 3.104 & 1.144 & 1.717 & 4.717 \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(1)} & 0.852 & 1.069 & 1.383 & 3.077 & 1.141 & 1.705 & 4.648 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.9835)} & 0.87 & 1.088 & 1.405 & 3.105 & 1.164 & 1.738 & 4.727 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(4)} & 0.87 & 1.088 & 1.404 & 3.099 & 1.163 & 1.735 & 4.711 \\ \hline
+\end{tabular}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{{\em Drosophila} results.}
+\begin{center}
+\begin{small}
+\begin{table}[h]
+\centering
+\caption{Frequencies for Drosophila data using MLE, MDPDEs and MEWDEs}
+
+\begin{tabular}{lcccccccc}
+\toprule
+Count & 0 &1 & 2&3& 5 & $\geq 5$ & $\hat{\lambda}$\\
+\midrule
+\addlinespace[0.2cm]
+Observations  & 23 & 7 & 3 & 0 &0 & 1 (91) & -- \\
+\midrule
+\addlinespace[0.2cm]
+Fits with $\hat{\lambda}_{\text{MLE}}$ & $1.596$ & $4.882$ & $7.467$ & $7.613$ & $5.822$ & $6.620$ & $3.059$ \\ \midrule
+$\hat{\lambda}_{DPD(0.001)}$ & $2.775$ & $6.954$ & $8.712$ & $7.276$ & $4.558$ & $3.725$ & $2.506$ \\
+$\hat{\lambda}_{EWD(0.001)}$ & $22.894$ & $9.055$ & $1.791$ & $0.236$ & $0.023$ & $0.002$ & $0.396$ \\ \midrule
+$\hat{\lambda}_{DPD(0.01)}$ & $21.743$ & $9.721$ & $2.173$ & $0.324$ & $0.036$ & $0.003$ & $0.447$ \\ \rowcolor{lime}
+$\hat{\lambda}_{EWD(0.01)}$ & $22.803$ & $9.109$ & $1.820$ & $0.242$ & $0.024$ & $0.002$ & $0.399$ \\ \midrule \rowcolor{lime}
+$\hat{\lambda}_{DPD(0.25)}$ & $23.116$ & $8.919$ & $1.721$ & $0.221$ & $0.021$ & $0.002$ & $0.386$ \\
+$\hat{\lambda}_{EWD(0.25)}$ & $23.712$ & $8.545$ & $1.540$ & $0.185$ & $0.017$ & $0.001$ & $0.360$ \\ \midrule
+$\hat{\lambda}_{L_2}$ & $23.609$ & $8.611$ & $1.570$ & $0.191$ & $0.017$ & $0.001$ & $0.365$ \\ \midrule
+\addlinespace[0.2cm] \rowcolor{LightCyan}
+MLE + D  & $22.93$ & $9.03$ & $1.78$ & $0.23$ &$0.02$ & $0$ & $0.39$ \\
+\bottomrule
+\end{tabular}
+\label{tab:tab7}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Simulation results (iii).}
+\begin{center}
+\begin{small}
+\begin{table}
+\centering
+\begin{center}
+  \caption{$n \times$ MSE's of MLE, MDPDE and MEWDE for \\$(1-\epsilon)E(1) + \epsilon E(\theta_c)$ model. \\$n=100$ and $nrep=1000$.}
+\end{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|r|}{$\theta_c$:} & \multicolumn{4}{c|}{3} & \multicolumn{3}{c|}{6} \\ \hline
+\multicolumn{2}{|r|}{$\epsilon$:} & 0.0 & 0.05 & 0.10 & 0.20 & 0.05 & 0.10 & 0.20 \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{MLE} & \textcolor{red}{$0.962$} & $2.423$ & $5.622$ & $18.909$ & $9.415$ & $30.086$ & $109.647$ \\\hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.087)} & $0.999$ & $1.827$ & $3.827$ & $13.570$ & $3.652$ & $11.400$ & $54.781$ \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(1/1024)} &$0.996$ & $1.696$ & $3.368$ & $12.251$ & $2.247$ & $5.562$ & $30.391$ \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.229)} & $1.123$ & $1.624$ & $2.790$ & $9.118$ & $2.154$ & $4.489$ & $20.571$ \\\hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(1/64)} & $1.175$ & \textcolor{red}{$1.571$} & \textcolor{red}{$2.386$} & $7.145$ & \textcolor{red}{$1.718$} & \textcolor{red}{$2.704$} & $9.274$ \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{DPD(0.521)} & $1.465$ & $1.808$ & $2.558$ & $6.595$ & $2.090$ & $3.028$ & $9.486$ \\ \hline
+\rowcolor{LightCyan}
+\multicolumn{2}{|l|}{EWD(1/4)} & $1.607$ & $1.924$ & $2.580$ & \textcolor{red}{$6.099$} & $2.182$ & $2.928$ & \textcolor{red}{$8.049$} \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{DPD(0.952)} & $1.904$ & $2.211$ & $2.939$ & $6.466$ & $2.525$ & $3.368$ & $8.996$ \\ \hline
+\rowcolor{lime}
+\multicolumn{2}{|l|}{EWD(4)} & $1.906$ & $2.213$ & $2.942$ & $6.464$ & $2.531$ & $3.374$ & $9.001$ \\ \hline
+\end{tabular}
+\end{table}
+\end{small}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{`Telephone line faults' results (i).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img7.png}
+  \caption{Kernel density estimate and different MDPDE based normal fits for the data.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{`Telephone line faults' results (ii).}
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img8.png}
+  \caption{Kernel density estimate and different MEWDE based normal fits for the data.}
+\end{figure}
+\end{frame}
+
+\section{Estimation for independent and non-homogeneous data.}
+\begin{frame}[fragile]{Introduction.}
+Data $Y_1,\ldots, Y_n$ are independent; $Y_i \sim g_i$ ($g_i$ are possibly different densities).
+We want to model $g_i$ by $\mathscr{F}_{i,\theta} = \{f_i(\cdot; \theta) \mid \theta \in \Omega\}$ for all $i = 1, 2,\ldots$.
+
+\begin{enumerate}
+  \item \textcolor{red}{`True` distributions are possibly different}.
+  \item The family we use to model said distributions share the same $\theta$.
+  \item Aim: estimate $\theta$ by minimizing the EWD between the data and the model -- exactly what we did before.
+  \item Let $d_{\beta}(\hat{g}_i(\cdot), f_{i}(\cdot; \theta))$ denotes the EWD between the \textcolor{red}{density estimate for the $i-th$ data point} and the associated model density. We minimize:
+      \begin{equation}
+        n^{-1} \sum_{i=1}^n d_{\beta}(\hat{g}_i(\cdot), f_{i}(\cdot; \theta))
+      \end{equation}
+\end{enumerate}
+We use the approach given by \cite{ghosh2013}: \textcolor{red}{In the presence of only one data point $Y_i$ from density $g_i$, the best possible density estimate of $g_i$ is the (degenerate) density which puts the entire mass on $Y_i$.}
+\end{frame}
+
+\begin{frame}[fragile]{Application to normal linear regression.}
+\begin{equation*}
+y_i = x^{T}_i\gamma + \epsilon_i, \quad i= 1, 2, \ldots
+\end{equation*}
+\begin{enumerate}
+  \item $\epsilon_i$’s are i.i.d. normal variables with mean zero and variance $\sigma^2$.
+  \item $x^T_i = (x_{i,1}, x_{i,2}, \ldots, x_{i,p})$ is the (fixed) regressor associated with the $i-th$ observation $y_i$.
+  \item $\gamma = (\gamma_1,\ldots, \gamma_p)^T$ represents the regression coefficients.
+  \item $y_i$’s are independent but not identically distributed.
+  \item The MEWDEs of $\theta = (\gamma^T, \sigma)^T$ can be obtained by minimizing the expression in (7).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Hertzsprung Russell Star Cluster results (i).}
+\begin{center}
+\begin{tiny}
+\begin{table}[h]
+\centering
+\caption{$\hat{\theta}$ for Hertzsprung-Russell dataset using MDPDE} 
+\begin{tabular}{lrrrrraab}
+\toprule
+$\alpha$ & $0$ & $0.010$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$  & MLE + D\\ \midrule
+$\hat{\beta}_0$ & $6.793$ & $6.796$ & $6.803$ & $6.816$ & $-5.797$ & $-8.027$ & $-8.405$ & $-8.208$ \\
+$\hat{\beta}_1$ & $-0.413$ & $-0.414$ & $-0.415$ & $-0.417$ & $2.440$ & $2.943$ & $3.062$  & $2.984$\\
+$\hat{\sigma}$ & $0.565$ & $0.554$ & $0.560$ & $0.566$ & $0.405$ & $0.393$ & $0.392$ & $0.379$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{$\hat{\theta}$ for Hertzsprung-Russell dataset using MEWDE}
+\begin{tabular}{lrraarrrb}
+\toprule
+$\beta$ & $0$ & $0.010$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ & MLE + D\\ \midrule
+$\hat{\beta}_0$  & $6.793$ & $6.795$ & $-8.236$ & $-8.395$ & $-8.537$ & $-8.408$ & $-8.373$ & $-8.208$ \\
+$\hat{\beta}_1$ & $-0.413$ & $-0.414$ & $2.988$ & $3.024$ & $3.057$ & $3.014$ & $2.993$ & $2.984$\\
+$\hat{\sigma}$ & $0.565$ & $0.561$ & $0.355$ & $0.359$ & $0.376$ & $0.213$ & $0.123$ & $0.379$ \\ \bottomrule
+\end{tabular}
+\end{table}
+\end{tiny}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Hertzsprung Russell Star Cluster results (ii).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img9.png}
+  \caption{Data-points and fitted regression lines for star cluster data using Least Square and MDPDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Hertzsprung Russell Star Cluster results (iii).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img10.png}
+  \caption{Data-points and fitted regression lines for star cluster data using Least Square and MEWDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Belgium phone data results (i).}
+\begin{center}
+\begin{tiny}
+\begin{table}[h]
+\centering
+\caption{$\hat{\theta}$ for Belgium phone dataset using MDPDE.}
+\begin{tabular}{lrrrraab}
+\toprule
+$\alpha$ & $0$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$ & MLE + D\\ \midrule
+$\hat{\beta}_0$ & $-26.01$ & $-25.53$ & $-24.94$ & $-21.97$ & $-5.260$ & $-5.360$ & $-5.164$ \\
+$\hat{\beta}_1$ &  $0.500$ & $0.500$ & $0.480$ & $0.430$ & $0.110$ & $0.110$ & $0.108$\\
+$\hat{\sigma}$ & $5.380$ & $5.400$ & $5.410$ & $5.290$ & $0.110$ & $0.120$ & $0.097$\\ \bottomrule
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{$\hat{\theta}$ for Belgium phone dataset using MEWDE.}
+\begin{tabular}{lraaarrb}
+\toprule
+$\beta$ & $0$ & $0.050$ & $0.100$ & $0.250$ & $0.500$ & $1$  & MLE + D\\ \midrule
+$\hat{\beta}_0$ & $-26.010$ & $-5.180$ & $-5.160$ & $-5.140$ & $-5.040$ & $-5.660$ & $-5.164$  \\
+$\hat{\beta}_1$ & $0.500$ & $0.110$ & $0.110$ & $0.110$ & $0.110$ & $0.120$ & $0.108$\\
+$\hat{\sigma}$ & $5.380$ & $0.090$ & $0.090$ & $0.090$ & $0.080$ & $0.060$ &$0.097$\\ \bottomrule
+\hline
+\end{tabular}
+\end{table}
+\end{tiny}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Belgium phone data results (ii).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img11.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium Telephone Call data
+using Least Squares and MDPDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Belgium phone data results (iii).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img12.png}
+  \caption{Plots of the data-points and fitted regression lines for Belgium Telephone Call data
+using Least Squares and MEWDE.}
+\end{figure}
+\end{frame}
+
+
+
+\section{Estimation for independent censored data.}
+\begin{frame}[fragile]{Introduction.}
+\justifying
+\begin{enumerate}
+  \item  Cohort of $n$ individuals is followed until a certain specific event is observed.
+  \item Semi-parametric methods exist to deal with such data. 
+  \item Parametric approaches are more efficient \textcolor{red}{if the specified parametric form is valid.}
+  \item Robust methods which discount the effects of contamination and  model mis-specification can serve an important role to overcome both  \textcolor{red}{efficient but non-robust classical parametric methods} and the \textcolor{red}{somewhat inefficient semi-parametric approaches} provided they are reasonably efficient at the model.
+\end{enumerate}
+Two important references for this section are \cite{basu2006} and \cite{wang1999}.
+\end{frame}
+
+\begin{frame}[fragile]{Methodology.}
+\justifying
+\begin{equation}
+\hat{\theta}_n = \underset{\theta \in \Theta}{\mathrm{argmin}} \int_x [f_\theta(x)B'(f_\theta(x))-B(f_\theta(x))]dx - \int_x B'(f_\theta(x))d\hat{G}_n(x).
+\end{equation}
+\textcolor{red}{Instead of using the regular empirical distribution function, we use $$\hat{G}_n (x) = 1 - \hat{S}_n(x)$$ where $\hat{S}_n(x)$ is the Kaplan-Meier estimator we get from the survival data $\{(Y_i, \delta_i)\}_{i=1}^{n}$, where $Y_i$ is the observed time to event and $\delta_i$ is the censoring status of the $i$'th observation.}
+
+Often, if the largest observation(s) is(are) censored,
+it is convenient to artificially complete
+$\hat{S}_n(x)$ by distributing the leftover mass equally among all the censored
+observations greater than the largest observed failure. We follow this convention as well. 
+\end{frame}
+
+\begin{frame}[fragile]{\cite{efron1988}'s chemotherapy data (i).}
+\justifying
+\begin{enumerate}
+\item Compares radiation
+therapy alone (arm A) and radiation therapy and chemotherapy (arm B) for the treatment of head and neck
+cancer.
+\item 51 patients in arm A; 9 were lost to censoring.
+\item 45 patients in arm B; 14 were lost to censoring.
+\end{enumerate}
+\cite{basu2006} fits a Weibull mixture model to the data using two Weibull distributions, by the maximum likelihood estimation method. The results are presented below. 
+\textcolor{teal}{$$\text{Arm A: }0.82 \times \text{Wb(}241.53, 1.47\text{)} + 0.18 \times \text{Wb(}1428.11, 9.17\text{)}$$}
+\textcolor{teal}{$$\text{Arm B: }0.35 \times \text{Wb(}156, 4.08\text{)} + 0.65 \times \text{Wb(}1800, 0.90\text{)}.$$}
+We explore if we can get to at least one of these components (for both the arms of the study) by making use of our MDPDE and MEWDE methods. 
+\end{frame}
+
+\begin{frame}[fragile]{Efron's chemotherapy data (ii).}
+\begin{tiny}
+\begin{center}
+\begin{equation*}
+\begin{aligned}
+\text{Arm A: }&0.82 \times \text{Wb(}241.53, 1.47\text{)} + 0.18 \times \text{Wb(}1428.11, 9.17\text{)}\\
+\text{Arm B: }&0.35 \times \text{Wb(}156, 4.08\text{)} + 0.65 \times \text{Wb(}1800, 0.90\text{)}.
+\end{aligned}
+\end{equation*}
+{Table 16. Analysis of Efron data assuming Weibull model: Arms A and B.\\}
+{a: Using MDPDE process.}\quad\quad\quad\quad\quad\quad\quad\quad{b: Using MEWDE process.\\}
+\begin{tabular}{lccc}
+\toprule
+\multirow{2}{*}{Arm} &
+\multirow{2}{*}{$\alpha$} & \multicolumn{2}{c}{Estimates} \\
+                            \cmidrule{3-4} & & $\hat{a}$ & $\hat{b}$\\
+                            \midrule
+\multirow{8}{*}{A} & MLE &399.24& 0.91\\
+& 0.001 &418.18& 0.98\\
+& 0.100 &412.72& 0.99\\
+& 0.250 &395.31& 1.02\\
+& 0.500 &321.90 &1.16\\  \rowcolor{LightCyan}
+& $ L_2$ &249.47& 1.47\\
+\midrule
+\multirow{8}{*}{B} &
+MLE &925.45 &0.76\\
+&0.001 &789.23 &0.91\\
+&0.100 &791.81 &0.90\\ 
+&0.250 &785.13 &0.90\\ 
+&0.500 &726.72 &0.93\\ 
+&$ L_2$& 343.07 &1.31\\
+\bottomrule
+\end{tabular}
+\quad\quad\quad
+%{Table 10.b. MDPDE based analysis of Efron data assuming Weibull model:Arms A and B.}
+\begin{tabular}{lccc}
+\toprule
+\multirow{2}{*}{Arm} &
+\multirow{2}{*}{$\beta$} & \multicolumn{2}{c}{Estimates} \\
+                            \cmidrule{3-4} & & $\hat{a}$ & $\hat{b}$\\
+                            \midrule
+
+\multirow{8}{*}{A} &
+MLE &399.24& 0.91\\
+&0.0001	&	380.16 &  0.99\\
+&0.001	&	253.05  & 1.41\\ \rowcolor{LightCyan}
+&0.016	&	250.06 &  1.46\\ \rowcolor{LightCyan}
+&0.062	&	248.73  & 1.47\\ \rowcolor{LightCyan}
+&$\sim L_2$	&	247.84  & 1.48\\ 
+\midrule
+\multirow{8}{*}{B} &
+MLE &925.45 &0.76\\
+&0.0001	&	653.25 &  0.91\\
+&0.001	&	332.58  & 1.31\\ \rowcolor{lime}
+&0.004	&	1885.30 &   5.74\\ \rowcolor{lime}
+&0.016	&	1868.04  &  6.41\\ 
+&$\sim L_2$	&	2154.50  & 15.64\\ 
+\bottomrule
+\end{tabular}
+\end{center}
+\end{tiny}
+\end{frame}
+
+\begin{frame}[fragile]{Efron's chemotherapy data (iii).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img13.png}
+  \caption{Various density estimates for Arm A of the
+Efron (1988) data using MLE and MDPDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Efron's chemotherapy data (iv).}
+\begin{figure}
+  \centering
+\includegraphics[height=7cm, width=8cm]{img14.png}
+  \caption{Various density estimates for Arm A of the
+Efron (1988) data using MLE and MEWDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Efron's chemotherapy data (v).}
+\begin{figure}
+  \centering
+  \includegraphics[height=7cm, width=8cm]{img15.png}
+  \caption{Various density estimates for Arm B of the
+Efron (1988) data using MLE and MDPDE.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Efron's chemotherapy data (vi).}
+\begin{figure}
+  \centering
+\includegraphics[height=7cm, width=8cm]{img16.png}
+  \caption{Various density estimates for Arm B of the
+Efron (1988) data using MLE and MEWDE.}
+\end{figure}
+\end{frame}
+
+
+
+
+\section{Conclusion.}
+\begin{frame}[fragile]{Summary of work done.}
+\begin{enumerate}
+  \item Introduction to minimum Bregman divergence estimation.
+  \item Development of minimum EWD estimation
+    \begin{enumerate}
+      \item EWD: $B$ function from a weight function $w$
+      \item Recognising MEWDE as an M-estimator. 
+      \item Influence function and asymptotic properties. 
+    \end{enumerate} 
+  \item Independent and homogeneous data -- simulation studies and modeling real data. 
+  \item Independent and non-homogeneous data -- simulation studies and modeling real data. 
+  \item Independent and censored data -- simulation studies (included in report) and modeling real data. 
+\end{enumerate}
+\end{frame}
+\begin{frame}[allowframebreaks]
+  \bibliography{demo}
+  \bibliographystyle{abbrv}
+\end{frame}
+
+
+
+\end{document} 

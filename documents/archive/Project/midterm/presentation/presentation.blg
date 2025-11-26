@@ -1,0 +1,8 @@
+This is BibTeX, Version 0.99dThe top-level auxiliary file: presentation.aux
+The style file: plainnat.bst
+Illegal, another \bibstyle command---line 158 of file presentation.aux
+ : \bibstyle
+ :          {abbrv}
+I'm skipping whatever remains of this command
+Database file #1: demo.bib
+(There was 1 error message)

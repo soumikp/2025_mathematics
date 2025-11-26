@@ -1,0 +1,25 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Basu et~al.(1998)Basu, Harris, Hjort, and Jones]{basu1998}
+Basu, A., Harris, I.~R., Hjort, N.~L., and Jones, M.
+\newblock Robust and efficient estimation by minimising a density power
+  divergence.
+\newblock \emph{Biometrika}, 85\penalty0 (3):\penalty0 549--559, 1998.
+
+\bibitem[Basu et~al.(2011)Basu, Shioya, and Park]{basu2011}
+Basu, A., Shioya, H., and Park, C.
+\newblock \emph{{Statistical Inference: The Minimum Distance Approach}}.
+\newblock Chapman and Hall/CRC, 2011.
+
+\bibitem[Beran(1977)]{beran1977}
+Beran, R.
+\newblock Minimum {Hellinger} distance estimates for parametric models.
+\newblock \emph{The Annals of Statistics}, 5\penalty0 (3):\penalty0 445--463,
+  1977.
+
+\end{thebibliography}

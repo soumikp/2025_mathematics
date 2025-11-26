@@ -1,0 +1,30 @@
+\BOOKMARK [1][-]{section.1}{Introduction}{}% 1
+\BOOKMARK [1][-]{section.2}{The exponentially weighted divergence}{}% 2
+\BOOKMARK [1][-]{section.3}{Properties}{}% 3
+\BOOKMARK [2][-]{subsection.3.1}{Link with M-estimation}{section.3}% 4
+\BOOKMARK [2][-]{subsection.3.2}{Asymptotic properties}{section.3}% 5
+\BOOKMARK [2][-]{subsection.3.3}{Influence function and standard error.}{section.3}% 6
+\BOOKMARK [1][-]{section.4}{Estimation for independent and identically distributed data}{}% 7
+\BOOKMARK [2][-]{subsection.4.1}{Introduction}{section.4}% 8
+\BOOKMARK [2][-]{subsection.4.2}{Simulation scheme}{section.4}% 9
+\BOOKMARK [2][-]{subsection.4.3}{Simulation study: mean of univariate normal}{section.4}% 10
+\BOOKMARK [2][-]{subsection.4.4}{Simulation study: std. dev. of univariate normal}{section.4}% 11
+\BOOKMARK [2][-]{subsection.4.5}{Simulation study: mean of exponential}{section.4}% 12
+\BOOKMARK [2][-]{subsection.4.6}{Modeling real life data: Shoshoni rectangles}{section.4}% 13
+\BOOKMARK [2][-]{subsection.4.7}{Modeling real life data: Drosophila data}{section.4}% 14
+\BOOKMARK [2][-]{subsection.4.8}{Tuning parameter selection}{section.4}% 15
+\BOOKMARK [1][-]{section.5}{Estimation for independent and non-homogeneous data}{}% 16
+\BOOKMARK [2][-]{subsection.5.1}{Introduction}{section.5}% 17
+\BOOKMARK [2][-]{subsection.5.2}{Asymptotic properties.}{section.5}% 18
+\BOOKMARK [2][-]{subsection.5.3}{Application: Normal linear regression}{section.5}% 19
+\BOOKMARK [3][-]{subsubsection.5.3.1}{Simple linear regression: Rock data}{subsection.5.3}% 20
+\BOOKMARK [3][-]{subsubsection.5.3.2}{Other examples of simple linear regression}{subsection.5.3}% 21
+\BOOKMARK [3][-]{subsubsection.5.3.3}{Multiple linear regression: Stackloss data}{subsection.5.3}% 22
+\BOOKMARK [2][-]{subsection.5.4}{Tuning parameter selection}{section.5}% 23
+\BOOKMARK [1][-]{section.6}{Concluding remarks}{}% 24
+\BOOKMARK [1][-]{appendix.A}{The B function of EWD\(\)}{}% 25
+\BOOKMARK [1][-]{appendix.B}{A sketch of a proof of Theorem 3.1}{}% 26
+\BOOKMARK [1][-]{appendix.C}{Some more examples of simple linear regression}{}% 27
+\BOOKMARK [2][-]{subsubsection.C.0.1}{Hertzsprung-Russell Star Cluster data}{appendix.C}% 28
+\BOOKMARK [3][-]{subsubsection.C.0.2}{Belgium Telephone data}{subsubsection.C.0.1}% 29
+\BOOKMARK [1][-]{section*.30}{References}{}% 30

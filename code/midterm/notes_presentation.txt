@@ -1,0 +1,8 @@
+slide  3: beran: efficiency+robustness. introduced is not the right word here. 
+slide  4: an alternative method was provided/robust, although somewhat.
+slide 12: mdpde context not clear. 
+slide 20: this is a modified form of the ...
+slide 25: say this, don't include the slide. 
+slide 27: n = 150, nrep = 1000 must be mentioned. 
+slide 28: Say something like: it may be noted that ...... as contamination increases, despite at-model inefficiency, we are moving towards L2 divergence to get good estimator. 
+slide 37: look for other betas in 0.375-0.395 range/ 

@@ -1,0 +1,265 @@
+---
+title: "Midterm Report"
+author: "Soumik Purkayastha"
+date: "31 January 2019"
+output: html_document
+runtime: shiny
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+This R Markdown document is made interactive using Shiny. Unlike the more traditional workflow of creating static reports, you can now create documents that allow your readers to change the assumptions underlying your analysis and see the results immediately. 
+
+To learn more, see [Interactive Documents](http://rmarkdown.rstudio.com/authoring_shiny.html).
+
+## Inputs and Outputs
+
+You can embed Shiny inputs and outputs in your document. Outputs are automatically updated whenever inputs change.  This demonstrates how a standard R plot can be made interactive by wrapping it in the Shiny `renderPlot` function. The `selectInput` and `sliderInput` functions create the input widgets used to drive the plot.
+
+```{r tabsets, echo=FALSE}
+#
+# This is a Shiny web application. You can run the application by clicking
+# the 'Run App' button above.
+#
+# Find out more about building applications with Shiny here:
+#
+#    http://shiny.rstudio.com/
+#
+
+library(shiny)
+
+shinyApp(
+ui = fluidPage(
+  # Application title
+  titlePanel(paste("Normal model with contaminated mean - comparing estimators.")),
+  
+  # Sidebar with a slider input for number of bins 
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput("n", label = "Observations in each sample:", 
+                  min = 100, max=1000, 
+                  value =100, step=100), 
+      
+      sliderInput("nrep", label = "Number of samples:", 
+                  min = 1000, max=10000, 
+                  value =1000, step=1000),
+      
+      numericInput("tune", label = "Tuning parameter for EWD",  
+                   value =0.3),
+      
+      numericInput("mean", label = "Mean of contaminating distribution.", 
+                   value = 5),
+      
+      sliderInput("eps", label = "Amount of contamination:", min = 0, max=0.5, 
+                  value =0.2, step=0.05),
+      
+      
+      submitButton("Submit"), width=4
+    ),
+    
+    # Show a plot of the generated distribution
+    mainPanel(
+      tableOutput("m"),
+      plotOutput("p")
+      
+    )
+  )
+),
+
+# Define server logic required to draw a histogram
+server = function(input, output) {
+   
+  
+  #### weight functions ####
+##ewd.weight##
+ewd.weight.base<-function(x, tune){return(1-exp(-x/tune))}
+ewd.weight<-function(x, tune){return(sapply(x, ewd.weight.base, tune=tune))}
+##dpd.weight##
+dpd.weight.base<-function(x, tune){return(x^tune)}
+dpd.weight<-function(x, tune){return(sapply(x, dpd.weight.base, tune=tune))}
+##mle.weight##
+mle.weight.base<-function(x){return(1)}
+mle.weight<-function(x){return(sapply(x, mle.weight.base))}
+##l2.weight##
+l2.weight.base<-function(x){return(x)}
+l2.weight<-function(x){return(sapply(x, l2.weight.base))}
+
+
+  #### avar functions ####
+##ewd.avar##
+tune.avar.ewd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+##dpd.avar##
+tune.avar.dpd<-function(tune){
+  k.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)^(2)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j.func<-function(x, k){
+    (x^2)*(dnorm(x)^k)*dnorm(x)
+    #(x^2)*dnorm(x)
+  }
+  
+  j<-integrate(j.func, k=tune, -Inf, Inf)$value
+  k<-integrate(k.func, k=tune, -Inf, Inf)$value
+  return(k/(j*j))
+}
+##dpd.ewd.link
+dpd.ewd.link<-function(ewd.tune){
+  tune.avar.ewd<-function(tune){
+    k.func<-function(x, k){
+      (x^2)*(1-exp(-dnorm(x)/k))^(2)*dnorm(x)
+      #(x^2)*dnorm(x)
+    }
+    
+    j.func<-function(x, k){
+      (x^2)*(1-exp(-dnorm(x)/k))*dnorm(x)
+      #(x^2)*dnorm(x)
+    }
+    
+    j<-integrate(j.func, k=tune, -Inf, Inf)$value
+    k<-integrate(k.func, k=tune, -Inf, Inf)$value
+    return(k/(j*j))
+  }
+  
+  ewd.var<-tune.avar.ewd(ewd.tune)
+  
+  tune.avar.dpd<-function(tune){return((1+(tune^2)/(1+2*tune))^1.5)}
+  
+  best.fit.tune<-function(tune){return(abs(tune.avar.dpd(tune) - ewd.var))}
+  
+  alpha<-seq(0, 1, 0.00001)
+  alpha.fits<-sapply(alpha, best.fit.tune)
+  
+  return(alpha[which.min(alpha.fits)])
+}
+
+  #### estimators ####
+##ewd.finder##
+model.ewd <- function(x, data, tune){
+  #estimating equation
+  c1.samp<-mean(((data-x[1]))*ewd.weight(dnorm(data-x[1]), tune=tune))
+  c1.pop.help<-function(t){
+    ((t-x[1]))*
+      ewd.weight(dnorm(t-x[1]), tune=tune)*
+      dnorm(t-x[1],1)
+  }
+  c1.pop<-integrate(c1.pop.help, -Inf, Inf)$value
+  c1<-c1.samp#-c1.pop
+  return(abs(c1))
+}
+estim.ewd<-function(data, tune){
+  return(optimise(f = model.ewd,
+                  interval = c(-2, 2),
+                  data = data,
+                  tune=tune)$minimum)
+}
+##dpd.finder##
+model.dpd <- function(x, data, tune){
+  #estimating equation
+  c1.samp<-mean(((data-x[1]))*dpd.weight(dnorm(data-x[1]), tune=tune))
+  c1.pop.help<-function(t){
+    ((t-x[1]))*
+      dpd.weight(dnorm(t-x[1]), tune=tune)*
+      dnorm(t-x[1],1)
+  }
+  c1.pop<-integrate(c1.pop.help, -Inf, Inf)$value
+  c1<-c1.samp#-c1.pop
+  return(abs(c1))
+}
+estim.dpd<-function(data, tune){
+  return(optimise(f = model.dpd,
+                  interval = c(-2, 2),
+                  data = data,
+                  tune=tune)$minimum)
+}
+
+  #### data generating function ####
+
+  
+  
+  
+
+ 
+  
+  output$m<-renderTable({
+    set.seed(1234)
+    
+    
+    n<-input$n
+    nrep<-input$nrep
+    eps<-input$eps
+    cont.mean<-input$mean
+    tune<-input$tune
+    
+    data<-(t(replicate(nrep, sample(c(rnorm(n*(1-eps), 0, 1),
+                                 rnorm(n*(eps), cont.mean, 1))))))
+    
+    ewd<-apply(data, 1, estim.ewd, tune)
+    dpd<-apply(data, 1, estim.ewd, dpd.ewd.link(tune))
+    
+    
+    m<-matrix(0, ncol=6, nrow=2)
+  m[1,]<-as.numeric(summary(ewd))
+  m[2,]<-as.numeric(summary(dpd))
+  
+  m<-cbind(m, c(n*mean(ewd^2), n*mean(dpd^2)))
+  
+  colnames(m)<-c("Min.",
+                 "Q1",    
+                 "Median",  
+                 "Mean",
+                 "Q3",
+                 "Max.", 
+                 "n*MSE")
+  rownames(m)<-c(paste("EWD(", input$tune,")", sep=""),
+                 paste("DPD(", round(dpd.ewd.link(input$tune), 2),")", sep=""))
+  
+  m
+    
+  },  width="100%", align="c", bordered = TRUE, striped= TRUE, hover=TRUE, rownames=TRUE, digits = 3)
+
+
+  output$p<-renderPlot({
+    
+    n<-input$n
+    nrep<-input$nrep
+    eps<-input$eps
+    cont.mean<-input$mean
+    tune<-input$tune
+    
+    set.seed(1234)
+    data<-(t(replicate(nrep, sample(c(rnorm(n*(1-eps), 0, 1),
+                                 rnorm(n*(eps), cont.mean, 1))))))
+    ewd<-apply(data, 1, estim.ewd, tune)
+    dpd<-apply(data, 1, estim.ewd, dpd.ewd.link(tune))
+    
+    
+    boxplot(dpd, 
+            ewd, 
+          horizontal=TRUE, 
+          pch=20, 
+          names=c("DPD", "EWD"), 
+          main="Boxplots of DPD and EWD estimator values.") 
+    
+    
+    
+  })},options  = list(height = 600))
+```
+

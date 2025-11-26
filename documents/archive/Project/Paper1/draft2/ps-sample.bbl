@@ -1,0 +1,169 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Basu et~al.(1998)Basu, Harris, Hjort, and Jones]{basu1998}
+Basu, A., Harris, I.~R., Hjort, N.~L., and Jones, M.
+\newblock Robust and efficient estimation by minimising a density power
+  divergence.
+\newblock \emph{Biometrika}, 85\penalty0 (3):\penalty0 549--559, 1998.
+
+\bibitem[Basu et~al.(2011)Basu, Shioya, and Park]{basu2011}
+Basu, A., Shioya, H., and Park, C.
+\newblock \emph{{Statistical Inference: The Minimum Distance Approach}}.
+\newblock Chapman and Hall/CRC, 2011.
+
+\bibitem[Beran(1977)]{beran1977}
+Beran, R.
+\newblock Minimum {Hellinger} distance estimates for parametric models.
+\newblock \emph{The Annals of Statistics}, 5\penalty0 (3):\penalty0 445--463,
+  1977.
+
+\bibitem[Biswas and Basu(2019)]{biswas2019}
+Biswas, A. and Basu, A.
+\newblock Insert name here.
+\newblock Technical report, Technical Report, ISRU/2019, 2019.
+
+\bibitem[Bregman(1967)]{bregman1967}
+Bregman, L.~M.
+\newblock {The Relaxation Method of Finding the Common Point of Convex Sets and
+  its Application to the Solution of Problems in Convex Programming}.
+\newblock \emph{USSR Computational Mathematics and Mathematical Physics},
+  7\penalty0 (3):\penalty0 200--217, 1967.
+
+\bibitem[Broniatowski and Keziou(2009)]{broniatowski2009}
+Broniatowski, M. and Keziou, A.
+\newblock Parametric estimation and tests through divergences and the duality
+  technique.
+\newblock \emph{Journal of Multivariate Analysis}, 100\penalty0 (1):\penalty0
+  16--36, 2009.
+
+\bibitem[Brownlee(1965)]{brownlee1965}
+Brownlee, K.~A.
+\newblock \emph{Statistical theory and methodology in science and engineering},
+  volume 150.
+\newblock Wiley New York, 1965.
+
+\bibitem[Csisz{\'a}r(1964)]{csiszar1963}
+Csisz{\'a}r, I.
+\newblock Eine informationstheoretische ungleichung und ihre anwendung auf
+  beweis der ergodizitaet von markoffschen ketten.
+\newblock \emph{Magyer Tud. Akad. Mat. Kutato Int. Koezl.}, 8:\penalty0
+  85--108, 1964.
+
+\bibitem[Csisz{\'a}r et~al.(1991)]{csiszar1991}
+Csisz{\'a}r, I. et~al.
+\newblock {Why least squares and maximum entropy? An axiomatic approach to
+  inference for linear inverse problems}.
+\newblock \emph{The Annals of Statistics}, 19\penalty0 (4):\penalty0
+  2032--2066, 1991.
+
+\bibitem[Ghosh and Basu(2013)]{ghosh2013}
+Ghosh, A. and Basu, A.
+\newblock Robust estimation for independent non-homogeneous observations using
+  density power divergence with applications to linear regression.
+\newblock \emph{Electronic Journal of Statistics}, 7:\penalty0 2420--2456,
+  2013.
+
+\bibitem[Hampel et~al.(2011)Hampel, Ronchetti, Rousseeuw, and
+  Stahel]{hampel2011}
+Hampel, F.~R., Ronchetti, E.~M., Rousseeuw, P.~J., and Stahel, W.~A.
+\newblock \emph{Robust Statistics: The approach based on Influence Functions}.
+\newblock John Wiley \& Sons, 2011.
+
+\bibitem[Hettmansperger and McKean(2010)]{hettmansperger2010}
+Hettmansperger, T.~P. and McKean, J.~W.
+\newblock \emph{Robust nonparametric statistical methods}.
+\newblock CRC Press, 2010.
+
+\bibitem[Huber and Ronchetti(2009)]{huber2009}
+Huber, P.~J. and Ronchetti, E.~M.
+\newblock \emph{Robust Statistics}.
+\newblock John Wiley \& Sons, 2009.
+
+\bibitem[Ibragimov and Has'~Minskii(1981)]{ibragimov1981}
+Ibragimov, I.~A. and Has'~Minskii, R.~Z.
+\newblock \emph{Statistical estimation: asymptotic theory}, volume~16.
+\newblock Springer Science \& Business Media, 1981.
+
+\bibitem[Jana and Basu(2018)]{jana2018}
+Jana, S. and Basu, A.
+\newblock A characterization of all single-integral, non-kernel divergence
+  estimators.
+\newblock Technical report, Technical Report, ISRU/2018, 2018.
+
+\bibitem[Lehmann and Casella(2006)]{lehmann2006}
+Lehmann, E.~L. and Casella, G.
+\newblock \emph{{Theory of Point Estimation}}.
+\newblock Springer Science \& Business Media, 2006.
+
+\bibitem[Lindsay(1994)]{lindsay94}
+Lindsay, B.~G.
+\newblock Efficiency versus robustness: the case for minimum {Hellinger}
+  distance and related methods.
+\newblock \emph{The Annals of Statistics}, 22\penalty0 (2):\penalty0
+  1081--1114, 1994.
+
+\bibitem[Lowie(1960)]{lowie1960}
+Lowie, R.~H.
+\newblock \emph{Selected papers in Anthropology}.
+\newblock University of California Press, 1960.
+
+\bibitem[Maronna et~al.(2019)Maronna, Martin, Yohai, and
+  Salibi{\'a}n-Barrera]{maronna2019}
+Maronna, R.~A., Martin, R.~D., Yohai, V.~J., and Salibi{\'a}n-Barrera, M.
+\newblock \emph{{Robust Statistics: Theory and Methods (with R)}}.
+\newblock John Wiley \& Sons, 2019.
+
+\bibitem[{R Core Team}(2018)]{rCore}
+{R Core Team}.
+\newblock \emph{R: A Language and Environment for Statistical Computing}.
+\newblock R Foundation for Statistical Computing, Vienna, Austria, 2018.
+\newblock URL \url{https://www.R-project.org/}.
+
+\bibitem[Rousseeuw and Leroy(1987)]{rousseeuw1987}
+Rousseeuw, P.~J. and Leroy, A.~M.
+\newblock \emph{Robust regression and outlier detection}, volume~1.
+\newblock Wiley Online Library, 1987.
+
+\bibitem[Shapiro and Wilk(1965)]{shapiro1965}
+Shapiro, S.~S. and Wilk, M.~B.
+\newblock An analysis of variance test for normality (complete samples).
+\newblock \emph{Biometrika}, 52\penalty0 (3/4):\penalty0 591--611, 1965.
+
+\bibitem[Simpson(1987)]{simpson1987}
+Simpson, D.~G.
+\newblock Minimum {Hellinger} distance estimation for the analysis of count
+  data.
+\newblock \emph{Journal of the American Statistical Association}, 82\penalty0
+  (399):\penalty0 802--807, 1987.
+
+\bibitem[Simpson(1989)]{simpson1989}
+Simpson, D.~G.
+\newblock Hellinger deviance tests: efficiency, breakdown points, and examples.
+\newblock \emph{Journal of the American Statistical Association}, 84\penalty0
+  (405):\penalty0 107--113, 1989.
+
+\bibitem[Smith et~al.(1984)Smith, Campbell, and Litchfield]{smith1984}
+Smith, R.~E., Campbell, N., and Litchfield, R.
+\newblock {Multivariate statistical techniques applied to pisolitic laterite
+  geochemistry at Golden Grove, Western Australia}.
+\newblock \emph{Journal of Geochemical Exploration}, 22\penalty0
+  (1-3):\penalty0 193--216, 1984.
+
+\bibitem[Soetaert(2009)]{rootSolve}
+Soetaert, K.
+\newblock \emph{rootSolve: Nonlinear root finding, equilibrium and steady-state
+  analysis of ordinary differential equations}, 2009.
+\newblock R package 1.6.
+
+\bibitem[Warwick and Jones(2005)]{warwick2005}
+Warwick, J. and Jones, M.
+\newblock Choosing a robustness tuning parameter.
+\newblock \emph{Journal of Statistical Computation and Simulation}, 75\penalty0
+  (7):\penalty0 581--588, 2005.
+
+\end{thebibliography}

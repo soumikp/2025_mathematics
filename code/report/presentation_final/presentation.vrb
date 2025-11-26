@@ -1,0 +1,13 @@
+\frametitle{Summary of work done.}
+\begin{enumerate}
+  \item Introduction to minimum Bregman divergence estimation.
+  \item Development of minimum EWD estimation
+    \begin{enumerate}
+      \item EWD: $B$ function from a weight function $w$
+      \item Recognising MEWDE as an M-estimator.
+      \item Influence function and asymptotic properties.
+    \end{enumerate}
+  \item Independent and homogeneous data -- simulation studies and modeling real data.
+  \item Independent and non-homogeneous data -- simulation studies and modeling real data.
+  \item Independent and censored data -- simulation studies (included in report) and modeling real data.
+\end{enumerate}

@@ -1,0 +1,30 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}% 
+\contentsline {section}{\numberline {2}The exponentially weighted divergence}{4}{section.2}% 
+\contentsline {section}{\numberline {3}Properties}{8}{section.3}% 
+\contentsline {subsection}{\numberline {3.1}Link with M-estimation}{8}{subsection.3.1}% 
+\contentsline {subsection}{\numberline {3.2}Asymptotic properties}{8}{subsection.3.2}% 
+\contentsline {subsection}{\numberline {3.3}Influence function and standard error.}{10}{subsection.3.3}% 
+\contentsline {section}{\numberline {4}Estimation for independent and identically distributed data}{11}{section.4}% 
+\contentsline {subsection}{\numberline {4.1}Introduction}{11}{subsection.4.1}% 
+\contentsline {subsection}{\numberline {4.2}Simulation scheme}{12}{subsection.4.2}% 
+\contentsline {subsection}{\numberline {4.3}Simulation study: mean of univariate normal}{13}{subsection.4.3}% 
+\contentsline {subsection}{\numberline {4.4}Simulation study: std. dev. of univariate normal}{15}{subsection.4.4}% 
+\contentsline {subsection}{\numberline {4.5}Simulation study: mean of exponential}{16}{subsection.4.5}% 
+\contentsline {subsection}{\numberline {4.6}Modeling real life data: Shoshoni rectangles}{16}{subsection.4.6}% 
+\contentsline {subsection}{\numberline {4.7}Modeling real life data: Drosophila data}{18}{subsection.4.7}% 
+\contentsline {subsection}{\numberline {4.8}Tuning parameter selection}{20}{subsection.4.8}% 
+\contentsline {section}{\numberline {5}Estimation for independent and non-homogeneous data}{20}{section.5}% 
+\contentsline {subsection}{\numberline {5.1}Introduction}{20}{subsection.5.1}% 
+\contentsline {subsection}{\numberline {5.2}Asymptotic properties.}{22}{subsection.5.2}% 
+\contentsline {subsection}{\numberline {5.3}Application: Normal linear regression}{24}{subsection.5.3}% 
+\contentsline {subsubsection}{\numberline {5.3.1}Simple linear regression: Rock data}{26}{subsubsection.5.3.1}% 
+\contentsline {subsubsection}{\numberline {5.3.2}Other examples of simple linear regression}{26}{subsubsection.5.3.2}% 
+\contentsline {subsubsection}{\numberline {5.3.3}Multiple linear regression: Stackloss data}{26}{subsubsection.5.3.3}% 
+\contentsline {subsection}{\numberline {5.4}Tuning parameter selection}{28}{subsection.5.4}% 
+\contentsline {section}{\numberline {6}Concluding remarks}{28}{section.6}% 
+\contentsline {section}{\numberline {A}The $B$ function of EWD($\beta $)}{29}{appendix.A}% 
+\contentsline {section}{\numberline {B}A sketch of a proof of Theorem \ref {thm:thm1}}{30}{appendix.B}% 
+\contentsline {section}{\numberline {C}Some more examples of simple linear regression}{32}{appendix.C}% 
+\contentsline {subsubsection}{\numberline {C.0.1}Hertzsprung-Russell Star Cluster data}{32}{subsubsection.C.0.1}% 
+\contentsline {subsubsection}{\numberline {C.0.2}Belgium Telephone data}{34}{subsubsection.C.0.2}% 
+\contentsline {section}{References}{36}{section*.30}% 
